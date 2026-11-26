@@ -2,41 +2,67 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>이용안내 · 언씬라인</title>
 <meta name="description" content="언씬라인 리포트의 서비스 성격, AI 보조와 사람 검수, 결제·전달 기간, 수정·환불, 개인정보 수집·이용 안내">
+<meta name="theme-color" content="#1c1b19">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="언씬라인">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2241.17%20-53.33%20252%20252%22%3E%3Crect%20x%3D%2241.17%22%20y%3D%22-53.33%22%20width%3D%22252%22%20height%3D%22252%22%20fill%3D%22%23fbfaf7%22%2F%3E%3CclipPath%20id%3D%22t%22%3E%3Crect%20x%3D%220%22%20y%3D%22-60%22%20width%3D%22400%22%20height%3D%22129.74%22%2F%3E%3C%2FclipPath%3E%3CclipPath%20id%3D%22b%22%3E%3Crect%20x%3D%220%22%20y%3D%2274.83%22%20width%3D%22400%22%20height%3D%22140%22%2F%3E%3C%2FclipPath%3E%3Cpath%20clip-path%3D%22url(%23t)%22%20fill%3D%22%23211922%22%20d%3D%22M83.77%2044L83.77%2079.78C83.77%2086.27%2079.23%2091.03%2072.13%2091.03C65.09%2091.03%2060.48%2086.27%2060.48%2079.78L60.48%2044L48.77%2044L48.77%2080.72C48.77%2093.14%2058.06%20101.34%2072.13%20101.34C86.19%20101.34%2095.56%2093.14%2095.56%2080.72L95.56%2044Z%20M157.08%2044L145.44%2044L145.44%2079.94L144.89%2079.94L120.21%2044L109.89%2044L109.89%20100.56L121.61%20100.56L121.61%2064.63L122.08%2064.63L146.93%20100.56L157.08%20100.56Z%20M171.41%20100.56L207.51%20100.56L207.51%2090.88L183.13%2090.88L183.13%2044L171.41%2044Z%20M267.07%2044L255.43%2044L255.43%2079.94L254.88%2079.94L230.20%2044L219.88%2044L219.88%20100.56L231.60%20100.56L231.60%2064.63L232.07%2064.63L256.92%20100.56L267.07%20100.56Z%22%2F%3E%3Cpath%20clip-path%3D%22url(%23b)%22%20fill%3D%22%23211922%22%20d%3D%22M83.77%2044L83.77%2079.78C83.77%2086.27%2079.23%2091.03%2072.13%2091.03C65.09%2091.03%2060.48%2086.27%2060.48%2079.78L60.48%2044L48.77%2044L48.77%2080.72C48.77%2093.14%2058.06%20101.34%2072.13%20101.34C86.19%20101.34%2095.56%2093.14%2095.56%2080.72L95.56%2044Z%20M157.08%2044L145.44%2044L145.44%2079.94L144.89%2079.94L120.21%2044L109.89%2044L109.89%20100.56L121.61%20100.56L121.61%2064.63L122.08%2064.63L146.93%20100.56L157.08%20100.56Z%20M171.41%20100.56L207.51%20100.56L207.51%2090.88L183.13%2090.88L183.13%2044L171.41%2044Z%20M267.07%2044L255.43%2044L255.43%2079.94L254.88%2079.94L230.20%2044L219.88%2044L219.88%20100.56L231.60%20100.56L231.60%2064.63L232.07%2064.63L256.92%20100.56L267.07%20100.56Z%22%2F%3E%3Crect%20x%3D%22275.07%22%20y%3D%2290.06%22%20width%3D%2210.5%22%20height%3D%2210.5%22%20fill%3D%22%23d01f2c%22%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
+/* 이용안내 v2. 홈페이지 v2와 같은 상단 바·색·글자(앱 시안 v4 토큰). 탭 바 없음. 본문 문안은 배포본 그대로 */
 :root{
-  --red:#d01f2c;--red-tint:#fdeeec;
+  --red:#d01f2c;--red-tint:#fdeeec;--red-dk:#f36458;
   --ink:#211922;--body:#33332e;--muted:#62625b;
   --cream:#fbfaf7;--sand:#efeee9;--card:#ffffff;--line:#dcd9d0;
-  --r-m:12px;--r-l:16px;
+  --d-bg:#1c1b19;--d-raised:#33322d;--d-text:#f3f1ec;--d-body:#e4e1d9;--d-sub:#c9c6be;--d-line:#46443e;
+  --r-s:8px;--r-m:12px;--r-l:16px;--r-pill:9999px;
   --font-sans:Pretendard,"Pretendard Variable","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --full:calc(2 * 50%);
+  --bar:52px;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--cream);color:var(--body);font-family:var(--font-sans);font-size:14px;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}
+html{background:var(--sand)}
+body{margin:0;padding-top:calc(var(--bar) + var(--st));background:var(--sand);color:var(--body);font-family:var(--font-sans);font-size:14px;line-height:1.45;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
 a{color:var(--ink);text-underline-offset:2px}
 a:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
-.wrap{max-width:760px;margin:0 auto;padding:16px 16px 40px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 14px;border-bottom:1px solid var(--line)}
-.back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;text-decoration:none;color:var(--ink)}
-.back:hover{text-decoration:underline}
-.brand{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--ink)}
-.brand i{display:inline-block;width:6px;height:6px;margin-left:3px;background:var(--red);vertical-align:2px}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ic{display:inline-block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,var(--sl));padding-right:max(16px,var(--sr))}
+.page{padding-top:4px;padding-bottom:calc(32px + var(--sb))}
+
+/* 상단 바: 홈페이지 v2와 같음 (← 홈 · 워드마크 · 카카오 문의) */
+.appbar{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:var(--st);background:var(--d-bg);color:var(--d-body);box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.appbar-in{display:flex;align-items:center;gap:8px;height:var(--bar)}
+.home{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 12px 0 6px;border-radius:var(--r-pill);background:var(--d-raised);font-size:14px;font-weight:800;color:var(--d-text);text-decoration:none}
+.home .ic{width:20px;height:20px}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:auto;text-decoration:none}
+.brand svg{display:block;height:18px;width:auto}
+.brand span{font-size:13px;font-weight:700;color:var(--d-text);white-space:nowrap}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:var(--r-pill);background:var(--d-raised);color:var(--d-text);text-decoration:none}
+.icon-btn .ic{width:22px;height:22px}
+
 h1{margin:18px 0 4px;font-size:22px;line-height:1.3;font-weight:800;color:var(--ink);letter-spacing:-0.01em}
 .lead{margin:0 0 6px;color:var(--muted);font-size:13px}
-.toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px;padding:0;list-style:none}
-.toc a{display:inline-block;padding:3px 10px;border:1px solid var(--line);border-radius:9999px;background:var(--card);font-size:12.5px;font-weight:600;text-decoration:none}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;padding:0;list-style:none}
+.toc a{position:relative;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--card);font-size:12.5px;font-weight:700;text-decoration:none}
+.toc a::before{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
 .toc a:hover{border-color:var(--ink)}
-section{margin-top:14px;padding:16px;background:var(--card);border-radius:var(--r-l);box-shadow:0 1px 2px rgba(33,25,34,.06),0 8px 24px rgba(33,25,34,.06)}
-h2{margin:0 0 8px;font-size:17px;line-height:1.35;font-weight:800;color:var(--ink)}
-h2 .no{display:inline-block;min-width:26px;margin-right:6px;color:var(--red);font-weight:800}
+section{margin-top:14px;padding:16px;background:var(--card);border-radius:var(--r-l);box-shadow:0 1px 2px rgba(33,25,34,.06),0 8px 24px rgba(33,25,34,.08);scroll-margin-top:calc(var(--bar) + var(--st) + 10px)}
+h2{display:flex;align-items:center;margin:0 0 10px;font-size:17px;line-height:1.35;font-weight:800;color:var(--ink)}
+h2 .no{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:24px;margin-right:8px;padding:0 6px;border-radius:6px;background:var(--d-bg);color:var(--d-text);font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
 ul{margin:0;padding-left:18px}
 li{margin:3px 0}
+li::marker{color:var(--red)}
 p{margin:6px 0}
-.tbl{width:100%;overflow-x:auto;margin-top:8px}
-table{width:100%;border-collapse:collapse;font-size:14px}
+.tbl{width:var(--full);overflow-x:auto;margin-top:8px}
+table{width:var(--full);border-collapse:collapse;font-size:14px}
 th,td{padding:7px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
 th{background:var(--sand);color:var(--ink);font-weight:700;font-size:13px;white-space:nowrap}
 td.k{width:30%;color:var(--ink);font-weight:700}
@@ -50,15 +76,33 @@ footer{margin-top:18px;color:var(--muted);font-size:12.5px}
   td.k{width:36%}
   th,td{padding:6px}
 }
+@media (max-width:339px){
+  .brand span{display:none}
+}
+@media print{
+  body{padding-top:0}
+  .appbar{position:static;box-shadow:none}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-<header class="top">
-  <a class="back" href="index.html">← 홈으로 돌아가기</a>
-  <span class="brand">UNLN<i aria-hidden="true"></i></span>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-8l-4.5 4v-4H4.5z"/></symbol>
+  </defs>
+</svg>
+
+<header class="appbar">
+  <div class="wrap appbar-in">
+    <a class="home" href="./" aria-label="홈으로 돌아가기"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>홈</a>
+    <a class="brand" href="./" aria-label="UNLN 언씬라인 홈"><svg xmlns="http://www.w3.org/2000/svg" viewBox="46 42 242 61" role="img" aria-label="UNLN"><title>UNLN</title><clipPath id="mk7t"><rect x="-9999" y="-9999" width="99999" height="10068.74"/></clipPath><clipPath id="mk7b"><rect x="-9999" y="74.83" width="99999" height="99999"/></clipPath><path clip-path="url(#mk7t)" fill="#f3f1ec" d="M83.77 44L83.77 79.78C83.77 86.27 79.23 91.03 72.13 91.03C65.09 91.03 60.48 86.27 60.48 79.78L60.48 44L48.77 44L48.77 80.72C48.77 93.14 58.06 101.34 72.13 101.34C86.19 101.34 95.56 93.14 95.56 80.72L95.56 44Z M157.08 44L145.44 44L145.44 79.94L144.89 79.94L120.21 44L109.89 44L109.89 100.56L121.61 100.56L121.61 64.63L122.08 64.63L146.93 100.56L157.08 100.56Z M171.41 100.56L207.51 100.56L207.51 90.88L183.13 90.88L183.13 44L171.41 44Z M267.07 44L255.43 44L255.43 79.94L254.88 79.94L230.20 44L219.88 44L219.88 100.56L231.60 100.56L231.60 64.63L232.07 64.63L256.92 100.56L267.07 100.56Z"/><path clip-path="url(#mk7b)" fill="#f3f1ec" d="M83.77 44L83.77 79.78C83.77 86.27 79.23 91.03 72.13 91.03C65.09 91.03 60.48 86.27 60.48 79.78L60.48 44L48.77 44L48.77 80.72C48.77 93.14 58.06 101.34 72.13 101.34C86.19 101.34 95.56 93.14 95.56 80.72L95.56 44Z M157.08 44L145.44 44L145.44 79.94L144.89 79.94L120.21 44L109.89 44L109.89 100.56L121.61 100.56L121.61 64.63L122.08 64.63L146.93 100.56L157.08 100.56Z M171.41 100.56L207.51 100.56L207.51 90.88L183.13 90.88L183.13 44L171.41 44Z M267.07 44L255.43 44L255.43 79.94L254.88 79.94L230.20 44L219.88 44L219.88 100.56L231.60 100.56L231.60 64.63L232.07 64.63L256.92 100.56L267.07 100.56Z"/><rect x="275.07" y="90.06" width="10.5" height="10.5" fill="#f36458"/></svg><span>언씬라인</span></a>
+    <a class="icon-btn" href="https://pf.kakao.com/_teYvX/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 채널로 문의"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></a>
+  </div>
 </header>
+
+<div class="wrap page">
 
 <h1>이용안내</h1>
 <p class="lead">언씬라인 리포트를 신청하기 전에 읽어 주세요. 시행일 2026년 11월 26일</p>
@@ -183,5 +227,11 @@ footer{margin-top:18px;color:var(--muted);font-size:12.5px}
 <footer>© 2026 언씬라인 (Unseen Line) · <a href="index.html">홈으로</a></footer>
 
 </div>
+<script>
+/* 서비스 워커: https 또는 localhost에서만 */
+if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))) {
+  addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+}
+</script>
 </body>
 </html>
