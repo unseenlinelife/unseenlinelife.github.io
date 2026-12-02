@@ -1,0 +1,2278 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>만세력 일력 · 언씬라인</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fbfaf7%22%2F%3E%3Csvg%20x%3D%221%22%20y%3D%2224.41%22%20width%3D%2262%22%20height%3D%2215.18%22%20viewBox%3D%2242%2042%20250.57%2061.34%22%3E%3CclipPath%20id%3D%22fv7t%22%3E%3Crect%20x%3D%22-9999%22%20y%3D%22-9999%22%20width%3D%2299999%22%20height%3D%2210068.51%22%2F%3E%3C%2FclipPath%3E%3CclipPath%20id%3D%22fv7b%22%3E%3Crect%20x%3D%22-9999%22%20y%3D%2275.06%22%20width%3D%2299999%22%20height%3D%2299999%22%2F%3E%3C%2FclipPath%3E%3Cpath%20clip-path%3D%22url(%23fv7t)%22%20fill%3D%22%23211922%22%20d%3D%22M83.77%2044L83.77%2079.78C83.77%2086.27%2079.23%2091.03%2072.13%2091.03C65.09%2091.03%2060.48%2086.27%2060.48%2079.78L60.48%2044L48.77%2044L48.77%2080.72C48.77%2093.14%2058.06%20101.34%2072.13%20101.34C86.19%20101.34%2095.56%2093.14%2095.56%2080.72L95.56%2044Z%20M157.08%2044L145.44%2044L145.44%2079.94L144.89%2079.94L120.21%2044L109.89%2044L109.89%20100.56L121.61%20100.56L121.61%2064.63L122.08%2064.63L146.93%20100.56L157.08%20100.56Z%20M171.41%20100.56L212.51%20100.56L212.51%2090.88L183.13%2090.88L183.13%2044L171.41%2044Z%20M272.07%2044L260.43%2044L260.43%2079.94L259.88%2079.94L235.20%2044L224.88%2044L224.88%20100.56L236.60%20100.56L236.60%2064.63L237.07%2064.63L261.92%20100.56L272.07%20100.56Z%22%2F%3E%3Cpath%20clip-path%3D%22url(%23fv7b)%22%20fill%3D%22%23211922%22%20d%3D%22M83.77%2044L83.77%2079.78C83.77%2086.27%2079.23%2091.03%2072.13%2091.03C65.09%2091.03%2060.48%2086.27%2060.48%2079.78L60.48%2044L48.77%2044L48.77%2080.72C48.77%2093.14%2058.06%20101.34%2072.13%20101.34C86.19%20101.34%2095.56%2093.14%2095.56%2080.72L95.56%2044Z%20M157.08%2044L145.44%2044L145.44%2079.94L144.89%2079.94L120.21%2044L109.89%2044L109.89%20100.56L121.61%20100.56L121.61%2064.63L122.08%2064.63L146.93%20100.56L157.08%20100.56Z%20M171.41%20100.56L212.51%20100.56L212.51%2090.88L183.13%2090.88L183.13%2044L171.41%2044Z%20M272.07%2044L260.43%2044L260.43%2079.94L259.88%2079.94L235.20%2044L224.88%2044L224.88%20100.56L236.60%20100.56L236.60%2064.63L237.07%2064.63L261.92%20100.56L272.07%20100.56Z%22%2F%3E%3Crect%20x%3D%22280.07%22%20y%3D%2290.06%22%20width%3D%2210.5%22%20height%3D%2210.5%22%20fill%3D%22%23d01f2c%22%2F%3E%3C%2Fsvg%3E%3C%2Fsvg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<!-- A(새 배치) 글꼴: v7과 같음 (숫자·영문 Inter Tight, 한글 Noto Sans KR, 한자 Noto Serif KR) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&family=Noto+Sans+KR:wght@300..800&family=Noto+Serif+KR:wght@400..700&display=swap">
+<!-- B(V2 배치) 글꼴: V2(src/page2.html)와 같음 (한글 Pretendard, 한자 Noto Serif KR). 큰 날짜는 v7 B 그대로 Inter Tight -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* =====================================================================
+   지면 토큰 (cqw = 일력 폭의 1%, 일력 높이 = 150cqw)
+   A 글자 크기 = 사용자 PPT(3번 슬라이드) pt × 0.33453 (틀 298.95pt = 100cqw)
+   B 글자 크기 = V2(src/page2.html) 그대로
+   ===================================================================== */
+:root {
+  --edge: 7cqw;                 /* A 좌우 글자 끝선 7 / 93cqw */
+  --bind-h: 4cqw;               /* 묶음 띠 */
+
+  --red: #d01f2c;
+  --red-tint: #f36458;          /* 어두운 바탕 위 빨강 (v20 지시 1: v18 색으로 되돌림) */
+  --black: #0f0f0f;
+  --white: #ffffff;
+  --logo-ink: #211922;
+
+  --f-latin: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --f-sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+  --f-serif: "Noto Serif KR", "Batang", "바탕", serif;
+  --f-pre: "Pretendard Variable", Pretendard, "Noto Serif KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+
+  /* 화면 틀 (디자인md_애플_블루) */
+  --desk: #f5f5f7; --ui-ink: #1d1d1f; --ui-ink-2: #48484d; --ui-line: #d2d2d7;
+  --ctl-bg: #ffffff; --ctl-hover: #fafafc; --ctl-press: #ececf0; --focus: #0066cc;
+  --shadow-a: rgba(28, 28, 34, .10); --shadow-b: rgba(28, 28, 34, .16);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk: #1b1b1d; --ui-ink: #ededee; --ui-ink-2: #b4b4b9; --ui-line: #46464c;
+    --ctl-bg: #262629; --ctl-hover: #2f2f33; --ctl-press: #353539; --focus: #2997ff;
+    --shadow-a: rgba(0, 0, 0, .40); --shadow-b: rgba(0, 0, 0, .55);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --desk: #1b1b1d; --ui-ink: #ededee; --ui-ink-2: #b4b4b9; --ui-line: #46464c;
+  --ctl-bg: #262629; --ctl-hover: #2f2f33; --ctl-press: #353539; --focus: #2997ff;
+  --shadow-a: rgba(0, 0, 0, .40); --shadow-b: rgba(0, 0, 0, .55);
+  color-scheme: dark;
+}
+
+/* ---------------- 화면 틀 (v7 그대로) ---------------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/1.45 var(--f-sans); }
+.page {
+  box-sizing: border-box; width: 100%; padding-block: 14px 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.toolbar { display: flex; justify-content: center; gap: 6px; margin: 0 auto 12px; }
+.btn {
+  appearance: none; -webkit-appearance: none;
+  height: 44px; min-width: 56px; padding: 0 16px; box-sizing: border-box;   /* v11(이전 v10 Aside 8번): 탭 영역 44px */
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 600 14px/1 var(--f-sans); color: var(--ui-ink);
+  background: var(--ctl-bg); border: 1px solid var(--ui-line); border-radius: 999px;
+  cursor: pointer; touch-action: manipulation; white-space: nowrap;
+}
+.btn:hover { background: var(--ctl-hover); }
+.btn:active { background: var(--ctl-press); }
+.btn[disabled] { opacity: .45; cursor: default; }
+.seg { display: none; max-width: 480px; margin: 0 auto 12px; border: 1px solid var(--ui-line); border-radius: 999px; padding: 3px; background: var(--ctl-bg); }
+.seg button {
+  appearance: none; -webkit-appearance: none; flex: 1 1 0; height: 40px; border: 0; border-radius: 999px;   /* v11(Aside 8번): 바깥 테두리 포함 48px */
+  background: transparent; color: var(--ui-ink); font: 600 14px/1 var(--f-sans); cursor: pointer; touch-action: manipulation;
+}
+.seg button[aria-pressed="true"] { background: var(--ui-ink); color: var(--desk); }
+.cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 460px)); justify-content: center; gap: 32px; }
+.col { margin: 0; min-width: 0; }
+.col h2 { margin: 0 0 10px; font: 600 15px/1.3 var(--f-sans); }
+.holder { filter: drop-shadow(0 1px 1px var(--shadow-a)) drop-shadow(0 10px 22px var(--shadow-b)); }
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* v11(Aside 9번) 각주: 지면 밖 일반 글자 크기 */
+.fn { max-width: 480px; margin: 16px auto 0; padding: 0 0 0 1.1em; font: 400 13px/1.55 var(--f-sans); color: var(--ui-ink); opacity: .78; word-break: keep-all; }
+.fn li + li { margin-top: 4px; }
+@media (min-width: 980px) { .fn { max-width: 952px; } }
+@media (max-width: 979px) {
+  .seg { display: flex; }
+  .cmp { grid-template-columns: minmax(0, 480px); }
+  .cmp > .col:not(.on) { display: none; }
+  .col h2 { display: none; }
+}
+
+/* ---------------- 일력 한 장 (공통) ---------------- */
+.sheet {
+  position: relative; container-type: inline-size; width: 100%; aspect-ratio: 2 / 3;
+  overflow: hidden; background: var(--black); color: var(--white);
+  font-family: var(--f-sans); line-height: 1.1;
+  -webkit-mask:
+    radial-gradient(circle at 50% 0, transparent .42cqw, #000 .48cqw) 0 0 / 1.7cqw 1cqw repeat-x,
+    linear-gradient(#000, #000) 0 1cqw / 100% calc(100% - 1cqw) no-repeat;
+  mask:
+    radial-gradient(circle at 50% 0, transparent .42cqw, #000 .48cqw) 0 0 / 1.7cqw 1cqw repeat-x,
+    linear-gradient(#000, #000) 0 1cqw / 100% calc(100% - 1cqw) no-repeat;
+}
+.bg { position: absolute; inset: 0; overflow: hidden; }
+.bg img { position: absolute; left: 50%; top: 0; width: 100%; height: auto; aspect-ratio: 2 / 3; transform: translateX(-50%); display: block; }
+.shade { position: absolute; inset: 0; }   /* 검정 덧씌움 1장: 스크립트의 GRAD 상수로 그림 (덧그늘 없음) */
+.sheet.noimg .bg { display: none; }
+.bind { position: absolute; left: 0; right: 0; top: 0; height: var(--bind-h); background: linear-gradient(180deg, #e9e9e9 0, #f4f4f4 55%, #fbfbfb 100%); }
+.bind::after {
+  content: ""; position: absolute; left: var(--edge); right: var(--edge); top: 1.6cqw; height: 1.4cqw;
+  background: radial-gradient(circle, #bdbdbd 0 .26cqw, transparent .31cqw) 0 50% / 2cqw 100% repeat-x;
+}
+
+
+/* v17: 홈 마스크 타일 높이 3.2cqw로 키워 홈 아래 이음매 선 없앰(홈 크기 같음). v15: A 상단 = 띠 없이 원화 위에 흰 반원 홈만(폭 2.9 · 깊이 1.6cqw). 홈 17개를 100/17 = 5.882cqw 간격으로 고르게, 양끝 여백 2.94cqw 같게 */
+.sheet.sa {   /* 자기 컨테이너의 cqw는 자기 속성에 못 쓰므로 % 사용: 가로 1% = 1cqw, 세로 1% = 1.5cqw */
+  -webkit-mask:
+    radial-gradient(24.65% 50% at 50% 0, transparent 96%, #000 100%) 0 0 / calc(100% / 17) 2.1333% repeat-x,
+    linear-gradient(transparent 2%, #000 2%) 0 0 / 100% 100% no-repeat;
+  mask:
+    radial-gradient(24.65% 50% at 50% 0, transparent 96%, #000 100%) 0 0 / calc(100% / 17) 2.1333% repeat-x,
+    linear-gradient(transparent 2%, #000 2%) 0 0 / 100% 100% no-repeat;
+}
+/* v16: 홈 테두리 그림자 — 종이 쪽에 펀칭 구멍처럼 옅은 그늘. 홈 마스크와 같은 타일(100%/17)·같은 타원(반지름 가로 1.45 · 세로 1.6cqw, 위끝 가운데),
+   마스크 가장자리(96~100%)부터 .28 → 0.5cqw 바깥(≈131%)에서 0. 띠 바탕(.bind 기본 회색 그라데이션)은 쓰지 않음 */
+.sa .bind { display: block; height: 2.4cqw;
+  background: radial-gradient(1.45cqw 1.6cqw at 50% 0, rgba(0, 0, 0, .28) 96%, rgba(0, 0, 0, .14) 110%, rgba(0, 0, 0, 0) 131%) 0 0 / calc(100% / 17) 100% repeat-x; }
+.sa .bind::after { display: none; }
+
+/* 글자색: 원화마다 띠(윗단 u · 가운데 m · 하단 l)별로 검정/흰색 중 대비가 높은 쪽 (src/tone8.json)
+   빨강(.rx)은 그 띠에서 4.5:1(큰 글자 3:1) 이상일 때만, 아니면 그 띠 글자색 굵게 */
+.sa { --k: #161616; --rd: #9b111e; }      /* A 검정 · 밝은 바탕 위 빨강 (v7, v20 지시 1: v18 색으로 되돌림) */
+.sb { --k: #1b1b1b; --rd: var(--red); }   /* B 검정 · 흰 바탕 위 빨강 = #d01f2c (v20 지시 6: B 원화 없음 → 흰 바탕, 대비 5.36) */
+.u-ink   { --up: var(--k); --hred: var(--rd); --dot: var(--red); --wm: var(--k); }
+.sa.u-ink { --wm: var(--logo-ink); }
+.u-white { --up: var(--white); --hred: var(--red-tint); --dot: var(--red-tint); --wm: var(--white); }
+.m-ink   { --mid: var(--k); --mred: var(--rd); --mnode: rgba(255, 255, 255, .82); --mknock: var(--white); --mfill: var(--red); --mpaper: #ffffff; --mhair: rgba(27, 27, 27, .22); }
+.m-white { --mid: var(--white); --mred: var(--red-tint); --mnode: rgba(15, 15, 15, .82); --mknock: var(--black); --mfill: var(--red-tint); --mpaper: #0f0f0f; --mhair: rgba(255, 255, 255, .3); }
+.l-ink   { --lo: var(--k); --lred: var(--rd); --lhair: rgba(22, 22, 22, .3); --ltag: rgba(22, 22, 22, .55); }
+.l-white { --lo: var(--white); --lred: var(--red-tint); --lhair: rgba(255, 255, 255, .3); --ltag: rgba(255, 255, 255, .55); }
+/* v10 A 사주팔자 표 띠(p): 큰 날짜 아래 원화 위. 표 선 = 글자색 55% */
+.p-ink   { --pt: var(--k); --pred: var(--rd); --phair: rgba(22, 22, 22, .55); }
+.p-white { --pt: var(--white); --pred: var(--red-tint); --phair: rgba(255, 255, 255, .55); }
+.zu { color: var(--up); }
+.zm { color: var(--mid); }
+.zl { color: var(--lo); }
+.zp { color: var(--pt); }
+.zu .rx { color: var(--hred); }
+.zm .rx { color: var(--mred); }
+.zl .rx { color: var(--lred); }
+.zp .rx { color: var(--pred); }
+.u-r0 .zu .rx, .u-r0 .zu .rx * { color: var(--up); font-weight: 700; }
+.m-r0 .zm .rx, .m-r0 .zm .rx * { color: var(--mid); font-weight: 700; }
+.l-r0 .zl .rx, .l-r0 .zl .rx * { color: var(--lo); font-weight: 700; }
+.p-r0 .zp .rx, .p-r0 .zp .rx * { color: var(--pt); font-weight: 700; }
+
+/* =================== A: 사용자 와이어프레임 (PPT 3번 슬라이드 칸 좌표) ===================
+   글자 크기 = 4단 비율(이웃 단계 ×1.27, 큰 날짜 45cqw 제외): 5.35 · 4.2 · 3.3 · 2.6cqw
+     5.35 큰 글자(연도·일주 한자 — 연도 숫자 높이 = 로고 높이 4cqw) · 4.2 기둥 한자 · 3.3 머리·요일·월·음력·도해 값 · 2.6 본문·이름표·달력
+   글자는 칸 세로 가운데: 줄 상자 가운데를 칸 가운데에 두고(translateY −50%), 글꼴별 잉크 치우침만 보정
+   (Noto Sans KR 한글 −.0625em, Noto Serif KR 한자 −.0525em, Inter Tight 대문자·숫자 0 — 픽셀 실측)
+   한 줄 글자의 줄 높이는 normal: 줄 높이를 글자보다 작게 주면 Blink가 위쪽 반 줄간격을 1px 내림해 잉크가 최대 1px 올라감 */
+.sa { --a-xl: 5.35cqw; --a-l: 4.2cqw; --a-m: 3.3cqw; --a-s: 2.6cqw;
+  /* v10 (사용자 스케치 2026-11-28, v7 화면 위 지시): 오른쪽 단 MONTH·요일·음력 = v7 3.55 × 0.7, 메모 2.05(v7 × 0.5가 휴대폰 6px대라 하한),
+     일주 한자 = v7 9.6 × 0.8, 일주풀이 = v7 3.05 × 0.8, 하단 신살·십성·달력 머리 2.3 */
+  --a-r: 2.485cqw; --a-nt: 2.05cqw; --a-ilj: 7.68cqw; --a-nick: 2.44cqw; --a-xs: 2.3cqw; }
+/* 머리 띠: 로고와 연도를 한 줄(flex 기준선)에 놓아 로고 글자 아랫선(viewBox 128.84) = 연도 기준선. 로고 윗선 4.75 = v9 그대로 → 기준선 8.67
+   로고 칸은 글자 크기 0·줄 높이 0(로고만으로 줄 높이), 연도는 줄 높이 .5(로고 쪽 기준선이 이기게) */
+.sa .hd { position: absolute; left: var(--edge); right: var(--edge); top: 4.75cqw; display: flex; justify-content: space-between; align-items: baseline; }
+.sa .hd .lw { display: block; font-size: 0; line-height: 0; }
+.sa .wm { display: inline-block; vertical-align: calc(-4cqw * 1.16 / 58); height: 4cqw; width: calc(4cqw * 267 / 58); color: var(--wm); }
+.sa .yr { font: 500 var(--a-xl)/.5 var(--f-latin); letter-spacing: -.035em; white-space: nowrap; }
+
+/* DD: v7 그대로 — Inter Tight 350 45cqw, 자간 −.095em, 기준선 50.7cqw(1번안 .ridge-day 자리), 잉크 왼끝 = 7cqw(스크립트).
+   캡 윗선 = 50.7 − .728 × 45 = 17.94 → MONTH 잉크 윗선을 여기에, 일주풀이 기준선을 50.7에 맞춤 (v7 규칙) */
+.sa .num {
+  position: absolute; font-family: var(--f-latin); font-weight: 350; font-size: 45cqw; line-height: 1;
+  letter-spacing: -.095em; white-space: nowrap; font-variant-numeric: lining-nums proportional-nums;
+  top: calc(50.7cqw - .864em);
+}
+/* 오른쪽 단 x 75.9~92.2: 오른끝 93cqw 정렬(v7 규칙), 세로는 칸마다 가운데 (MONTH·일주풀이는 DD 캡 윗선·기준선에 맞춤) */
+.sa .rc { position: absolute; right: var(--edge); top: 0; width: 0; height: 0; }
+.sa .rc > * { position: absolute; right: 0; transform: translateY(-50%); white-space: nowrap; line-height: normal; }
+/* v10 오른쪽 단: 위에서부터 다시 쌓음 — MONTH 잉크 윗선 = DD 캡 윗선(17.94), MONTH·요일 칩·음력·메모 사이 잉크 간격 같게(약 2.4),
+   메모는 첫 줄 잉크 윗선 32.85에 고정(2줄이면 아래로), 일주는 칸(40.0~48.2) 안 잉크 41.4~47.9, 일주풀이 기준선 = DD 기준선 50.7 (일주 묶음 아랫선 < 52).
+   오른끝: MONTH·요일 칩(바깥 테두리)·음력 잉크 오른끝을 93 한 선에 — 끝 글자 오른쪽 여백(--rb, em)을 스크립트가 표로 넣음 */
+.sa .rc .en { top: calc(50.7cqw - .728 * 45cqw + .365 * var(--a-r)); font: 500 var(--a-r)/normal var(--f-latin); letter-spacing: .08em; right: calc(-.08em - var(--rb, 0em)); }   /* MONTH 16.2~21.5 */
+.sa .rc .wd { top: 23.86cqw; margin-top: -.0625em; font-size: var(--a-r); font-weight: 500; right: calc(-1 * var(--rb, 0em)); }   /* 요일 22.0~27.3 */
+.sa .rc .wd.red { margin-top: 0; right: 0; padding: .025em .55em; background: var(--red); color: var(--white); border-radius: 99px; }   /* 칩 높이 1.5em (v7과 같음), 바깥 테두리 오른끝 = 93 */
+.sa .rc .lun { top: 29.1cqw; margin-top: -.0625em; font-size: var(--a-r); font-weight: 500; right: calc(-1 * var(--rb, 0em)); }   /* 음력 27.7~31.3 */
+/* 절기/공휴일/손없는날 31.8~37.5: 2.05cqw, 2줄까지. 항목마다 줄바꿈 없음(.it nowrap) → 줄은 「 · 」 뒤에서만 바뀜. 폭 25cqw까지(가장 긴 날도 2줄) */
+.sa .rc .nt { top: calc(32.85cqw - .146em); transform: none; right: .03em; width: max-content; max-width: 25cqw; text-align: right;
+  font-size: var(--a-nt); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; white-space: normal; }
+.sa .rc .nt .it { white-space: nowrap; }
+.sa .rc .nt .h { font-weight: 700; }
+.sa .rc .ilj { top: 44.6cqw; margin-top: -.0525em; font-family: var(--f-serif); font-weight: 550; font-size: var(--a-ilj); right: calc(-1 * var(--rb, 0em)); }  /* 일주 40.0~48.2 */
+.sa .rc .nick { top: calc(50.7cqw - .3725 * var(--a-nick)); margin-top: -.0625em; font-size: var(--a-nick); font-weight: 500; }   /* 일주풀이 48.2~51.9: 기준선 = DD 기준선 50.7 */
+
+/* v12: DD 아래 사주팔자 표(v10·v11)는 없앰 — 자리는 비워 원화가 보이게 (사용자 목업 12.png). 만세력은 하단 왼쪽 단으로 옮김 */
+
+/* 도해 5종: 그림 13.5cqw(v7), 이름 2.6 · 값 3.3 · 시진 범위 2.6. 그림 윗선 83.8 = PPT 칸 윗선.
+   v10: 순서 시진·오행·띠·달·절기, 7~93을 5칸 같은 폭(17.2)으로 나눈 칸 가운데 15.6 · 32.8 · 50 · 67.2 · 84.4 */
+.sa .dias { position: absolute; left: 0; right: 0; top: 83.8cqw; height: 0; }
+.sa .dia { position: absolute; top: 0; width: 17.2cqw; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.sa .dia:nth-child(1) { left: 15.6cqw; } .sa .dia:nth-child(2) { left: 32.8cqw; } .sa .dia:nth-child(3) { left: 50cqw; }
+.sa .dia:nth-child(4) { left: 67.2cqw; } .sa .dia:nth-child(5) { left: 84.4cqw; }
+.sa .dia svg { display: block; width: 13.5cqw; height: 13.5cqw; overflow: visible; }
+.sa .dia .lb { font-size: var(--a-s); font-weight: 400; line-height: 1.1; margin-top: .5cqw; white-space: nowrap; }
+.sa .dia .va { font-size: var(--a-m); font-weight: 650; line-height: 1.1; margin-top: .4cqw; white-space: nowrap; }
+.sa .dia .rg { font-family: var(--f-latin); font-size: var(--a-s); font-weight: 500; line-height: 1.1; white-space: nowrap; letter-spacing: -.03em; }
+.sa .dia .ln { fill: none; stroke: var(--mid); stroke-width: 1.2px; }
+.sa .dia .nd { fill: var(--mnode); stroke: var(--mid); stroke-width: 1.2px; }
+.sa .dia .nw { fill: var(--mid); stroke: var(--mid); stroke-width: 1.2px; }
+.sa .dia .rf { fill: var(--mfill); stroke: none; }
+.sa .dia .rl { fill: none; stroke: var(--mfill); stroke-width: 2.6px; stroke-linecap: round; }
+.sa .dia .rl.hand { stroke-width: 3.2px; }
+.sa .dia .rr { fill: var(--mnode); stroke: var(--mfill); stroke-width: 2.4px; }
+.sa .dia .ml { fill: var(--white); stroke: var(--mid); stroke-width: 1.2px; }
+.sa .dia text { fill: var(--mid); stroke: none; text-anchor: middle; font-family: var(--f-serif); font-weight: 600; }
+.sa .dia text.k { fill: var(--mknock); }
+/* v12 A 12시진 = V2 시계: 바늘(.ln과 같은 1.2px 띠 글자색) · 끝 빨간 점(A 다이얼 빨강 --mfill + 대비 테두리 --mpaper) · 가운데 점(띠 글자색) */
+.sa .dia .hdot { fill: var(--mfill); stroke: none; }   /* v13: 끝 점 둘레 어두운 대비 테두리(--mpaper) 없앰 — V2 그림 image38처럼 빨간 점만 */
+.sa .dia .hc { fill: var(--mid); stroke: none; }
+/* v11 달 (사용자 표 「달을 빗금, 안 보이는 부분 비게」): 밝은 면 = 빗금, 어두운 면 = 비움, 테두리 없음 (v10 그대로).
+   v11 검수: 빗금 = 같은 다이얼 선(.ln 1.2px, 가운데 띠 글자색)과 같은 선을 밝은 면 모양으로 잘라 씀, 간격 MOON_HATCH.a(그림 단위)로 조임.
+   다이얼 선에는 따로 번짐이 없어서, 다이얼 이름·값 글자 번짐(아래 text-shadow와 같은 값)을 빗금 묶음에 drop-shadow로 줌 */
+.sa.m-white .dia .mhatch { filter: drop-shadow(0 0 .5cqw rgba(0, 0, 0, .55)) drop-shadow(0 0 .15cqw rgba(0, 0, 0, .45)); }
+.sa.m-ink .dia .mhatch { filter: drop-shadow(0 0 .5cqw rgba(255, 255, 255, .55)) drop-shadow(0 0 .15cqw rgba(255, 255, 255, .45)); }
+/* v11 오행 값 「화·화」(앞 일간 오행, 뒤 일지 오행): 음양 = 글자 굵기 (양 굵게, 음 가늘게) */
+.sa .dia .va .y1, .sb .dia .va .y1 { font-weight: 800; }
+.sa .dia .va .y0, .sb .dia .va .y0 { font-weight: 300; }
+/* v11(Aside 6번을 지금 배치로): 원화 위 글자 옅은 그림자 — 흰 글자엔 검은 번짐, 검은 글자엔 흰 번짐 (상자·막 없음, 흑/백 선택 규칙 그대로)
+   A: 다이얼 이름·값(시진 범위 포함) = 가운데 띠(m). (v12: 사주팔자 표는 하단으로 옮겨 v11 하단 규칙 = 그림자 없음) */
+.sa.m-white .dia .lb, .sa.m-white .dia .va, .sa.m-white .dia .rg { text-shadow: 0 0 .5cqw rgba(0, 0, 0, .55), 0 0 .15cqw rgba(0, 0, 0, .45); }
+.sa.m-ink .dia .lb, .sa.m-ink .dia .va, .sa.m-ink .dia .rg { text-shadow: 0 0 .5cqw rgba(255, 255, 255, .55), 0 0 .15cqw rgba(255, 255, 255, .45); }
+
+/* v12 하단 왼쪽 7~52.4 (사용자 목업 12.png): 위 [만세력] 머리 「만세력 ○○○○년 ○○년」(기준선 = 달력 「○월」) · 가는 가로선 · 칸 이름(= 달력 요일 줄) ·
+     칸마다 천간·지지를 가로로 붙인 큰 명조 한자(4.2cqw, 격자 선 없음) · 한글 읽기 — 아래 [내 사주로 본 오늘] 제목·칸 이름·신살(2줄)·십성 2줄(2.05cqw),
+     마지막 줄 가운데 = 달력 마지막 주 가운데. 목업보다 글자가 커서(2.05cqw 하한) 한자·한글 줄은 목업보다 조금 위, 아래 표 줄 간격은 남는 공간을 고르게(space-between)
+   (아래 v10 설명 중 왼쪽 단 부분은 v12에서 바뀜)
+   v10 하단: 왼쪽 7~52.4 = 나의 사주원국(머리 2.6 · 신살/십성 2.3) — 머리 줄 기준선 = 달력 「5월」 기준선, 칸 이름 = 요일 줄(119), 신살/십성은 달력 날짜 칸(122.2~143.3)과 같은 높이로 마지막 줄 = 달력 마지막 주 줄.
+   오른쪽 57~93 = 달력. 머리: 「5월」(왼쪽)과 다음 절기(오른쪽, 2.3)가 같은 기준선, 그날 알림(2.3, 2줄까지, 「 · 」에서만 줄바꿈)은 그 위 —
+   달력 단(57~93) 밖으로 안 나가고 위로는 도해 줄(시진 범위 글자 아랫선 107.45)과 안 겹침 */
+.sa .bot { position: absolute; inset: 0; }
+.sa .bot > * { position: absolute; }
+.sa .cy { transform: translateY(-50%); margin-top: -.0625em; }
+.sa .rl { height: 0; border-top: 1px solid var(--lhair); }
+.sa .rl1 { left: var(--edge); width: 45.4cqw; top: 117.25cqw; }
+.sa .rl2 { left: 57cqw; width: 36cqw; top: 117.25cqw; }
+.sa .prow { left: var(--edge); width: 45.4cqw; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; }
+.sa .prow .pc { min-width: 0; white-space: nowrap; }
+/* v12 만세력 머리: v11 「나의 사주원국/내 사주로 본 오늘」 머리 자리 그대로(2.6cqw, 기준선 = 「○월」 기준선) */
+.sa .mse { left: var(--edge); width: 45.4cqw; top: 114.49cqw; margin: -.0625em 0 0; font-size: var(--a-s); line-height: normal; white-space: nowrap; }
+.sa .mse .tt { font-weight: 700; letter-spacing: -.02em; margin-right: .6cqw; }
+.sa .mse .ys { font-weight: 500; letter-spacing: -.04em; }
+.sa .pl { top: 119cqw; font-size: var(--a-s); font-weight: 400; line-height: normal; }                     /* 칸 이름(2.6): 달력 요일 줄(2.6)과 같은 줄 */
+.sa .phj { top: 120.55cqw; font-family: var(--f-serif); font-weight: 600; font-size: var(--a-l); line-height: 1; }   /* 큰 한자 4.2 (천간·지지 가로) */
+.sa .pko { top: 125cqw; font-size: var(--a-xs); font-weight: 500; line-height: 1; }                          /* 한글 읽기 2.3 */
+/* 내 사주로 본 오늘: 127.85cqw ~ (마지막 줄 아랫선 = 달력 마지막 주 가운데 + .5em). 줄: 제목(+예시 표) · 칸 이름 · 신살 2줄 · 십성(천간) · 십성(지지), 사이 간격은 고르게 */
+.sa .mstk { left: var(--edge); width: 45.4cqw; top: 127.85cqw; height: calc(143.3cqw - var(--wk, 4.22cqw) / 2 + 1.025cqw - 127.85cqw);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1.25em 1em 2em 1em 1em;   /* 제목 줄 1.25em = 예시 표(테두리 포함)가 줄 안에 들어가게. (v12 검수: 제목 아래 가는 가로선은 4·5주 달에 칸 이름 글자와 0.02~0.15cqw로 붙어 넣지 않음) */ align-content: space-between;
+  font-size: var(--a-nt); line-height: 1; text-align: center; }
+.sa .mstk .mine { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; white-space: nowrap; min-width: 0; }
+.sa .mstk .mine .rt { font-weight: 700; letter-spacing: -.02em; }
+.sa .mstk .mine .tag { font-weight: 500; line-height: 1; border: 1px solid var(--ltag); border-radius: 99px; padding: 0 .6cqw; }
+.sa .mstk .cl { font-weight: 400; white-space: nowrap; min-width: 0; }
+.sa .mstk .ss { display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 500; letter-spacing: -.04em; white-space: nowrap; min-width: 0; }
+.sa .mstk .ss .gw { font-weight: 700; }
+.sa .mstk .tg { display: flex; align-items: center; justify-content: center; font-weight: 500; white-space: nowrap; min-width: 0; }
+.sa .mstk .no { font-weight: 400; }
+.sa .mo { left: 57cqw; top: 114.2cqw; font-size: var(--a-m); font-weight: 700; line-height: normal; white-space: nowrap; }
+.sa .cnx { right: var(--edge); margin-right: .03em; top: 114.6cqw; font-size: var(--a-xs); font-weight: 400; line-height: normal; letter-spacing: -.03em; white-space: nowrap; }
+.sa .cnx b { font-weight: 700; }
+.sa .cnt { right: var(--edge); margin-right: .03em; bottom: calc(150cqw - 112.05cqw); width: max-content; max-width: 36cqw; text-align: right;
+  font-size: var(--a-xs); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
+.sa .cnt .it { white-space: nowrap; }
+.sa .cnt .h { font-weight: 700; }
+.sa .cwk { left: 57cqw; width: 36cqw; top: 119cqw; font-size: var(--a-s); font-weight: 500; line-height: normal; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; }
+.sa .cg { left: 57cqw; width: 36cqw; top: 122.2cqw; height: 21.1cqw; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.sa .cg .c { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; font-family: var(--f-latin); font-size: var(--a-s); font-weight: 500; line-height: normal; letter-spacing: -.02em; font-variant-numeric: proportional-nums; }
+.sa .cg .c.td { color: var(--white); font-weight: 700; }
+.sa .cg .c.td::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 3.7cqw; height: 3.7cqw; border-radius: 50%; background: var(--red); transform: translate(-50%, -50%); }
+
+/* =================== B: V2(src/page2.html) 바탕 — 뺄 것만 빼고 상자 바탕은 모두 투명. v10: 사용자 B 스케치(v9 B 위 빨간 펜) 반영 =================== */
+.sheet.sb { font-family: var(--f-pre); font-variant-numeric: tabular-nums; line-height: 1.35; }
+.sb .hz { font-family: var(--f-serif); font-weight: 600; }
+.sb .inner { position: absolute; inset: 8.2cqw 5.6cqw 4.6cqw; z-index: 2; display: flex; flex-direction: column; }
+.sb .panel { margin-left: -1.6cqw; margin-right: -1.6cqw; padding-left: 1.6cqw; padding-right: 1.6cqw; box-sizing: border-box; }
+/* 머리글 (v10): 가운데 있던 연도를 오른쪽 위(94.4)로. A처럼 로고와 같은 높이(숫자 높이 = 로고 글자 높이 2.145cqw → Inter Tight 2.95cqw)·같은 기준선
+   (flex 기준선: 로고 칸이 기준선을 정함 — 로고 글자 아랫선(viewBox 128.84) = 연도 기준선 = 10.756cqw, 로고 자리는 v9 그대로 8.6~10.8) */
+.sb .hdr { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; height: 3cqw; }
+.sb .brand { display: block; font-size: 0; line-height: 0; padding-top: .4cqw; min-width: 0; }
+.sb .wm { display: inline-block; vertical-align: calc(-2.2cqw * 1.16 / 58); width: 10.6cqw; height: 2.2cqw; color: var(--wm); }
+.sb .yr { font: 500 calc(2.2cqw * 56.56 / 58 / .728)/.5 var(--f-latin); letter-spacing: -.035em; white-space: nowrap; font-variant-numeric: lining-nums proportional-nums; }
+/* 본문 칸 자리(높이만 남김): 큰 날짜·영문 월·왼쪽 요일 단·오른쪽 일진 단은 일력 좌표로 따로 놓음 (네 기둥 이하 자리는 v9 그대로) */
+.sb .main { margin-top: 3cqw; height: 45.5cqw; }
+/* 큰 날짜 (v10 「가운데 정렬」): Inter Tight 350 45cqw, 자간 −.095em, 기준선 49.75cqw(v9 그대로), 잉크 가운데 x = 50cqw(스크립트) */
+.sb .num {
+  position: absolute; z-index: 2; font-family: var(--f-latin); font-weight: 350; font-size: 45cqw; line-height: 1;
+  letter-spacing: -.095em; white-space: nowrap; font-variant-numeric: lining-nums proportional-nums; top: calc(49.75cqw - .864em);
+}
+/* 영문 월: 큰 날짜 아래 가운데 50cqw (세로 자리 v9 그대로: 기준선 54.31). 끝 자간 .42em만큼 왼쪽에도 띄워 잉크 가운데를 맞춤 */
+.sb .mon { position: absolute; z-index: 2; left: 50cqw; top: 51.92cqw; transform: translateX(-50%); font-size: 2.4cqw; font-weight: 500; letter-spacing: .42em; padding-left: .42em; white-space: nowrap; }
+/* 왼쪽 요일 단 (v10): 한자 金曜日·가로 「금요일」 줄·가는 선 없앰 → 한글 요일 세로쓰기(금 / 요 / 일, V2 한자와 같은 5.6cqw·같은 글자 사이).
+   글자 열과 알약을 같은 세로축(12.6cqw = 단 5.6~19.6 가운데)에 맞추고, 단 아랫선(마지막 알약 테두리, 알약이 없으면 마지막 글자 잉크 아랫선) = 영문 월 기준선 54.31 */
+.sb .blc { position: absolute; z-index: 2; left: 5.6cqw; width: 14cqw; bottom: calc(150cqw - 54.31cqw); display: flex; flex-direction: column; align-items: center; gap: 1.5cqw; }
+.sb .vwd { display: flex; flex-direction: column; align-items: center; font-family: var(--f-serif); font-weight: 600; font-size: 5.6cqw; line-height: 1; }
+.sb .vwd .vh { position: relative; display: block; }
+.sb .vwd .vh + .vh { margin-top: .14em; }
+.sb .vwd:last-child { margin-bottom: .025em; }   /* 알약 없는 날: 마지막 글자(늘 「일」) 잉크 아랫선을 기준선에 (Noto Serif KR 한글은 글자 칸 아래로 조금 내려옴, 실측으로 맞춤) */
+/* 알림 알약: V2 「손없는 날」 알약 모양(바탕 없음). 절기·공휴일도 같은 모양으로 쌓음, 줄바꿈은 <wbr>에서만(띄어쓰기는 &nbsp;) */
+.sb .badge {
+  display: inline-block; max-width: 100%; box-sizing: border-box; border: 1px solid currentColor; text-align: center;
+  font-size: 2cqw; font-weight: 600; line-height: 1; letter-spacing: .02em;
+  padding: .6cqw 1.15cqw .65cqw; border-radius: 99px; word-break: keep-all; overflow-wrap: normal;
+}
+/* 오른쪽 일진 단 (v10): 음력·일주 칸·을사·풀이 모두 오른끝 = 음력 줄 오른끝(틀 94.4), 빨간 네모는 칸 오른쪽 아래에 붙어 함께(틀 밖 여백에 걸침, 스케치대로).
+   단 아랫선(풀이 잉크 아랫선) = 영문 월 기준선 54.31 (풀이 줄 상자 아래 0.58 = 잉크 아랫선, v9 실측) */
+.sb .brc { position: absolute; z-index: 2; right: 5.6cqw; bottom: calc(150cqw - 54.31cqw - .58cqw); display: flex; flex-direction: column; align-items: flex-end; }
+.sb .lun { font-size: 2.3cqw; font-weight: 500; letter-spacing: .02em; margin-right: calc(-.02em - var(--rb, 0em)); white-space: nowrap; }   /* 끝 자간·끝 숫자 여백만큼 밀어 잉크 오른끝 = 94.4 */
+.sb .ilj { position: relative; display: flex; margin-top: 2.8cqw; }
+.sb .ilj .cells { display: flex; border: 1px solid currentColor; }
+.sb .ilj .cell { width: 9.4cqw; height: 9.4cqw; display: flex; align-items: center; justify-content: center; font-family: var(--f-serif); font-weight: 600; font-size: 6.3cqw; line-height: 1; }
+.sb .ilj .cell + .cell { border-left: 1px solid currentColor; }
+.sb .ilj .sq { position: absolute; left: calc(100% + 1cqw); bottom: 0; width: 1.4cqw; height: 1.4cqw; background: var(--dot); }
+.sb .nm { display: flex; flex-direction: column; align-items: flex-end; margin-top: 2.2cqw; }
+.sb .nm .k { font-size: 3.5cqw; font-weight: 800; letter-spacing: .02em; margin-right: calc(-.02em - var(--rb, 0em)); line-height: 1.1; margin-top: .29cqw; white-space: nowrap; }
+.sb .nm .ani { font-size: 2.2cqw; font-weight: 600; margin-top: .48cqw; margin-right: calc(-1 * var(--rb, 0em)); white-space: nowrap; }
+/* 네 기둥 (가운데 띠): 4칸 같은 폭(5.6~94.4를 넷으로, 칸막이 간격 같음), 칸 안 글자는 칸 가운데 (칸 이름 끝 자간도 빼서 가운데) */
+.sb .pillars { margin-top: 1.4cqw; border-top: 1px solid transparent; border-bottom: 1px solid transparent; }
+.sb .prow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sb .pc { text-align: center; padding: 1.4cqw 0 calc(1.3cqw + 2.77cqw); border-left: 1px solid var(--mhair); min-width: 0; display: flex; flex-direction: column; align-items: center; }   /* 아래 2.77cqw = 지운 오행 줄 자리 */
+.sb .pc:first-child { border-left: 0; }
+.sb .pc .cap { font-size: 1.9cqw; letter-spacing: .08em; margin-right: -.08em; line-height: 1.2; white-space: nowrap; }
+.sb .pc .hj { font-family: var(--f-serif); font-weight: 600; font-size: 5.2cqw; line-height: 1.15; margin-top: .5cqw; letter-spacing: .06em; margin-right: -.06em; }
+.sb .pc .ko { font-size: 2.2cqw; font-weight: 600; letter-spacing: .24em; margin-right: -.24em; line-height: 1.3; }
+/* 도해 5종 (V2 그림): v10 순서 절기·달·띠·오행·시진, 5칸 같은 폭, 그림·글자는 칸 가운데 */
+.sb .dias { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1cqw; margin-top: 2cqw; padding-top: 1.7cqw; padding-bottom: 1.5cqw; }
+.sb .dia { min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.sb .dia svg { display: block; width: 15.8cqw; height: 15.8cqw; overflow: visible; }
+.sb .dia .lb { font-size: 2.35cqw; font-weight: 700; margin-top: 3.5cqw; white-space: nowrap; line-height: 1.25; }   /* 3.5 = V2 .5 + 지운 영문 줄 자리 3.0 */
+.sb .dia .va { font-size: 2.35cqw; font-weight: 500; margin-top: .15cqw; white-space: nowrap; line-height: 1.3; }
+.sb .dia .rg { font-size: 1.9cqw; font-weight: 500; white-space: nowrap; line-height: 1.3; letter-spacing: -.02em; }   /* v10 시진 범위 (A와 같은 형식) */
+.sb .dia .ln { fill: none; stroke: var(--mid); stroke-width: 1; }
+.sb .dia .fl { fill: var(--mid); stroke: none; }
+.sb .dia .fr { fill: var(--red); stroke: var(--mpaper); stroke-width: 1; }
+.sb .dia .fi { fill: var(--mid); stroke: var(--mpaper); stroke-width: 1; }
+.sb .dia .pp { fill: var(--mpaper); stroke: var(--mid); stroke-width: 1; }
+.sb .dia .hl { fill: none; stroke: var(--red); stroke-width: 1.6; }
+.sb .dia .hr { fill: var(--mpaper); stroke: var(--red); stroke-width: 1.6; }
+.sb .dia .ar { fill: var(--red); stroke: none; }
+/* v10 달 「밝기 움직이게」: 밝은 면 비율 = 엔진 달 조도(A와 같은 값), 선은 V2 그대로.
+   v11 (사용자 표 「달을 빗금, 안 보이는 부분 비게」): 밝은 면 = 빗금(가운데 띠 글자색), 어두운 면 = 비움 (v10의 흰 원판·어두운 면 빗금을 뒤집음) */
+.sb .dia .md { fill: #ffffff; stroke: none; }
+.sb .dia .mh { fill: url(#v8-hatch-k); stroke: none; }
+/* v11 검수: B 빗금도 같은 다이얼 선(.ln 1px)을 밝은 면 모양으로 잘라 씀(간격 MOON_HATCH.b), 번짐 = B 다이얼 이름·값 글자 번짐과 같은 값 */
+.sb.m-white .dia .mhatch { filter: drop-shadow(0 0 .6cqw rgba(0, 0, 0, .6)) drop-shadow(0 0 .2cqw rgba(0, 0, 0, .5)); }
+.sb.m-ink .dia .mhatch { filter: drop-shadow(0 0 .6cqw rgba(255, 255, 255, .6)) drop-shadow(0 0 .2cqw rgba(255, 255, 255, .5)); }
+/* v11 시진 시계 바늘 끝 점: v10 방식 그대로(.fr = 빨강 #d01f2c + 대비 테두리 --mpaper), 빨강 규칙 안 씀 */
+.sb .dia text { fill: var(--mid); stroke: none; text-anchor: middle; }
+.sb .dia text.w { fill: var(--mpaper); }
+.sb .dia .sr { font-family: var(--f-serif); font-weight: 600; }
+.sb .dia .sn { font-family: var(--f-pre); font-weight: 500; }
+/* v11(Aside 6번): 가운데 띠(네 기둥 줄·다이얼 이름·값·시진 범위) 원화 위 글자 옅은 그림자 — 흰 글자엔 검은 번짐, 검은 글자엔 흰 번짐 */
+.sb.m-white .pc .cap, .sb.m-white .pc .hj, .sb.m-white .pc .ko, .sb.m-white .dia .lb, .sb.m-white .dia .va, .sb.m-white .dia .rg { text-shadow: 0 0 .6cqw rgba(0, 0, 0, .6), 0 0 .2cqw rgba(0, 0, 0, .5); }
+.sb.m-ink .pc .cap, .sb.m-ink .pc .hj, .sb.m-ink .pc .ko, .sb.m-ink .dia .lb, .sb.m-ink .dia .va, .sb.m-ink .dia .rg { text-shadow: 0 0 .6cqw rgba(255, 255, 255, .6), 0 0 .2cqw rgba(255, 255, 255, .5); }
+/* 하단: 왼쪽 = V2 메모 칸 자리(나의 사주원국), 오른쪽 = 미니 달력. v10: 두 칸 높이를 같게(stretch) */
+.sb .bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: stretch; gap: 3cqw; }
+/* 나의 사주원국 (v10 스케치 「상·하」 → 위아래로 펼침): 머리 줄 = 달력 머리(「2026년 11월」) 줄, 칸 이름 줄 = 달력 요일 줄,
+   마지막 십성 줄 = 달력 마지막 주 줄, 그 사이(신살·십성 첫 줄)는 줄 간격 같게 (align-content: space-between) */
+.sb .notes { flex: 0 0 auto; width: 37cqw; min-width: 0; display: flex; flex-direction: column; padding-top: 1.3cqw; padding-bottom: 1.1cqw; font-size: 2.15cqw; line-height: 1.35; word-break: keep-all; }
+.sb .notes .mhd { margin: 0 0 .5cqw; font-size: 2.3cqw; font-weight: 500; white-space: nowrap; }
+.sb .notes .mhd b { font-weight: 700; }
+.sb .notes .mhd .ex { font-size: 1.75cqw; font-weight: 500; }
+.sb .notes .mc { flex: 1 1 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); align-content: space-between; text-align: center; }
+.sb .notes .cl { height: 2.7cqw; display: flex; align-items: center; justify-content: center; font-size: 1.75cqw; font-weight: 500; white-space: nowrap; min-width: 0; }
+.sb .notes .ss { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(2 * 1.35 * 1.75cqw); font-size: 1.75cqw; font-weight: 500; white-space: nowrap; min-width: 0; }
+.sb .notes .ss .gw { font-weight: 700; }
+.sb .notes .tg { height: 3.45cqw; display: flex; align-items: center; justify-content: center; font-weight: 500; white-space: nowrap; min-width: 0; }
+.sb .mini { width: 52cqw; flex: 0 0 auto; padding-top: 1.3cqw; padding-bottom: 1.1cqw; }
+.sb .mini .mh { position: relative; display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .5cqw; }
+.sb .mini .mh b { font-size: 2.3cqw; font-weight: 700; margin-left: 5.4cqw; }   /* v10: 왼끝 = 달력 첫 열(월) 칸 왼끝 (앞 5.4cqw = 비운 주 번호 칸) */
+.sb .mini .mh span { font-size: 1.75cqw; font-weight: 500; white-space: nowrap; }   /* ISO WEEK 자리: 다음 절기 (이름표 단계 1.75 = 달력 요일 줄) */
+.sb .mini .mh .nt { position: absolute; right: 0; bottom: 100%; margin-bottom: .25cqw; }   /* 그날 절기·공휴일·손없는 날: 다음 절기 줄 바로 위 */
+.sb .mini .mh .h { font-weight: 700; }
+.sb .mini .g { display: grid; grid-template-columns: 5.4cqw repeat(7, 1fr); }   /* 첫 칸(주 번호 칸)은 비워 둠 */
+.sb .mini .c { position: relative; height: 3.45cqw; display: flex; align-items: center; justify-content: center; font-size: 2.15cqw; font-weight: 500; }
+.sb .mini .hd { font-size: 1.75cqw; height: 2.7cqw; font-weight: 500; }
+.sb .mini .rx { font-weight: 600; }
+/* v10 오늘 「원」: 두 자리 숫자를 넉넉히 감싸는 4cqw 원(숫자 잉크 가운데 = 칸 가운데), 선 1.5px */
+.sb .mini .td::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 4cqw; height: 4cqw;
+  margin: -2cqw 0 0 -2cqw; border: 1.5px solid var(--red); border-radius: 50%; box-sizing: border-box;
+}
+/* v10: 절입일 빨간 점(.tm::after) 없앰 (사용자 정정) */
+
+/* v11 낙관 (사용자 PPT 4번 장): 확정 로고 UNLN_낙관_잠금형.svg의 낙관 + 「언씬라인」(모양 그대로, 사주 슬로건·크림 바탕 뺌).
+   하단 블록 아래 시트 안, 아랫선 148.5cqw(≤ 149), 오른끝 = 콘텐츠 오른끝(A 93 · B 94.4 = 「언씬라인」 잉크 오른끝).
+   낙관 높이 3cqw, 폰에서 12px 아래로 안 내려감. 낙관은 레드 #d01f2c·흰 십자선 그대로, 「언씬라인」은 흰색 */
+.seal { position: absolute; z-index: 3; bottom: 1.5cqw; height: max(3cqw, 12px); width: calc(max(3cqw, 12px) * 264.95 / 112); display: block; overflow: visible; color: var(--white); }
+.sa .seal { right: var(--edge); }
+.sb .seal { right: 5.6cqw; }
+
+@media (prefers-reduced-motion: no-preference) { .seg button { transition: background-color .15s; } }
+/* ============ v13 A: 사용자 목업(1.png, 빨강·파랑 안내선) 좌표 그대로 ============
+   자리·크기·간격 = 목업 실측(_검증/v13.mock.json, 시트 좌우 끝·물결 윗끝으로 눈금). 글자 내용은 엔진 값.
+   글자 크기 = 목업 잉크 폭·높이에 가장 가깝게(가로·세로 오차 최대값이 가장 작게), 자리 = 아래 translate(빌드가 src/pos13.json에서 넣음) */
+.sa .wm { height: 3.66cqw; width: calc(3.66cqw * 267 / 58); vertical-align: calc(-3.66cqw * 1.16 / 58); }
+.sa .yr { font-size: 5.6cqw; }
+.sa .num { letter-spacing: -.086em; }                       /* 목업 「28」 잉크 폭 42.79cqw */
+.sa .rc { right: 10.39cqw; }                                 /* 오른쪽 단 오른끝 89.61 */
+.sa .rc .wd { font-size: 3.16cqw; }
+.sa .rc .lun { font-size: 2.54cqw; }
+.sa .rc .nt { font-size: 2.01cqw; }
+.sa .rc .ilj { font-size: 7.64cqw; }
+.sa .dias { top: 81.02cqw; }                                 /* 다이얼 가운데 87.77 */
+.sa .dia:nth-child(1) { left: 15.43cqw; } .sa .dia:nth-child(2) { left: 32.79cqw; } .sa .dia:nth-child(3) { left: 50cqw; }
+.sa .dia:nth-child(4) { left: 67.75cqw; } .sa .dia:nth-child(5) { left: 84.96cqw; }
+.sa .dia .lb { font-size: 2.36cqw; }
+.sa .dia .va { font-size: 2.32cqw; }
+.sa .dia .rg { font-size: 2.1cqw; }
+.sa .mse { left: 9.61cqw; font-size: 2.98cqw; }
+.sa .rl1 { left: 9.61cqw; width: 42.79cqw; top: 112.75cqw; }
+.sa .rl2 { left: 56.12cqw; width: 35.66cqw; top: 113.95cqw; }
+.sa .prow { left: 9.45cqw; width: 43.4cqw; }
+.sa .pl { font-size: 2.96cqw; }
+.sa .phj { font-size: 4.96cqw; }
+.sa .pko { font-size: 2.99cqw; }
+/* 내 사주로 본 오늘: 목업 줄 가운데 130.39 · (선 131.24) · 132.02 · 134.03(2줄) · 137.2 · 140.08, 칸 가운데 15.25·26.25·37.07·48.0 */
+.sa .mstk { left: 9.79cqw; width: 43.68cqw; top: 129.46cqw; height: auto; align-content: start;
+  grid-template-rows: 1.86cqw 1.4cqw 2.62cqw 3.72cqw 2.04cqw; font-size: 1.2cqw; }
+.sa .mstk > * { align-self: center; }
+.sa .mstk .mine { width: 42.46cqw; }
+.sa .mrl { left: 9.8cqw; width: 42.6cqw; top: 131.18cqw; }
+.sa .mo { left: 55.97cqw; font-size: 3.37cqw; }
+.sa .cnx { right: 10.39cqw; font-size: 1.76cqw; }
+.sa .cwk { left: 55.84cqw; width: 35.71cqw; font-size: 2.71cqw; }
+.sa .cg { left: 55.68cqw; width: 35.93cqw; top: 119.16cqw; height: 22.24cqw; }
+.sa .cg .c { font-size: 2.68cqw; }
+.sa .cg .c.td::before { width: 3.64cqw; height: 3.64cqw; }
+.sa .mstk .mine .tag { font-size: .9em; line-height: .8; }   /* 예시 표 테두리가 제목 아래 선에 닿지 않게 */
+.sa .mstk .ss { line-height: .9; }
+
+/* ============ v16 A (2026-11-29 사용자 지시) ============ */
+/* 3) 만세력 머리 작게(2.98 → 2.5cqw), 기준선 = 달력 「○월」 기준선. 아래 가는 선 = 달력 선(.rl2)과 같은 y·두께·색 */
+.sa .mse { font-size: 2.5cqw; }
+.sa .rl1 { top: 113.95cqw; }
+/* 6) 만세력 한글 읽기 작게(2.99 → 2.4cqw), 칸 가운데 그대로 */
+.sa .pko { font-size: 2.4cqw; }
+/* 7) 내 사주로 본 오늘: 글자 키움(1.2 → 1.8cqw), 십성 두 줄 → 한 줄(천간·지지), 줄 간격 줄임 */
+.sa .mstk { font-size: 1.8cqw; grid-template-rows: 1.25em 1.85em 2.3em 1.4em; }
+.sa .mrl { top: 132.05cqw; }   /* 제목(+예시 표) 아랫선 ~ 칸 이름 잉크 윗선 가운데 */
+.sa .mstk .ss { line-height: 1.08; }   /* 신살 2개(예: 문창귀인·월천살)가 겹치지 않게 (v13 .9 → 1.08) */
+/* 2) 빨강 항상(tone16): 대비가 낮은 원화에서도 읽히게 빨강 글자에만 다이얼과 같은 옅은 번짐 — 흰 글자 띠 = 검은 번짐, 검정 글자 띠 = 흰 번짐 (오늘 원·빨간 요일 칩 제외) */
+.sa.l-white .zl .rx:not(.td), .sa.u-white .zu .rx:not(.wd) { text-shadow: 0 0 .5cqw rgba(0, 0, 0, .55), 0 0 .15cqw rgba(0, 0, 0, .45); }
+.sa.l-ink .zl .rx:not(.td), .sa.u-ink .zu .rx:not(.wd) { text-shadow: 0 0 .5cqw rgba(255, 255, 255, .55), 0 0 .15cqw rgba(255, 255, 255, .45); }
+
+/* ============ v18 (2026-11-29 사용자 지시) ============ */
+/* A 3) 제목 아래 선 ↔ 칸 이름 +0.6cqw: 칸 이름 +0.6 · 신살 +0.3 · 십성 +0.3 (pos18.json cl·ss·tg1) */
+/* A 4) 만세력 칸 이름 「시주(현재)」: 괄호 부분 .62em */
+.sa .pl .pp { font-size: .62em; letter-spacing: -.02em; }
+/* A 5) 달력 선 ↔ 요일 줄 +0.6cqw (pos18.json cwk), 날짜 칸 윗선도 +0.6 */
+/* A 2) 하단 맞춤 규칙: 달력 마지막 주 가운데 y를 달마다 같게 — 칸 높이 = D × 2w/(2w−1) (w = 주 수, --cgk = 스크립트), 윗선 고정.
+   마지막 주 숫자 잉크 아랫선 = 십성 줄 잉크 아랫선 */
+.sa .cg { top: 119.76cqw; height: calc(var(--cgD, 21.1cqw) * var(--cgk, 1.1111)); }
+/* 12) 빨간 날(일요일·공휴일) 큰 날짜 빨강 — 늘 빨강(윗단 검정 글자 = --rd, 흰 글자 = --red-tint) */
+.sheet .num.zu.rx { color: var(--hred); }
+
+/* ---------- B ---------- */
+/* 11) 윗단 = A와 같은 홈 17개 마스크 + 홈 그림자, 회색 띠·점 없앰 */
+.sheet.sb {
+  -webkit-mask:
+    radial-gradient(24.65% 50% at 50% 0, transparent 96%, #000 100%) 0 0 / calc(100% / 17) 2.1333% repeat-x,
+    linear-gradient(transparent 2%, #000 2%) 0 0 / 100% 100% no-repeat;
+  mask:
+    radial-gradient(24.65% 50% at 50% 0, transparent 96%, #000 100%) 0 0 / calc(100% / 17) 2.1333% repeat-x,
+    linear-gradient(transparent 2%, #000 2%) 0 0 / 100% 100% no-repeat;
+}
+.sb .bind { display: block; height: 2.4cqw;
+  background: radial-gradient(1.45cqw 1.6cqw at 50% 0, rgba(0, 0, 0, .28) 96%, rgba(0, 0, 0, .14) 110%, rgba(0, 0, 0, 0) 131%) 0 0 / calc(100% / 17) 100% repeat-x; }
+.sb .bind::after { display: none; }
+/* 8) 로고 80% (높이 2.2 → 1.76cqw), 9) 연도 115% (2.947 → 3.389cqw). 로고 아랫선(= 연도 기준선) 그대로 */
+.sb .wm { height: 1.76cqw; width: 8.48cqw; vertical-align: calc(-1.76cqw * 1.16 / 58); }
+.sb .brand { padding-top: var(--b-brand-pt, .84cqw); }
+.sb .yr { font-size: 3.389cqw; }
+/* 6) 요일 세로 글자: 큰 날짜 잉크 가운데(33.4) 높이에 고정, 알약은 그 아래로 (요일 자리 날마다 같음). 빨간 날 = 늘 빨강 */
+.sb .blc { top: var(--b-vwd-top, 24.2cqw); bottom: auto; }
+.sheet.sb .zu .vwd.rx, .sheet.sb .zu .vwd.rx .vh { color: var(--hred); font-weight: 600; }
+.sb.u-white .vwd.rx { text-shadow: 0 0 .5cqw rgba(0, 0, 0, .55), 0 0 .15cqw rgba(0, 0, 0, .45); }
+.sb.u-ink .vwd.rx { text-shadow: 0 0 .5cqw rgba(255, 255, 255, .55), 0 0 .15cqw rgba(255, 255, 255, .45); }
+/* 10) 네 기둥·다이얼 줄을 아래로 */
+.sb .pillars { margin-top: var(--b-pil-mt, 4.9cqw); }
+/* 7) B 다이얼 = A 다이얼 (그림 A_SVG, 크기·글자 A와 같음: 그림 13.5 · 이름 2.36 · 값 2.32 · 시진 범위 2.1cqw) */
+.sb .dia svg { width: 13.5cqw; height: 13.5cqw; }
+.sb .dia .lb { font-size: 2.36cqw; font-weight: 400; line-height: 1.1; margin-top: .62cqw; }
+.sb .dia .va { font-size: 2.32cqw; font-weight: 650; line-height: 1.1; margin-top: .68cqw; }
+.sb .dia .rg { font-family: var(--f-latin); font-size: 2.1cqw; font-weight: 500; line-height: 1.1; letter-spacing: -.03em; margin-top: .48cqw; }
+.sb .dia .ln { fill: none; stroke: var(--mid); stroke-width: 1.2px; }
+.sb .dia .nd { fill: var(--mnode); stroke: var(--mid); stroke-width: 1.2px; }
+.sb .dia .nw { fill: var(--mid); stroke: var(--mid); stroke-width: 1.2px; }
+.sb .dia .rf { fill: var(--mfill); stroke: none; }
+.sb .dia .rl { fill: none; stroke: var(--mfill); stroke-width: 2.6px; stroke-linecap: round; }
+.sb .dia .rr { fill: var(--mnode); stroke: var(--mfill); stroke-width: 2.4px; }
+.sb .dia .hdot { fill: var(--mfill); stroke: none; }
+.sb .dia .hc { fill: var(--mid); stroke: none; }
+.sb .dia text { fill: var(--mid); stroke: none; text-anchor: middle; font-family: var(--f-serif); font-weight: 600; }
+.sb .dia text.k { fill: var(--mknock); }
+.sb.m-white .dia .mhatch { filter: drop-shadow(0 0 .5cqw rgba(0, 0, 0, .55)) drop-shadow(0 0 .15cqw rgba(0, 0, 0, .45)); }
+.sb.m-ink .dia .mhatch { filter: drop-shadow(0 0 .5cqw rgba(255, 255, 255, .55)) drop-shadow(0 0 .15cqw rgba(255, 255, 255, .45)); }
+
+/* ============ v19 (2026-11-29 사용자 지시, v18 A 2026-11-28 화면) ============ */
+/* 3) (v20 지시 1로 되돌림: 빨강은 바탕별 v18 색, B 흰 바탕만 #d01f2c) */
+/* 1) B 하단 달력 일요일·공휴일 숫자 늘 빨강: tone19 b 하단 빨강 칸(5) 모두 1 + A와 같은 옅은 번짐 */
+.sb.l-white .zl .rx { text-shadow: 0 0 .5cqw rgba(0, 0, 0, .55), 0 0 .15cqw rgba(0, 0, 0, .45); }
+.sb.l-ink .zl .rx { text-shadow: 0 0 .5cqw rgba(255, 255, 255, .55), 0 0 .15cqw rgba(255, 255, 255, .45); }
+/* 4) A 빨간 날 요일: 빨간 칩(배경·안쪽 여백) 없앰 → 보통 날과 같은 자리·크기, 색만 빨강(+ 다른 빨강 글자와 같은 번짐) */
+/* 4) A 요일 머리 줄 폭 = 날짜 칸 폭(35.71 → 35.93cqw), 왼끝도 같게(pos19 cwk dx −0.23) → 「일」이 일요일 열 가운데 */
+.sa .cwk { width: 35.93cqw; }
+/* 5) B 요일 세로 글자 = 늘 기본색(빨강 없음, page19). 알약: 공휴일만 빨강(.hol, 테두리 currentColor도 빨강), 절기·손없는 날 = 기본색. 굵기 v18 그대로 */
+.sheet.sb .zu .badge.hol { color: var(--hred); }
+/* 6) B 하단(내 사주로 본 오늘 · 달력)을 4.2cqw 위로: 730일 중 가장 좁은 도해↔하단 간격 9.41과 하단↔낙관 간격 0.92를 같게((9.41 − 0.92) / 2 ≈ 4.2) */
+.sb .bottom { margin-bottom: 4.2cqw; }
+/* 7) B 로고 높이 1.76 → 2.56cqw: 로고 글자 높이(56.56/58) = 연도 숫자 높이(윗선~기준선 2.50cqw 실측) → 2.50 × 58 / 56.56 = 2.56.
+   폭은 v18 비율 그대로(8.48/1.76), 로고 아랫선 = 연도 기준선 그대로(위 여백을 늘어난 만큼 줄임: .84 − .8 × 56.84/58) */
+.sb .wm { height: 2.56cqw; width: calc(2.56cqw * 8.48 / 1.76); vertical-align: calc(-2.56cqw * 1.16 / 58); }
+.sb .brand { padding-top: calc(.84cqw - .8cqw * 56.84 / 58 + .002cqw); }   /* +.002 = 레이아웃 반올림 보정(연도 상자 y가 v18과 0.00px 같게, 1400·430 실측) */
+/* 8) 달 빗금: 검은/흰 번짐(drop-shadow) 없앰 → 빗금 사이로 원화가 그대로 보임. 빗금 간격 ×1.8(page19 MOON_HATCH), 둥근 테두리 그대로 */
+.sa.m-white .dia .mhatch, .sa.m-ink .dia .mhatch, .sb.m-white .dia .mhatch, .sb.m-ink .dia .mhatch { filter: none; }
+
+/* ============ v20 (2026-11-29 사용자 지시) ============ */
+/* 2) A 빨간 날 요일 = v18 빨간 캡슐(흰 글자). 글자 자리는 보통 날과 같게 고정(v19: 잉크 오른끝 89.56), 캡슐은 ::before로 글자 뒤에(레이아웃 영향 없음).
+   캡슐 크기 = v18 칩(글자 상자 + 위아래 .025em · 좌우 .55em). 자리 = 글자 잉크 가운데(실측: 글자 상자 가운데보다 잉크가 아래 .069em · 왼쪽 .016em → 캡슐을 그만큼 옮김) */
+.sa .rc .wd.rx { color: var(--white); }
+.sa .rc .wd.rx::before { translate: -.016em .069em; content: ""; position: absolute; z-index: -1; left: -.55em; right: -.55em; top: -.025em; bottom: -.025em; border-radius: 99px; background: var(--red); }
+/* 3) A 일주 한자 80% (7.64 → 6.112cqw). 오른끝(글자 오른쪽 여백 em 보정) 그대로, 일주풀이와 잉크 간격 × 0.8 (2.22 → 1.78cqw): pos20 ilj dy −2.56 → −1.41 */
+.sa .rc .ilj { font-size: 6.112cqw; }
+/* 4) 달 명암 경계선 = 테두리와 같은 선(.ln) — page20 A_SVG.moon (B도 같은 그림) */
+/* 5) B 일주 박스 70% (칸 9.4 → 6.58cqw), 한자 80% (6.3 → 5.04cqw). 한자 잉크를 칸 정가운데(page20 BHJ_INK 표로 글자를 거꾸로 옮김),
+   오른쪽 한자 잉크 오른끝 = 오른쪽 단 오른끝 94.4 (박스는 글자 둘레, 오른쪽으로 넘침 = 칸 반 폭 − 잉크 반 폭 + 테두리 1px).
+   음력·일주풀이 자리는 그대로: 줄어든 높이 2.82를 위아래 여백에 반씩(1.41) */
+.sb .ilj { margin-top: 4.21cqw; margin-right: calc(-1 * (3.29cqw - .5 * var(--ijw, 1) * 5.04cqw) - 1px); }
+.sb .ilj .cell { width: 6.58cqw; height: 6.58cqw; font-size: 5.04cqw; }
+.sb .ilj .cell .g { display: block; line-height: 1; }
+.sb .nm { margin-top: 3.61cqw; }
+/* 6) B 원화 없음: 흰 바탕 + 상단 홈·홈 그림자 그대로 + 하단 검정 띠(도해 잉크 아랫선 최대 108.24 ~ 하단 잉크 윗선 최소 113.45 가운데 110.8cqw부터 끝까지).
+   글자색은 page20 paint: 윗단·가운데 짙은 글자(--k #1b1b1b), 하단 흰 글자. 빨강: 흰 바탕 #d01f2c, 검정 띠 v18 #f36458 */
+.sheet.sb { background: #ffffff; }
+.sb .bband { position: absolute; left: 0; right: 0; top: 110.8cqw; bottom: 0; background: var(--black); }
+/* 7) B 공휴일 알약 = 빨강(#d01f2c) 바탕 · 흰 글자 (테두리도 빨강). 절기·손없는 날은 v19 그대로 */
+.sheet.sb .zu .badge.hol { color: var(--white); background: var(--red); border-color: var(--red); }
+
+/* ============ v21 (2026-11-29 사용자 목업 v21 A·B + 그리드, _검증/v21.grid.json · v21.mock.json) ============ */
+/* 공통: 달 빗금 선 굵기 ×0.7 (1.2 → .84px, 간격 ×0.7은 page21 MOON_HATCH). 테두리·명암 경계선은 그대로 */
+.sa .dia .mhatch .ln, .sb .dia .mhatch .ln { stroke-width: .84px; }
+/* 오행의 흰 원 채움만 불투명도 80%. 검은 채움, 테두리, 글자는 그대로. */
+.m-ink .dia svg[aria-label^="오행 "] :is(.nd, .rr),
+.m-white .dia svg[aria-label^="오행 "] .nw { fill: rgba(255, 255, 255, .8); }
+/* 공통: 낙관 자리 A·B 같게 (목업 A·B 낙관 실측 평균, 일력 오른쪽·아래에서) */
+.sa .seal, .sb .seal { right: var(--seal-r, 7.35cqw); bottom: var(--seal-b, 2.6cqw); }
+
+/* ---------- A (빨강 그리드) ---------- */
+/* 오른쪽 위 = 가운데 정렬 묶음: 가운데 x 82.77 (빨강 세로선 74.48 · 91.06 가운데 = 목업 묶음 가운데) */
+.sa .rc { right: auto; left: 82.77cqw; }
+.sa .rc .en, .sa .rc .wd, .sa .rc .lun, .sa .rc .npl, .sa .rc .ilj, .sa .rc .nick { right: auto; left: 0; transform: translate(-50%, -50%); }
+.sa .rc .en { margin-right: 0; padding-left: .08em; }   /* 끝 자간만큼 앞에도 → 잉크 가운데 */
+/* 알림 캡슐: 공휴일 = 빨강 칠·흰 글자, 절기·손없는 날 = 테두리. 묶음 폭 18.5cqw → 목업처럼 두 개 · 한 개로 줄바꿈(어린이날·입하·손없는 날 같은 긴 날도 2줄) */
+.sa .rc .npl { top: 33cqw; width: 18.5cqw; display: flex; flex-wrap: wrap; justify-content: center; gap: .6cqw .5cqw; white-space: normal; }
+.sa .rc .badge { display: inline-block; box-sizing: border-box; border: 1px solid currentColor; color: var(--up); font-size: 1.75cqw; font-weight: 600; line-height: 1; letter-spacing: .02em;
+  padding: .62cqw 1.2cqw .62cqw; border-radius: 99px; white-space: nowrap; word-break: keep-all; }
+.sa .rc .badge.hol { color: var(--white); background: var(--red); border-color: var(--red); }
+/* 원고지 두 칸 박스 + 빨간 점 (B와 같은 꼴): 칸 6.85cqw, 한자 = 칸 × 0.766 (B 5.04/6.58), 점 1.4cqw = 박스 오른쪽 아래 .78cqw 옆. 묶음 가운데 = 박스 + 점 가운데 */
+.sa .rc .ilj { top: 42cqw; margin-top: 0; display: flex; font-family: var(--f-serif); font-weight: 600; font-size: 5.25cqw; line-height: 1; padding-right: 2.18cqw; }
+.sa .rc .ilj .cells { display: flex; border: 1px solid currentColor; }
+.sa .rc .ilj .cell { width: 6.85cqw; height: 6.85cqw; display: flex; align-items: center; justify-content: center; }
+.sa .rc .ilj .cell + .cell { border-left: 1px solid currentColor; }
+.sa .rc .ilj .cell .g { display: block; line-height: 1; }
+.sa .rc .ilj .sq { position: absolute; left: calc(100% - 1.4cqw); bottom: 0; width: 1.4cqw; height: 1.4cqw; background: var(--dot); }
+.sa .rc .nick { margin-top: 0; }
+
+/* ---------- B (파랑 그리드) ---------- */
+/* 하단 검정 띠 없음 → 낙관 「언씬라인」도 짙은 글자 */
+.sb .seal { color: var(--k); }
+/* 왼쪽: 세로 요일 옆에 세로 알림 캡슐(아랫선 맞춤) */
+.sb .blc { flex-direction: row; align-items: flex-end; width: auto; gap: 1.6cqw; }
+.sb .vwd:last-child { margin-bottom: 0; }
+.sb .badge { writing-mode: vertical-rl; text-orientation: upright; padding: 1.1cqw .55cqw; letter-spacing: .1em; }
+/* 오른쪽 묶음 = 음력 · 박스 + 빨간 점 · 일주풀이, 가운데 정렬 (가운데 x = 목업 박스 + 점 가운데) */
+.sb .brc { right: auto; left: 86.93cqw; transform: translateX(-50%); align-items: center; }
+.sb .lun { margin-right: 0; }
+.sb .ilj { margin-right: 0; padding-right: 2.4cqw; }
+.sb .ilj .sq { left: calc(100% - 1.4cqw); }
+.sb .nm { align-items: center; }
+.sb .nm .ani { margin-right: 0; }
+/* v21 크기 맞춤(목업 v21 A 잉크 폭·높이 비 평균, _검증/v21.resid.json 1차): MONTH 2.485 → 2.86 · 요일 3.16 → 3.95 · 음력 2.54 → 2.79cqw */
+.sa .rc .en { font-size: 2.86cqw; }
+.sa .rc .wd { font-size: 3.95cqw; }
+.sa .rc .lun { font-size: 2.79cqw; }
+/* v21 B 오른쪽 묶음 간격 = 목업(음력 ↔ 박스 1.58 · 박스 ↔ 일주풀이 .64cqw): 박스 위 여백 4.21 → .82, 일주풀이 위 3.61+.48 → .2 */
+.sb .ilj { margin-top: .82cqw; }
+.sb .nm { margin-top: 0; }
+.sb .nm .ani { margin-top: .2cqw; }
+/* v21 B 세로 알림 캡슐 높이 = 목업(9.34cqw, 「설날」): 위아래 안쪽 여백 1.1 → 1.85cqw */
+.sb .badge { padding-top: 1.85cqw; padding-bottom: 1.85cqw; }
+/* v21 B 일주풀이 크기 = 목업 잉크 폭(12.52 / 14.3) → 2.2 × .875 = 1.93cqw */
+.sb .nm .ani { font-size: 1.93cqw; }
+/* v21 검사(730일): 긴 알림(대체공휴일 등) 세로 캡슐이 요일보다 길면 묶음이 커져 요일이 내려감 → 묶음 높이 = 요일 높이(18.36cqw)로 고정, 긴 캡슐은 아랫선 맞춘 채 위로 넘침 */
+.sb .blc { height: 18.36cqw; }
+/* v21 검사(2026-05-25 알림 3개): 세로 캡슐 사이 간격 1.6 → .3cqw(요일 ↔ 첫 캡슐 1.6은 그대로) — 셋째 캡슐이 큰 날짜에 닿지 않게 */
+.sb .blc { gap: .3cqw; }
+.sb .blc .badge:first-of-type { margin-left: 1.1cqw; }
+/* v13 칸별 자리 (src/pos21.json) */
+.sa .hd .lw { translate: 0.64cqw 0cqw; }
+.sa .hd .yr { translate: -1.08cqw 0.5cqw; }
+.sa .num { translate: 2.17cqw -1.81cqw; }
+.sa .rc .en { translate: 0cqw -1.77cqw; }
+.sa .rc .wd { translate: -0.16cqw -1.49cqw; }
+.sa .rc .lun { translate: -0.16cqw -2.11cqw; }
+.sa .rc .npl { translate: 0.04cqw 0.05cqw; }
+.sa .rc .ilj { translate: 0.07cqw 0.08cqw; }
+.sa .rc .nick { translate: 0.11cqw -1.89cqw; }
+.sa .dia:nth-child(1) svg { translate: 0cqw 0.23cqw; }
+.sa .dia:nth-child(2) svg { translate: -0.22cqw 0.55cqw; }
+.sa .dia:nth-child(3) svg { translate: -0.46cqw 0.18cqw; }
+.sa .dia:nth-child(4) svg { translate: -0.16cqw 0.14cqw; }
+.sa .dia:nth-child(5) svg { translate: 0cqw 0.38cqw; }
+.sa .dia:nth-child(1) .lb { translate: -0.79cqw 0.62cqw; }
+.sa .dia:nth-child(2) .lb { translate: -0.01cqw 0.62cqw; }
+.sa .dia:nth-child(3) .lb { translate: 0.32cqw 0.62cqw; }
+.sa .dia:nth-child(4) .lb { translate: 0.14cqw 0.62cqw; }
+.sa .dia:nth-child(5) .lb { translate: 0.55cqw 0.62cqw; }
+.sa .dia:nth-child(1) .va { translate: -0.61cqw 0.72cqw; }
+.sa .dia:nth-child(2) .va { translate: -0.23cqw 0.8cqw; }
+.sa .dia:nth-child(3) .va { translate: 0.22cqw 0.72cqw; }
+.sa .dia:nth-child(4) .va { translate: 0.21cqw 0.74cqw; }
+.sa .dia:nth-child(5) .va { translate: 0.83cqw 0.74cqw; }
+.sa .dia .rg { translate: -0.49cqw 1.54cqw; }
+.sa .mse { translate: -0.28cqw -3.02cqw; }
+.sa .prow.pl { translate: -0.21cqw -2.94cqw; }
+.sa .prow.phj { translate: 0.07cqw -1.71cqw; }
+.sa .prow.pko { translate: -0.25cqw -0.88cqw; }
+.sa .mstk .mine { translate: 0.37cqw 0.34cqw; }
+.sa .mstk .cl { translate: -0.13cqw 0.84cqw; }
+.sa .mstk .ss { translate: 0cqw 0.57cqw; }
+.sa .mstk .tg { translate: -0.12cqw 0.45cqw; }
+.sa .mo { translate: 0.02cqw -3.25cqw; }
+.sa .cnx { translate: 0.01cqw -2.45cqw; }
+.sa .cwk { translate: -0.34cqw -2.07cqw; }
+.sa .cg { translate: 0.1cqw 0.05cqw; }
+.sa .seal { translate: 0cqw 0cqw; }
+/* v21 B 칸별 자리 (src/pos21.json b) */
+.sb .num { translate: 0.17cqw -0.06cqw; }
+.sb .mon { translate: 0.06cqw 0.26cqw; }
+.sb .blc { translate: 4.01cqw 1.6cqw; }
+.sb .brc .lun { translate: 0.76cqw -13.61cqw; }
+.sb .brc .ilj { translate: -0.07cqw -14.13cqw; }
+.sb .brc .nm { translate: -0.96cqw -13.04cqw; }
+.sb .pillars { translate: 0cqw 0.18cqw; }
+.sb .dias { translate: 0cqw 0.27cqw; }
+.sb .notes .mhd { translate: 1.89cqw 0.42cqw; }
+.sb .mini .mh b { translate: 1.84cqw 0.48cqw; }
+.sb .mini .mh .nx { translate: -1.66cqw 0.6cqw; }
+.sb .notes .cl { translate: 0cqw 0.44cqw; }
+.sb .notes .ss { translate: 0cqw 0.35cqw; }
+.sb .mini .c.hd { translate: 0cqw 0.3cqw; }
+.sb .mini .c:not(.hd) { translate: 0cqw 0.03cqw; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1 class="sr-only">만세력 일력 (언씬라인), 새 배치와 V2 배치</h1>
+  <div class="toolbar">
+    <button type="button" class="btn" id="prev" aria-label="하루 전으로">어제</button>
+    <button type="button" class="btn" id="today" aria-label="오늘로">오늘</button>
+    <button type="button" class="btn" id="next" aria-label="하루 뒤로">내일</button>
+  </div>
+  <div class="seg" role="group" aria-label="볼 배치">
+    <button type="button" data-v="a" aria-pressed="true">새 배치</button>
+    <button type="button" data-v="b" aria-pressed="false">V2 배치</button>
+  </div>
+
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="v4-hatch" patternUnits="userSpaceOnUse" width="3.2" height="3.2" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="3.2" stroke="#0f0f0f" stroke-width="1"/>
+      </pattern>
+      <!-- B 달 빗금 (V2 unln-hatch): 검정 글자 띠 / 흰 글자 띠 -->
+      <pattern id="v8-hatch-k" patternUnits="userSpaceOnUse" width="2.6" height="2.6" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="2.6" stroke="#1b1b1b" stroke-width="1.15"/>
+      </pattern>
+      <pattern id="v8-hatch-w" patternUnits="userSpaceOnUse" width="2.6" height="2.6" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="2.6" stroke="#ffffff" stroke-width="1.15"/>
+      </pattern>
+      <!-- 확정 워드마크(UNLN_워드마크.svg): 글자 가로 틈(97.79~103.34) 그대로 -->
+      <clipPath id="v4-wm-t"><rect x="0" y="0" width="400" height="97.79"/></clipPath>
+      <clipPath id="v4-wm-b"><rect x="0" y="103.34" width="400" height="100"/></clipPath>
+      <symbol id="v4-wm" viewBox="52.6 72 267 58">
+        <path clip-path="url(#v4-wm-t)" fill="currentColor" d="M87.60 72.28L87.60 108.06C87.60 114.55 83.07 119.31 75.96 119.31C68.93 119.31 64.32 114.55 64.32 108.06L64.32 72.28L52.60 72.28L52.60 109C52.60 121.42 61.90 129.63 75.96 129.63C90.02 129.63 99.40 121.42 99.40 109L99.40 72.28Z M163.59 72.28L151.95 72.28L151.95 108.22L151.41 108.22L126.72 72.28L116.41 72.28L116.41 128.84L128.13 128.84L128.13 92.91L128.59 92.91L153.44 128.84L163.59 128.84Z M183.45 128.84L224.55 128.84L224.55 119.16L195.17 119.16L195.17 72.28L183.45 72.28Z M291.59 72.28L279.95 72.28L279.95 108.22L279.41 108.22L254.72 72.28L244.41 72.28L244.41 128.84L256.13 128.84L256.13 92.91L256.59 92.91L281.44 128.84L291.59 128.84Z"/>
+        <path clip-path="url(#v4-wm-b)" fill="currentColor" d="M87.60 72.28L87.60 108.06C87.60 114.55 83.07 119.31 75.96 119.31C68.93 119.31 64.32 114.55 64.32 108.06L64.32 72.28L52.60 72.28L52.60 109C52.60 121.42 61.90 129.63 75.96 129.63C90.02 129.63 99.40 121.42 99.40 109L99.40 72.28Z M163.59 72.28L151.95 72.28L151.95 108.22L151.41 108.22L126.72 72.28L116.41 72.28L116.41 128.84L128.13 128.84L128.13 92.91L128.59 92.91L153.44 128.84L163.59 128.84Z M183.45 128.84L224.55 128.84L224.55 119.16L195.17 119.16L195.17 72.28L183.45 72.28Z M291.59 72.28L279.95 72.28L279.95 108.22L279.41 108.22L254.72 72.28L244.41 72.28L244.41 128.84L256.13 128.84L256.13 92.91L256.59 92.91L281.44 128.84L291.59 128.84Z"/>
+        <rect x="309" y="118.34" width="10.5" height="10.5" style="fill: var(--dot, #d01f2c)"/>
+      </symbol>
+      <!-- v11 낙관: 확정 로고 UNLN_낙관_잠금형.svg에서 낙관(x 36~148)과 「언씬라인」(x 174~300.95)만 그대로 옮김 (사주 슬로건·크림 바탕 뺌, clipPath id만 v11s-로 바꿈).
+           「언씬라인」 색 = currentColor(.seal의 흰색), 낙관 = 레드 #d01f2c·십자선·글자 #fbfaf7 그대로 -->
+      <symbol id="v11-seal" viewBox="36 36 264.95 112"><svg x="36" y="36" viewBox="0 0 112 112" width="112" height="112"><rect width="112" height="112" fill="#d01f2c"/><line x1="56" y1="0" x2="56" y2="112" stroke="#fbfaf7" stroke-width="1.232"/><line x1="0" y1="56" x2="112" y2="56" stroke="#fbfaf7" stroke-width="1.232"/><clipPath id="v11s-c32t"><rect x="-9999" y="-9999" width="99999" height="10025.71"/></clipPath><clipPath id="v11s-c32b"><rect x="-9999" y="29.29" width="99999" height="99999"/></clipPath><path clip-path="url(#v11s-c32t)" fill="#fbfaf7" d="M33.40 14.84L33.40 31.49C33.40 34.51 31.29 36.72 27.98 36.72C24.71 36.72 22.57 34.51 22.57 31.49L22.57 14.84L17.11 14.84L17.11 31.93C17.11 37.71 21.44 41.52 27.98 41.52C34.53 41.52 38.89 37.71 38.89 31.93L38.89 14.84Z"/><path clip-path="url(#v11s-c32b)" fill="#fbfaf7" d="M33.40 14.84L33.40 31.49C33.40 34.51 31.29 36.72 27.98 36.72C24.71 36.72 22.57 34.51 22.57 31.49L22.57 14.84L17.11 14.84L17.11 31.93C17.11 37.71 21.44 41.52 27.98 41.52C34.53 41.52 38.89 37.71 38.89 31.93L38.89 14.84Z"/><clipPath id="v11s-c33t"><rect x="-9999" y="-9999" width="99999" height="10025.71"/></clipPath><clipPath id="v11s-c33b"><rect x="-9999" y="29.29" width="99999" height="99999"/></clipPath><path clip-path="url(#v11s-c33t)" fill="#fbfaf7" d="M94.98 14.84L89.56 14.84L89.56 31.56L89.31 31.56L77.82 14.84L73.02 14.84L73.02 41.16L78.47 41.16L78.47 24.44L78.69 24.44L90.25 41.16L94.98 41.16Z"/><path clip-path="url(#v11s-c33b)" fill="#fbfaf7" d="M94.98 14.84L89.56 14.84L89.56 31.56L89.31 31.56L77.82 14.84L73.02 14.84L73.02 41.16L78.47 41.16L78.47 24.44L78.69 24.44L90.25 41.16L94.98 41.16Z"/><clipPath id="v11s-c34t"><rect x="-9999" y="-9999" width="99999" height="10081.71"/></clipPath><clipPath id="v11s-c34b"><rect x="-9999" y="85.29" width="99999" height="99999"/></clipPath><path clip-path="url(#v11s-c34t)" fill="#fbfaf7" d="M18.44 97.16L37.56 97.16L37.56 92.65L23.89 92.65L23.89 70.84L18.44 70.84Z"/><path clip-path="url(#v11s-c34b)" fill="#fbfaf7" d="M18.44 97.16L37.56 97.16L37.56 92.65L23.89 92.65L23.89 70.84L18.44 70.84Z"/><clipPath id="v11s-c35t"><rect x="-9999" y="-9999" width="99999" height="10081.71"/></clipPath><clipPath id="v11s-c35b"><rect x="-9999" y="85.29" width="99999" height="99999"/></clipPath><path clip-path="url(#v11s-c35t)" fill="#fbfaf7" d="M94.98 70.84L89.56 70.84L89.56 87.56L89.31 87.56L77.82 70.84L73.02 70.84L73.02 97.16L78.47 97.16L78.47 80.44L78.69 80.44L90.25 97.16L94.98 97.16Z"/><path clip-path="url(#v11s-c35b)" fill="#fbfaf7" d="M94.98 70.84L89.56 70.84L89.56 87.56L89.31 87.56L77.82 70.84L73.02 70.84L73.02 97.16L78.47 97.16L78.47 80.44L78.69 80.44L90.25 97.16L94.98 97.16Z"/></svg><path fill="currentColor" d="M201.65 59.79L197.53 59.79L197.53 68.77L191.55 68.77C190.79 64.65 187.25 61.87 182.87 61.87C177.82 61.87 174 65.36 174 70.29C174 75.23 177.82 78.76 182.87 78.76C187.14 78.76 190.61 76.08 191.48 72.15L197.53 72.15L197.53 84.36L201.65 84.36ZM202.50 89.29L183.76 89.29L183.76 81.87L179.64 81.87L179.64 92.63L202.50 92.63ZM182.87 65.47C185.62 65.47 187.69 67.33 187.73 70.29C187.69 73.26 185.62 75.19 182.87 75.19C180.05 75.19 177.93 73.26 177.93 70.29C177.93 67.33 180.05 65.47 182.87 65.47Z M234.90 59.76L230.78 59.76L230.78 84.29L234.90 84.29ZM235.60 89.29L215.93 89.29L215.93 81.87L211.78 81.87L211.78 92.63L235.60 92.63ZM214.89 65.54L214.89 62.06L211.00 62.06L211.00 65.54C210.96 69.37 209.85 73.89 205.91 76.27L208.21 79.24C210.59 77.79 212.06 75.47 212.93 72.82C213.71 75.55 215.12 78.03 217.57 79.57C219.94 78.07 221.33 75.62 222.13 72.89C222.98 75.55 224.49 77.81 226.88 79.24L229.14 76.27C225.21 73.97 224.02 69.63 224.06 65.54L224.06 62.06L220.16 62.06L220.16 65.54C220.16 68.50 219.64 72.04 217.57 74.67C215.38 72.00 214.86 68.38 214.89 65.54Z M265.51 59.76L261.43 59.76L261.43 93.34L265.51 93.34L265.51 76.08L270.67 76.08L270.67 72.63L265.51 72.63ZM256.01 62.69L240.57 62.69L240.57 66.03L251.89 66.03L251.89 72.04L240.65 72.04L240.65 85.44L243.39 85.44C249.48 85.44 254.08 85.21 259.24 84.29L258.87 80.95C254.17 81.76 250.04 81.98 244.73 82.02L244.73 75.34L256.01 75.34Z M300.02 59.79L295.87 59.79L295.87 84.03L300.02 84.03ZM300.95 89.29L281.99 89.29L281.99 81.58L277.83 81.58L277.83 92.63L300.95 92.63ZM281.73 61.98C276.61 61.98 272.67 65.51 272.67 70.37C272.67 75.34 276.61 78.79 281.73 78.79C286.81 78.79 290.75 75.34 290.75 70.37C290.75 65.51 286.81 61.98 281.73 61.98ZM281.73 65.58C284.51 65.58 286.70 67.47 286.70 70.37C286.70 73.34 284.51 75.19 281.73 75.19C278.87 75.19 276.68 73.34 276.72 70.37C276.68 67.47 278.87 65.58 281.73 65.58Z"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="cmp">
+    <figure class="col on" id="col-a" data-v="a">
+      <h2>새 배치</h2>
+      <div class="holder"><article class="sheet sa" id="sheet-a" aria-label="새 배치 일력"></article></div>
+    </figure>
+    <figure class="col" id="col-b" data-v="b">
+      <h2>V2 배치</h2>
+      <div class="holder"><article class="sheet sb" id="sheet-b" aria-label="V2 배치 일력"></article></div>
+    </figure>
+  </div>
+  <!-- v11(이전 v10 Aside 9번): 지면 밖 일반 글자 크기 각주 (기준·예시 명식 안내) -->
+  <ul class="fn">
+    <li>음력·일진·절기는 한국천문연구원 음양력 기준으로 계산합니다. 연주·월주는 절기 기준이며, 절기가 드는 날(입춘·대설 등)은 그 시각 이후의 값을 보여 줍니다.</li>
+    <li>시진 시각은 서울 진태양시 기준이라 날마다 몇 분씩 달라집니다. 시주는 어느 날이든 지금 시각(서울 진태양시)의 시진 기준입니다.</li>
+    <li>「내 사주로 본 오늘」은 예시 명식(1990년 5월 15일 10시 30분, 양력, 경진일) 기준입니다. 실제 의뢰인의 명식이 아닙니다.</li>
+  </ul>
+</div>
+
+<script>
+/* ManseEngine — 만세력 일력 계산 엔진 (UNLN)
+ * 의존성 없음. 브라우저에서는 globalThis.ManseEngine, Node에서는 module.exports.
+ * 근거
+ *   - 태양: VSOP87 절단 계열 (Meeus, Astronomical Algorithms 2판, 32장·부록 III),
+ *           FK5 보정(25장), 장동(22장, IAU 1980 상위 31항), 광행차 -20.4898"/R
+ *   - ΔT: Espenak–Meeus 다항식 (NASA Eclipse Web Site)
+ *   - 삭망·상하현: Meeus 49장 (주기항 + 행성 보정 A1~A14)
+ *   - 달 조도: Meeus 48장 식 48.4 (47장 평균 인수)
+ *   - 한국 음력: 한국 표준시 기준 삭일 = 초하루, 동지 든 달 = 11월, 13개월 해의 첫 무중기월 = 윤달
+ * 지원 범위: 양력 1900-01-01 ~ 2100-12-31
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module && module.exports) module.exports = api;
+  if (root) root.ManseEngine = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var DEG = Math.PI / 180;
+  function mod(a, n) { return ((a % n) + n) % n; }
+  function norm360(x) { return mod(x, 360); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  // =====================================================================
+  // 1. 율리우스일·그레고리력
+  // =====================================================================
+  function jdnFromYMD(y, m, d) {
+    var a = Math.floor((14 - m) / 12);
+    var y2 = y + 4800 - a;
+    var m2 = m + 12 * a - 3;
+    return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) -
+      Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
+  }
+  function ymdFromJDN(J) {
+    var a = J + 32044;
+    var b = Math.floor((4 * a + 3) / 146097);
+    var c = a - Math.floor(146097 * b / 4);
+    var d = Math.floor((4 * c + 3) / 1461);
+    var e = c - Math.floor(1461 * d / 4);
+    var m = Math.floor((5 * e + 2) / 153);
+    return {
+      y: 100 * b + d - 4800 + Math.floor(m / 10),
+      m: m + 3 - 12 * Math.floor(m / 10),
+      d: e - Math.floor((153 * m + 2) / 5) + 1
+    };
+  }
+  /** 0 = 일요일 … 6 = 토요일 */
+  function weekday(jdn) { return mod(jdn + 1, 7); }
+  function isoWeek(jdn) {
+    var wd = mod(jdn, 7) + 1;            // 1 = 월 … 7 = 일
+    var thu = jdn - wd + 4;
+    var y = ymdFromJDN(thu).y;
+    return { year: y, week: Math.floor((thu - jdnFromYMD(y, 1, 1)) / 7) + 1 };
+  }
+  function daysInMonth(y, m) { return jdnFromYMD(m === 12 ? y + 1 : y, m === 12 ? 1 : m + 1, 1) - jdnFromYMD(y, m, 1); }
+
+  var RANGE = { min: jdnFromYMD(1900, 1, 1), max: jdnFromYMD(2100, 12, 31) };
+
+  // =====================================================================
+  // 2. 한국 표준시 (DST 무시)
+  // =====================================================================
+  var TZ_8_30 = [
+    [jdnFromYMD(1908, 4, 1), jdnFromYMD(1911, 12, 31)],
+    [jdnFromYMD(1954, 3, 21), jdnFromYMD(1961, 8, 9)]
+  ];
+  /** 해당 날짜의 UTC 오프셋(시간) */
+  function utcOffsetForJdn(jdn) {
+    for (var i = 0; i < TZ_8_30.length; i++) if (jdn >= TZ_8_30[i][0] && jdn <= TZ_8_30[i][1]) return 8.5;
+    return 9;
+  }
+  /** UT 순간의 UTC 오프셋 */
+  function utcOffsetForUT(jdUT) { return utcOffsetForJdn(Math.floor(jdUT + 9 / 24 + 0.5)); }
+  /** UT 순간 → 한국 시민시 {civilJD, jdn, off} (civilJD는 시민시를 JD처럼 표기한 값) */
+  function civilFromUT(jdUT) {
+    var off = utcOffsetForUT(jdUT);
+    var c = jdUT + off / 24;
+    return { civilJD: c, jdn: Math.floor(c + 0.5), off: off };
+  }
+  /** 시민시 날짜·시각 → UT JD */
+  function utFromCivil(jdn, hours) {
+    return jdn - 0.5 + hours / 24 - utcOffsetForJdn(jdn) / 24;
+  }
+  function secOfDay(civilJD) {
+    var jdn = Math.floor(civilJD + 0.5);
+    return { jdn: jdn, sec: (civilJD + 0.5 - jdn) * 86400 };
+  }
+  /** 분 단위 반올림(자정 넘김은 23:59로 고정해 날짜와 표기를 일치시킴) */
+  function fmtHM(civilJD) {
+    var s = secOfDay(civilJD).sec;
+    var mins = Math.round(s / 60);
+    if (mins >= 1440) mins = 1439;
+    return pad2(Math.floor(mins / 60)) + ':' + pad2(mins % 60);
+  }
+  function fmtHMS(civilJD) {
+    var s = Math.round(secOfDay(civilJD).sec);
+    if (s >= 86400) s = 86399;
+    return pad2(Math.floor(s / 3600)) + ':' + pad2(Math.floor(s / 60) % 60) + ':' + pad2(s % 60);
+  }
+  function civilParts(civilJD) {
+    var o = secOfDay(civilJD);
+    var ymd = ymdFromJDN(o.jdn);
+    return { y: ymd.y, m: ymd.m, d: ymd.d, jdn: o.jdn, hm: fmtHM(civilJD), hms: fmtHMS(civilJD) };
+  }
+
+  // =====================================================================
+  // 3. ΔT (Espenak–Meeus)
+  // =====================================================================
+  function deltaT(y) {
+    var t;
+    if (y < 1800) return -20 + 32 * Math.pow((y - 1820) / 100, 2);
+    if (y < 1860) {
+      t = y - 1800;
+      return 13.72 - 0.332447 * t + 0.0068612 * t * t + 0.0041116 * Math.pow(t, 3) - 0.00037436 * Math.pow(t, 4) +
+        0.0000121272 * Math.pow(t, 5) - 0.0000001699 * Math.pow(t, 6) + 0.000000000875 * Math.pow(t, 7);
+    }
+    if (y < 1900) {
+      t = y - 1860;
+      return 7.62 + 0.5737 * t - 0.251754 * t * t + 0.01680668 * Math.pow(t, 3) - 0.0004473624 * Math.pow(t, 4) + Math.pow(t, 5) / 233174;
+    }
+    if (y < 1920) {
+      t = y - 1900;
+      return -2.79 + 1.494119 * t - 0.0598939 * t * t + 0.0061966 * Math.pow(t, 3) - 0.000197 * Math.pow(t, 4);
+    }
+    if (y < 1941) { t = y - 1920; return 21.20 + 0.84493 * t - 0.076100 * t * t + 0.0020936 * Math.pow(t, 3); }
+    if (y < 1961) { t = y - 1950; return 29.07 + 0.407 * t - t * t / 233 + Math.pow(t, 3) / 2547; }
+    if (y < 1986) { t = y - 1975; return 45.45 + 1.067 * t - t * t / 260 - Math.pow(t, 3) / 718; }
+    if (y < 2005) {
+      t = y - 2000;
+      return 63.86 + 0.3345 * t - 0.060374 * t * t + 0.0017275 * Math.pow(t, 3) + 0.000651814 * Math.pow(t, 4) + 0.00002373599 * Math.pow(t, 5);
+    }
+    if (y < 2050) { t = y - 2000; return 62.92 + 0.32217 * t + 0.005589 * t * t; }
+    if (y < 2150) return -20 + 32 * Math.pow((y - 1820) / 100, 2) - 0.5628 * (2150 - y);
+    return -20 + 32 * Math.pow((y - 1820) / 100, 2);
+  }
+  function decimalYear(jd) { return 2000 + (jd - 2451545) / 365.25; }
+  function jdeToUT(jde) { return jde - deltaT(decimalYear(jde)) / 86400; }
+  function utToJDE(jd) { return jd + deltaT(decimalYear(jd)) / 86400; }
+
+  // =====================================================================
+  // 4. VSOP87 지구 (Meeus 부록 III 절단 계열, 단위 1e-8 rad / AU)
+  // =====================================================================
+  var L0 = [
+    175347046, 0, 0, 3341656, 4.6692568, 6283.0758500, 34894, 4.62610, 12566.15170,
+    3497, 2.7441, 5753.3849, 3418, 2.8289, 3.5231, 3136, 3.6277, 77713.7715,
+    2676, 4.4181, 7860.4194, 2343, 6.1352, 3930.2097, 1324, 0.7425, 11506.7698,
+    1273, 2.0371, 529.6910, 1199, 1.1096, 1577.3435, 990, 5.233, 5884.927,
+    902, 2.045, 26.298, 857, 3.508, 398.149, 780, 1.179, 5223.694,
+    753, 2.533, 5507.553, 505, 4.583, 18849.228, 492, 4.205, 775.523,
+    357, 2.920, 0.067, 317, 5.849, 11790.629, 284, 1.899, 796.298,
+    271, 0.315, 10977.079, 243, 0.345, 5486.778, 206, 4.806, 2544.314,
+    205, 1.869, 5573.143, 202, 2.458, 6069.777, 156, 0.833, 213.299,
+    132, 3.411, 2942.463, 126, 1.083, 20.775, 115, 0.645, 0.980,
+    103, 0.636, 4694.003, 102, 0.976, 15720.839, 102, 4.267, 7.114,
+    99, 6.21, 2146.17, 98, 0.68, 155.42, 86, 5.98, 161000.69,
+    85, 1.30, 6275.96, 85, 3.67, 71430.70, 80, 1.81, 17260.15,
+    79, 3.04, 12036.46, 75, 1.76, 5088.63, 74, 3.50, 3154.69,
+    74, 4.68, 801.82, 70, 0.83, 9437.76, 62, 3.98, 8827.39,
+    61, 1.82, 7084.90, 57, 2.78, 6286.60, 56, 4.39, 14143.50,
+    56, 3.47, 6279.55, 52, 0.19, 12139.55, 52, 1.33, 1748.02,
+    51, 0.28, 5856.48, 49, 0.49, 1194.45, 41, 5.37, 8429.24,
+    41, 2.40, 19651.05, 39, 6.17, 10447.39, 37, 6.04, 10213.29,
+    37, 2.57, 1059.38, 36, 1.71, 2352.87, 36, 1.78, 6812.77,
+    33, 0.59, 17789.85, 30, 0.44, 83996.85, 30, 2.74, 1349.87,
+    25, 3.16, 4690.48
+  ];
+  var L1 = [
+    628331966747, 0, 0, 206059, 2.678235, 6283.075850, 4303, 2.6351, 12566.1517,
+    425, 1.590, 3.523, 119, 5.796, 26.298, 109, 2.966, 1577.344,
+    93, 2.59, 18849.23, 72, 1.14, 529.69, 68, 1.87, 398.15,
+    67, 4.41, 5507.55, 59, 2.89, 5223.69, 56, 2.17, 155.42,
+    45, 0.40, 796.30, 36, 0.47, 775.52, 29, 2.65, 7.11,
+    21, 5.34, 0.98, 19, 1.85, 5486.78, 19, 4.97, 213.30,
+    17, 2.99, 6275.96, 16, 0.03, 2544.31, 16, 1.43, 2146.17,
+    15, 1.21, 10977.08, 12, 2.83, 1748.02, 12, 3.26, 5088.63,
+    12, 5.27, 1194.45, 12, 2.08, 4694.00, 11, 0.77, 553.57,
+    10, 1.30, 6286.60, 10, 4.24, 1349.87, 9, 2.70, 242.73,
+    9, 5.64, 951.72, 8, 5.30, 2352.87, 6, 2.65, 9437.76,
+    6, 4.67, 4690.48
+  ];
+  var L2 = [
+    52919, 0, 0, 8720, 1.0721, 6283.0758, 309, 0.867, 12566.152,
+    27, 0.05, 3.52, 16, 5.19, 26.30, 16, 3.68, 155.42,
+    10, 0.76, 18849.23, 9, 2.06, 77713.77, 7, 0.83, 775.52,
+    5, 4.66, 1577.34, 4, 1.03, 7.11, 4, 3.44, 5573.14,
+    3, 5.14, 796.30, 3, 6.05, 5507.55, 3, 1.19, 242.73,
+    3, 6.12, 529.69, 3, 0.31, 398.15, 3, 2.28, 553.57,
+    2, 4.38, 5223.69, 2, 3.75, 0.98
+  ];
+  var L3 = [
+    289, 5.844, 6283.076, 35, 0, 0, 17, 5.49, 12566.15,
+    3, 5.20, 155.42, 1, 4.72, 3.52, 1, 5.30, 18849.23,
+    1, 5.97, 242.73
+  ];
+  var L4 = [114, 3.142, 0, 8, 4.13, 6283.08, 1, 3.84, 12566.15];
+  var L5 = [1, 3.14, 0];
+  var B0 = [280, 3.199, 84334.662, 102, 5.422, 5507.553, 80, 3.88, 5223.69, 44, 3.70, 2352.87, 32, 4.00, 1577.34];
+  var B1 = [9, 3.90, 5507.55, 6, 1.73, 5223.69];
+  var R0 = [
+    100013989, 0, 0, 1670700, 3.0984635, 6283.0758500, 13956, 3.05525, 12566.15170,
+    3084, 5.1985, 77713.7715, 1628, 1.1739, 5753.3849, 1576, 2.8469, 7860.4194,
+    925, 5.453, 11506.770, 542, 4.564, 3930.210, 472, 3.661, 5884.927,
+    346, 0.964, 5507.553, 329, 5.900, 5223.694, 307, 0.299, 5573.143,
+    243, 4.273, 11790.629, 212, 5.847, 1577.344, 186, 5.022, 10977.079,
+    175, 3.012, 18849.228, 110, 5.055, 5486.778, 98, 0.89, 6069.78,
+    86, 5.69, 15720.84, 86, 1.27, 161000.69, 65, 0.27, 17260.15,
+    63, 0.92, 529.69, 57, 2.01, 83996.85, 56, 5.24, 71430.70,
+    49, 3.25, 2544.31, 47, 2.58, 775.52, 45, 5.54, 9437.76,
+    43, 6.01, 6275.96, 39, 5.36, 4694.00, 38, 2.39, 8827.39,
+    37, 0.83, 19651.05, 37, 4.90, 12139.55, 36, 1.67, 12036.46,
+    35, 1.84, 2942.46, 33, 0.24, 7084.90, 32, 0.18, 5088.63,
+    32, 1.78, 398.15, 28, 1.21, 6286.60, 28, 1.90, 6279.55,
+    26, 4.59, 10447.39
+  ];
+  var R1 = [
+    103019, 1.107490, 6283.075850, 1721, 1.0644, 12566.1517, 702, 3.142, 0,
+    32, 1.02, 18849.23, 31, 2.84, 5507.55, 25, 1.32, 5223.69,
+    18, 1.42, 1577.34, 10, 5.91, 10977.08, 9, 1.42, 6275.96,
+    9, 0.27, 5486.78
+  ];
+  var R2 = [4359, 5.7846, 6283.0758, 124, 5.579, 12566.152, 12, 3.14, 0, 9, 3.63, 77713.77, 6, 1.87, 5573.14, 3, 5.47, 18849.23];
+  var R3 = [145, 4.273, 6283.076, 7, 3.92, 12566.15];
+  var R4 = [4, 2.56, 6283.08];
+
+  function vsopSum(tab, tau) {
+    var s = 0;
+    for (var i = 0; i < tab.length; i += 3) s += tab[i] * Math.cos(tab[i + 1] + tab[i + 2] * tau);
+    return s;
+  }
+  /** 지구 일심 황경 L, 황위 B (rad), 거리 R (AU) — 역학시 JDE */
+  function earthHeliocentric(jde) {
+    var t = (jde - 2451545.0) / 365250;
+    var L = (vsopSum(L0, t) + t * (vsopSum(L1, t) + t * (vsopSum(L2, t) + t * (vsopSum(L3, t) + t * (vsopSum(L4, t) + t * vsopSum(L5, t)))))) / 1e8;
+    var B = (vsopSum(B0, t) + t * vsopSum(B1, t)) / 1e8;
+    var R = (vsopSum(R0, t) + t * (vsopSum(R1, t) + t * (vsopSum(R2, t) + t * (vsopSum(R3, t) + t * vsopSum(R4, t))))) / 1e8;
+    return { L: L, B: B, R: R };
+  }
+
+  // =====================================================================
+  // 5. 장동 (Meeus 22장 표 22.A 상위 31항, 단위 0.0001")
+  // =====================================================================
+  //       D   M  M'  F  Ω   sinψ     T계수
+  var NUT = [
+    [0, 0, 0, 0, 1, -171996, -174.2],
+    [-2, 0, 0, 2, 2, -13187, -1.6],
+    [0, 0, 0, 2, 2, -2274, -0.2],
+    [0, 0, 0, 0, 2, 2062, 0.2],
+    [0, 1, 0, 0, 0, 1426, -3.4],
+    [0, 0, 1, 0, 0, 712, 0.1],
+    [-2, 1, 0, 2, 2, -517, 1.2],
+    [0, 0, 0, 2, 1, -386, -0.4],
+    [0, 0, 1, 2, 2, -301, 0],
+    [-2, -1, 0, 2, 2, 217, -0.5],
+    [-2, 0, 1, 0, 0, -158, 0],
+    [-2, 0, 0, 2, 1, 129, 0.1],
+    [0, 0, -1, 2, 2, 123, 0],
+    [2, 0, 0, 0, 0, 63, 0],
+    [0, 0, 1, 0, 1, 63, 0.1],
+    [2, 0, -1, 2, 2, -59, 0],
+    [0, 0, -1, 0, 1, -58, -0.1],
+    [0, 0, 1, 2, 1, -51, 0],
+    [-2, 0, 2, 0, 0, 48, 0],
+    [0, 0, -2, 2, 1, 46, 0],
+    [2, 0, 0, 2, 2, -38, 0],
+    [0, 0, 2, 2, 2, -31, 0],
+    [0, 0, 2, 0, 0, 29, 0],
+    [-2, 0, 1, 2, 2, 29, 0],
+    [0, 0, 0, 2, 0, 26, 0],
+    [-2, 0, 0, 2, 0, -22, 0],
+    [0, 0, -1, 2, 1, 21, 0],
+    [0, 2, 0, 0, 0, 17, -0.1],
+    [2, 0, -1, 0, 1, 16, 0],
+    [-2, 2, 0, 2, 2, -16, 0.1],
+    [0, 1, 0, 0, 1, -15, 0]
+  ];
+  /** 황경 장동 Δψ (초) */
+  function nutationLongitude(jde) {
+    var T = (jde - 2451545) / 36525, T2 = T * T, T3 = T2 * T;
+    var D = (297.85036 + 445267.111480 * T - 0.0019142 * T2 + T3 / 189474) * DEG;
+    var M = (357.52772 + 35999.050340 * T - 0.0001603 * T2 - T3 / 300000) * DEG;
+    var Mp = (134.96298 + 477198.867398 * T + 0.0086972 * T2 + T3 / 56250) * DEG;
+    var F = (93.27191 + 483202.017538 * T - 0.0036825 * T2 + T3 / 327270) * DEG;
+    var Om = (125.04452 - 1934.136261 * T + 0.0020708 * T2 + T3 / 450000) * DEG;
+    var s = 0;
+    for (var i = 0; i < NUT.length; i++) {
+      var r = NUT[i];
+      s += (r[5] + r[6] * T) * Math.sin(r[0] * D + r[1] * M + r[2] * Mp + r[3] * F + r[4] * Om);
+    }
+    return s * 0.0001;
+  }
+
+  /** 태양 겉보기 지심 황경(도) — JDE(TT) */
+  function sunApparent(jde) {
+    var h = earthHeliocentric(jde);
+    var theta = h.L / DEG + 180;                 // 지심 기하 황경
+    var beta = -h.B / DEG;
+    theta += -0.09033 / 3600;                    // FK5 보정
+    var dpsi = nutationLongitude(jde);
+    var aberr = -20.4898 / h.R;                  // 광행차(초)
+    var lambda = theta + (dpsi + aberr) / 3600;
+    return { lambda: norm360(lambda), geometric: norm360(theta), beta: beta, R: h.R, dpsi: dpsi, aberration: aberr };
+  }
+  function sunApparentLongitude(jde) { return sunApparent(jde).lambda; }
+
+  // =====================================================================
+  // 6. 24절기
+  // =====================================================================
+  // 양력 순서: 소한부터 동지까지. λ = 285 + 15i (mod 360). 짝수 i = 절(節), 홀수 i = 중기(中氣)
+  var TERM_KO = ['소한', '대한', '입춘', '우수', '경칩', '춘분', '청명', '곡우', '입하', '소만', '망종', '하지',
+    '소서', '대서', '입추', '처서', '백로', '추분', '한로', '상강', '입동', '소설', '대설', '동지'];
+  var TERM_HJ = ['小寒', '大寒', '立春', '雨水', '驚蟄', '春分', '淸明', '穀雨', '立夏', '小滿', '芒種', '夏至',
+    '小暑', '大暑', '立秋', '處暑', '白露', '秋分', '寒露', '霜降', '立冬', '小雪', '大雪', '冬至'];
+
+  /** 태양 겉보기 황경이 target(도)이 되는 JDE. 뉴턴 반복, 수렴 1e-8일(1 ms 미만) */
+  function solveSunLongitude(target, jdeGuess) {
+    var jde = jdeGuess;
+    for (var i = 0; i < 40; i++) {
+      var lam = sunApparentLongitude(jde);
+      var diff = target - lam;
+      diff -= 360 * Math.round(diff / 360);
+      var step = diff / 0.98564736;
+      jde += step;
+      if (Math.abs(step) < 1e-8) break;
+    }
+    return jde;
+  }
+  var termCache = new Map();
+  /** 양력 연도 Y의 24절기 (양력 순서) */
+  function solarTermsOfYear(Y) {
+    if (termCache.has(Y)) return termCache.get(Y);
+    var out = [];
+    for (var i = 0; i < 24; i++) {
+      var lambda = mod(285 + 15 * i, 360);
+      var baseYear = i <= 4 ? Y - 1 : Y;      // 춘분 기준 태양년
+      var guess = 2451623.80984 + 365.242374 * (baseYear - 2000) + lambda / 360 * 365.2422;
+      var jde = solveSunLongitude(lambda, guess);
+      var jdUT = jdeToUT(jde);
+      var c = civilFromUT(jdUT);
+      var p = civilParts(c.civilJD);
+      out.push({
+        index: i, name: TERM_KO[i], hanja: TERM_HJ[i], lambda: lambda,
+        jeol: i % 2 === 0, jung: i % 2 === 1,
+        jde: jde, jdUT: jdUT, civilJD: c.civilJD, jdn: c.jdn, utcOffset: c.off,
+        y: p.y, m: p.m, d: p.d, time: p.hm, timeSec: p.hms
+      });
+    }
+    termCache.set(Y, out);
+    return out;
+  }
+
+  // =====================================================================
+  // 7. 삭망·상하현 (Meeus 49장)
+  // =====================================================================
+  /** k: 정수 = 삭, +0.25 상현, +0.5 망, +0.75 하현. 반환 JDE */
+  function moonPhaseJDE(k) {
+    var T = k / 1236.85, T2 = T * T, T3 = T2 * T, T4 = T3 * T;
+    var jde = 2451550.09766 + 29.530588861 * k + 0.00015437 * T2 - 0.000000150 * T3 + 0.00000000073 * T4;
+    var E = 1 - 0.002516 * T - 0.0000074 * T2, E2 = E * E;
+    var M = (2.5534 + 29.10535670 * k - 0.0000014 * T2 - 0.00000011 * T3) * DEG;
+    var Mp = (201.5643 + 385.81693528 * k + 0.0107582 * T2 + 0.00001238 * T3 - 0.000000058 * T4) * DEG;
+    var F = (160.7108 + 390.67050284 * k - 0.0016118 * T2 - 0.00000227 * T3 + 0.000000011 * T4) * DEG;
+    var Om = (124.7746 - 1.56375588 * k + 0.0020672 * T2 + 0.00000215 * T3) * DEG;
+    var sin = Math.sin, cos = Math.cos;
+    var phase = Math.round(mod(k, 1) * 4) % 4;   // 0 삭, 1 상현, 2 망, 3 하현
+    var c = 0;
+    if (phase === 0 || phase === 2) {
+      var nw = phase === 0;
+      c = (nw ? -0.40720 : -0.40614) * sin(Mp)
+        + (nw ? 0.17241 : 0.17302) * E * sin(M)
+        + (nw ? 0.01608 : 0.01614) * sin(2 * Mp)
+        + (nw ? 0.01039 : 0.01043) * sin(2 * F)
+        + (nw ? 0.00739 : 0.00734) * E * sin(Mp - M)
+        - (nw ? 0.00514 : 0.00515) * E * sin(Mp + M)
+        + (nw ? 0.00208 : 0.00209) * E2 * sin(2 * M)
+        - 0.00111 * sin(Mp - 2 * F)
+        - 0.00057 * sin(Mp + 2 * F)
+        + 0.00056 * E * sin(2 * Mp + M)
+        - 0.00042 * sin(3 * Mp)
+        + 0.00042 * E * sin(M + 2 * F)
+        + 0.00038 * E * sin(M - 2 * F)
+        - 0.00024 * E * sin(2 * Mp - M)
+        - 0.00017 * sin(Om)
+        - 0.00007 * sin(Mp + 2 * M)
+        + 0.00004 * sin(2 * Mp - 2 * F)
+        + 0.00004 * sin(3 * M)
+        + 0.00003 * sin(Mp + M - 2 * F)
+        + 0.00003 * sin(2 * Mp + 2 * F)
+        - 0.00003 * sin(Mp + M + 2 * F)
+        + 0.00003 * sin(Mp - M + 2 * F)
+        - 0.00002 * sin(Mp - M - 2 * F)
+        - 0.00002 * sin(3 * Mp + M)
+        + 0.00002 * sin(4 * Mp);
+    } else {
+      c = -0.62801 * sin(Mp)
+        + 0.17172 * E * sin(M)
+        - 0.01183 * E * sin(Mp + M)
+        + 0.00862 * sin(2 * Mp)
+        + 0.00804 * sin(2 * F)
+        + 0.00454 * E * sin(Mp - M)
+        + 0.00204 * E2 * sin(2 * M)
+        - 0.00180 * sin(Mp - 2 * F)
+        - 0.00070 * sin(Mp + 2 * F)
+        - 0.00040 * sin(3 * Mp)
+        - 0.00034 * E * sin(2 * Mp - M)
+        + 0.00032 * E * sin(M + 2 * F)
+        + 0.00032 * E * sin(M - 2 * F)
+        - 0.00028 * E2 * sin(Mp + 2 * M)
+        + 0.00027 * E * sin(2 * Mp + M)
+        - 0.00017 * sin(Om)
+        - 0.00005 * sin(Mp - M - 2 * F)
+        + 0.00004 * sin(2 * Mp + 2 * F)
+        - 0.00004 * sin(Mp + M + 2 * F)
+        + 0.00004 * sin(Mp - 2 * M)
+        + 0.00003 * sin(Mp + M - 2 * F)
+        + 0.00003 * sin(3 * M)
+        + 0.00002 * sin(2 * Mp - 2 * F)
+        + 0.00002 * sin(Mp - M + 2 * F)
+        - 0.00002 * sin(3 * Mp + M);
+      var W = 0.00306 - 0.00038 * E * cos(M) + 0.00026 * cos(Mp) - 0.00002 * cos(Mp - M) + 0.00002 * cos(Mp + M) + 0.00002 * cos(2 * F);
+      c += phase === 1 ? W : -W;
+    }
+    var A = [
+      299.77 + 0.107408 * k - 0.009173 * T2, 251.88 + 0.016321 * k, 251.83 + 26.651886 * k,
+      349.42 + 36.412478 * k, 84.66 + 18.206239 * k, 141.74 + 53.303771 * k, 207.14 + 2.453732 * k,
+      154.84 + 7.306860 * k, 34.52 + 27.261239 * k, 207.19 + 0.121824 * k, 291.34 + 1.844379 * k,
+      161.72 + 24.198154 * k, 239.56 + 25.513099 * k, 331.55 + 3.592518 * k
+    ];
+    var AC = [0.000325, 0.000165, 0.000164, 0.000126, 0.000110, 0.000062, 0.000060,
+      0.000056, 0.000047, 0.000042, 0.000040, 0.000037, 0.000035, 0.000023];
+    var add = 0;
+    for (var i = 0; i < 14; i++) add += AC[i] * sin(A[i] * DEG);
+    return jde + c + add;
+  }
+  var PHASE_KO = ['삭', '상현', '망', '하현'];
+  var PHASE_HJ = ['朔', '上弦', '望', '下弦'];
+  function phaseEvent(k) {
+    var jde = moonPhaseJDE(k);
+    var jdUT = jdeToUT(jde);
+    var c = civilFromUT(jdUT);
+    var p = civilParts(c.civilJD);
+    var ph = Math.round(mod(k, 1) * 4) % 4;
+    return {
+      k: k, phase: ph, type: ['new', 'first', 'full', 'last'][ph], name: PHASE_KO[ph], hanja: PHASE_HJ[ph],
+      jde: jde, jdUT: jdUT, civilJD: c.civilJD, jdn: c.jdn, y: p.y, m: p.m, d: p.d, time: p.hm, timeSec: p.hms
+    };
+  }
+  /** UT 구간 [jdA, jdB) 안의 삭 */
+  function newMoonsBetween(jdA, jdB) {
+    var k = Math.floor((jdA - 2451550.09766) / 29.530588861) - 1;
+    var out = [];
+    for (; ; k++) {
+      var ev = phaseEvent(k);
+      if (ev.jdUT >= jdB) break;
+      if (ev.jdUT >= jdA) out.push(ev);
+    }
+    return out;
+  }
+  var phaseCache = new Map();
+  /** 양력 연도 Y(한국 시민시 날짜 기준)의 삭·상현·망·하현 */
+  function moonPhasesOfYear(Y) {
+    if (phaseCache.has(Y)) return phaseCache.get(Y);
+    var a = jdnFromYMD(Y, 1, 1), b = jdnFromYMD(Y + 1, 1, 1);
+    var k = Math.floor((a - 2451550.09766) / 29.530588861) - 1;
+    var out = [];
+    for (; ; k++) {
+      var stop = false;
+      for (var q = 0; q < 4; q++) {
+        var ev = phaseEvent(k + q / 4);
+        if (ev.jdn >= b) { stop = true; break; }
+        if (ev.jdn >= a) out.push(ev);
+      }
+      if (stop) break;
+    }
+    phaseCache.set(Y, out);
+    return out;
+  }
+
+  /** 달 조도·위상각 (Meeus 식 48.4) */
+  function moonIllumination(jde) {
+    var T = (jde - 2451545) / 36525, T2 = T * T, T3 = T2 * T, T4 = T3 * T;
+    var D = 297.8501921 + 445267.1114034 * T - 0.0018819 * T2 + T3 / 545868 - T4 / 113065000;
+    var M = 357.5291092 + 35999.0502909 * T - 0.0001536 * T2 + T3 / 24490000;
+    var Mp = 134.9633964 + 477198.8675055 * T + 0.0087414 * T2 + T3 / 69699 - T4 / 14712000;
+    var s = function (x) { return Math.sin(x * DEG); };
+    var i = 180 - D - 6.289 * s(Mp) + 2.100 * s(M) - 1.274 * s(2 * D - Mp) - 0.658 * s(2 * D) - 0.214 * s(2 * Mp) - 0.110 * s(D);
+    var elong = norm360(180 - i);
+    return { fraction: (1 + Math.cos(i * DEG)) / 2, phaseAngle: norm360(i), elongation: elong, waxing: elong < 180 };
+  }
+
+  // =====================================================================
+  // 8. 한국 음력
+  // =====================================================================
+  var suiCache = new Map();
+  /** 세(歲) Y: 전년 11월 초하루(동지 든 달) ~ 당년 11월 초하루 직전 */
+  function lunarSui(Y) {
+    if (suiCache.has(Y)) return suiCache.get(Y);
+    var tPrev = solarTermsOfYear(Y - 1), tCur = solarTermsOfYear(Y);
+    var ws0 = tPrev[23], ws1 = tCur[23];
+    var nms = newMoonsBetween(ws0.jdUT - 40, ws1.jdUT + 3);
+    var i0 = -1, i1 = -1;
+    for (var i = 0; i < nms.length; i++) {
+      if (nms[i].jdn <= ws0.jdn) i0 = i;
+      if (nms[i].jdn <= ws1.jdn) i1 = i;
+    }
+    var starts = nms.slice(i0, i1 + 1);
+    var n = starts.length - 1;
+    var zq = [ws0.jdn];
+    tCur.forEach(function (t) { if (t.jung) zq.push(t.jdn); });
+    var leapIndex = -1;
+    if (n === 13) {
+      for (var j = 1; j < 13; j++) {
+        var a = starts[j].jdn, b = starts[j + 1].jdn;
+        var has = zq.some(function (z) { return z >= a && z < b; });
+        if (!has) { leapIndex = j; break; }
+      }
+    }
+    var months = [];
+    var num = 11, ly = Y - 1, leap = false;
+    for (var m = 0; m < n; m++) {
+      if (m > 0) {
+        if (m === leapIndex) leap = true;
+        else { leap = false; num = num % 12 + 1; if (num === 1) ly = Y; }
+      }
+      months.push({
+        year: ly, month: num, leap: leap,
+        start: starts[m].jdn, length: starts[m + 1].jdn - starts[m].jdn,
+        newMoon: starts[m]
+      });
+    }
+    var res = { Y: Y, count: n, leapIndex: leapIndex, months: months, start: starts[0].jdn, end: starts[n].jdn };
+    suiCache.set(Y, res);
+    return res;
+  }
+  function lunarFromJdn(J) {
+    var y = ymdFromJDN(J).y;
+    var S = lunarSui(y + 1);
+    if (J < S.start) S = lunarSui(y);
+    if (J < S.start) S = lunarSui(y - 1);
+    for (var i = 0; i < S.months.length; i++) {
+      var mo = S.months[i];
+      if (J >= mo.start && J < mo.start + mo.length) {
+        return { year: mo.year, month: mo.month, day: J - mo.start + 1, leap: mo.leap, monthLength: mo.length, monthStart: mo.start };
+      }
+    }
+    return null;
+  }
+  function solarToLunar(y, m, d) { return lunarFromJdn(jdnFromYMD(y, m, d)); }
+  function lunarToJdn(ly, lm, ld, leap) {
+    var S = lm >= 11 ? lunarSui(ly + 1) : lunarSui(ly);
+    for (var i = 0; i < S.months.length; i++) {
+      var mo = S.months[i];
+      if (mo.year === ly && mo.month === lm && mo.leap === !!leap) {
+        if (ld < 1 || ld > mo.length) return null;
+        return mo.start + ld - 1;
+      }
+    }
+    return null;
+  }
+  function lunarToSolar(ly, lm, ld, leap) {
+    var J = lunarToJdn(ly, lm, ld, leap);
+    if (J === null) return null;
+    var r = ymdFromJDN(J);
+    r.jdn = J;
+    return r;
+  }
+  /** 음력 연도 ly의 달 목록 */
+  function lunarYearMonths(ly) {
+    var a = lunarSui(ly).months.filter(function (x) { return x.year === ly; });
+    var b = lunarSui(ly + 1).months.filter(function (x) { return x.year === ly; });
+    return a.concat(b);
+  }
+
+  // =====================================================================
+  // 9. 간지·오행·십성
+  // =====================================================================
+  var STEM_HJ = '甲乙丙丁戊己庚辛壬癸', STEM_KO = '갑을병정무기경신임계';
+  var BR_HJ = '子丑寅卯辰巳午未申酉戌亥', BR_KO = '자축인묘진사오미신유술해';
+  var ANIMAL_KO = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
+  var ANIMAL_EN = ['RAT', 'OX', 'TIGER', 'RABBIT', 'DRAGON', 'SNAKE', 'HORSE', 'GOAT', 'MONKEY', 'ROOSTER', 'DOG', 'PIG'];
+  var EL_HJ = '木火土金水', EL_KO = '목화토금수';
+  var BR_EL = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
+  var BR_MAIN_STEM = [9, 5, 0, 1, 4, 2, 3, 5, 6, 7, 4, 8];   // 지장간 본기
+  var TEN_GODS = [['비견', '겁재'], ['식신', '상관'], ['편재', '정재'], ['편관', '정관'], ['편인', '정인']];
+
+  function stemElement(s) { return Math.floor(s / 2); }
+  function stemInfo(s) {
+    return { index: s, hanja: STEM_HJ[s], hangul: STEM_KO[s], element: stemElement(s), elementHanja: EL_HJ[stemElement(s)], elementKo: EL_KO[stemElement(s)], yang: s % 2 === 0 };
+  }
+  function branchInfo(b) {
+    return {
+      index: b, hanja: BR_HJ[b], hangul: BR_KO[b], element: BR_EL[b], elementHanja: EL_HJ[BR_EL[b]], elementKo: EL_KO[BR_EL[b]],
+      yang: b % 2 === 0, mainStem: BR_MAIN_STEM[b], animal: ANIMAL_KO[b], animalEn: ANIMAL_EN[b]
+    };
+  }
+  function pillar(idx) {
+    idx = mod(idx, 60);
+    var s = idx % 10, b = idx % 12;
+    return { index: idx, stem: stemInfo(s), branch: branchInfo(b), hanja: STEM_HJ[s] + BR_HJ[b], hangul: STEM_KO[s] + BR_KO[b] };
+  }
+  function pillarFromSB(s, b) {
+    for (var i = 0; i < 6; i++) if ((s + 10 * i) % 12 === b) return pillar(s + 10 * i);
+    return null;
+  }
+  /** 십성: me(일간) 기준 other 천간 */
+  function tenGod(me, other) {
+    var d = mod(stemElement(other) - stemElement(me), 5);
+    return TEN_GODS[d][(me % 2) === (other % 2) ? 0 : 1];
+  }
+  function dayPillarIndex(jdn) { return mod(jdn + 49, 60); }
+
+  /** 시민시 순간(civilJD)의 연주·월주 */
+  function pillarsAt(civilJD) {
+    var jdn = Math.floor(civilJD + 0.5);
+    var y = ymdFromJDN(jdn).y;
+    var terms = solarTermsOfYear(y);
+    var sajuYear = civilJD >= terms[2].civilJD ? y : y - 1;
+    var jeolTerm = null;
+    for (var i = 0; i < 24; i += 2) if (terms[i].civilJD <= civilJD) jeolTerm = terms[i];
+    if (!jeolTerm) jeolTerm = solarTermsOfYear(y - 1)[22];
+    var n = Math.round(mod(jeolTerm.lambda - 315, 360) / 30);   // 0 = 寅
+    var yp = pillar(sajuYear - 4);
+    var ms = mod((yp.stem.index % 5) * 2 + 2 + n, 10);
+    var mb = (n + 2) % 12;
+    return { sajuYear: sajuYear, year: yp, month: pillarFromSB(ms, mb), jeol: jeolTerm };
+  }
+  /** 12시진 시주 */
+  function hourPillars(jdn) {
+    var ds = dayPillarIndex(jdn) % 10;
+    var base = ((ds % 5) * 2) % 10;
+    var off = utcOffsetForJdn(jdn);
+    var shift = Math.round((off - 8.5) * 60);    // UTC+9 → 30분, UTC+8:30 → 0분 (동경 127.5° 기준)
+    var NAMES = ['자시', '축시', '인시', '묘시', '진시', '사시', '오시', '미시', '신시', '유시', '술시', '해시'];
+    var rows = [];
+    for (var i = 0; i < 12; i++) {
+      var st = mod(i * 120 - 60 + shift, 1440), en = mod(st + 120, 1440);
+      var p = pillarFromSB((base + i) % 10, i);
+      rows.push({
+        index: i, name: NAMES[i], branchHanja: BR_HJ[i], start: pad2(Math.floor(st / 60)) + ':' + pad2(st % 60),
+        end: pad2(Math.floor(en / 60)) + ':' + pad2(en % 60), startMin: st, endMin: en, pillar: p
+      });
+    }
+    return { shiftMinutes: shift, utcOffset: off, rows: rows };
+  }
+
+  // =====================================================================
+  // 10. 28수·12직·손없는 날
+  // =====================================================================
+  var MANSION_HJ = '角亢氐房心尾箕斗牛女虛危室壁奎婁胃昴畢觜參井鬼柳星張翼軫';
+  var MANSION_KO = '각항저방심미기두우녀허위실벽규루위묘필자삼정귀류성장익진';
+  var MANSION_GROUP_HJ = ['東方靑龍', '北方玄武', '西方白虎', '南方朱雀'];
+  var MANSION_GROUP_KO = ['동방청룡', '북방현무', '서방백호', '남방주작'];
+  var CHILYO_HJ = '木金土日月火水', CHILYO_KO = '목금토일월화수';
+  function mansion(jdn) {
+    var i = mod(jdn + 11, 28), g = Math.floor(i / 7);
+    return {
+      index: i, hanja: MANSION_HJ[i], hangul: MANSION_KO[i], group: g,
+      groupHanja: MANSION_GROUP_HJ[g], groupKo: MANSION_GROUP_KO[g],
+      chilyoHanja: CHILYO_HJ[i % 7], chilyoKo: CHILYO_KO[i % 7]
+    };
+  }
+  var JIK_HJ = '建除滿平定執破危成收開閉', JIK_KO = '건제만평정집파위성수개폐';
+  function jikjeon(dayBranch, monthBranch) {
+    var i = mod(dayBranch - monthBranch, 12);
+    return { index: i, hanja: JIK_HJ[i], hangul: JIK_KO[i] };
+  }
+  function isSonEomneun(lunarDay) { return [9, 10, 19, 20, 29, 30].indexOf(lunarDay) >= 0; }
+
+  // =====================================================================
+  // 11. 공휴일 (법정 규칙 계산 + 선거일 표 ELECTIONS · 임시공휴일 미반영)
+  // v10: 선거일(공직선거법, 대체공휴일 없음) 추가, 12/25 이름을 월력요항 표기 「기독탄신일」로
+  // =====================================================================
+  var holidayCache = new Map();
+  // 선거일: 2026-06-03은 KASI 2026 달력자료 「전국동시지방선거」. 2028-04-12는 공직선거법 제34조(임기만료일 전 50일 이후 첫 수요일)로 정해지는 날
+  var ELECTIONS = {
+    2022: [[3, 9, '대통령선거'], [6, 1, '전국동시지방선거']],
+    2024: [[4, 10, '국회의원선거']],
+    2025: [[6, 3, '대통령선거']],
+    2026: [[6, 3, '전국동시지방선거']],
+    2028: [[4, 12, '국회의원선거']]
+  };
+  function holidaysOfYear(Y) {
+    if (holidayCache.has(Y)) return holidayCache.get(Y);
+    var base = new Map();   // jdn → [{name, event}]
+    var events = [];
+    function addDays(event, days, names) {
+      days.forEach(function (j, i) {
+        if (!base.has(j)) base.set(j, []);
+        base.get(j).push({ name: names ? names[i] : event, event: event, substitute: false });
+      });
+    }
+    function fixed(m, d, name, rule, from) {
+      var j = jdnFromYMD(Y, m, d);
+      addDays(name, [j]);
+      events.push({ name: name, days: [j], rule: rule, from: from });
+    }
+    var J2014 = jdnFromYMD(2014, 1, 1), J2021 = jdnFromYMD(2021, 8, 1), J2023 = jdnFromYMD(2023, 5, 1), INF = Infinity;
+    fixed(1, 1, '신정', 'none', INF);
+    fixed(3, 1, '3·1절', 'weekend', J2021);
+    if (Y >= 2026) fixed(5, 1, '노동절', 'weekend', jdnFromYMD(2026, 1, 1));
+    fixed(5, 5, '어린이날', 'weekendOrOverlap', J2014);
+    fixed(6, 6, '현충일', 'none', INF);
+    if (Y >= 2026) fixed(7, 17, '제헌절', 'weekend', jdnFromYMD(2026, 1, 1));
+    fixed(8, 15, '광복절', 'weekend', J2021);
+    fixed(10, 3, '개천절', 'weekend', J2021);
+    if (Y >= 2013) fixed(10, 9, '한글날', 'weekend', J2021);
+    fixed(12, 25, '기독탄신일', 'weekend', J2023);
+    (ELECTIONS[Y] || []).forEach(function (e) { addDays(e[2], [jdnFromYMD(Y, e[0], e[1])]); });   // 대체공휴일 대상 아님 → events에 안 넣음
+    var seol = lunarToJdn(Y, 1, 1, false);
+    if (seol !== null) {
+      var sd = [seol - 1, seol, seol + 1];
+      addDays('설날', sd, ['설날 연휴', '설날', '설날 연휴']);
+      events.push({ name: '설날', days: sd, rule: 'sundayOrOverlap', from: J2014 });
+    }
+    var bud = lunarToJdn(Y, 4, 8, false);
+    if (bud !== null) { addDays('부처님오신날', [bud]); events.push({ name: '부처님오신날', days: [bud], rule: 'weekend', from: J2023 }); }
+    var chu = lunarToJdn(Y, 8, 15, false);
+    if (chu !== null) {
+      var cd = [chu - 1, chu, chu + 1];
+      addDays('추석', cd, ['추석 연휴', '추석', '추석 연휴']);
+      events.push({ name: '추석', days: cd, rule: 'sundayOrOverlap', from: J2014 });
+    }
+    function overlaps(ev) {
+      return ev.days.some(function (j) { return base.get(j).some(function (h) { return h.event !== ev.name; }); });
+    }
+    events.sort(function (a, b) { return a.days[a.days.length - 1] - b.days[b.days.length - 1]; });
+    var subs = new Map();
+    events.forEach(function (ev) {
+      if (ev.rule === 'none' || ev.days[0] < ev.from) return;
+      var need = false;
+      if (ev.rule === 'sundayOrOverlap') need = ev.days.some(function (j) { return weekday(j) === 0; }) || overlaps(ev);
+      else if (ev.rule === 'weekendOrOverlap') need = ev.days.some(function (j) { var w = weekday(j); return w === 0 || w === 6; }) || overlaps(ev);
+      else if (ev.rule === 'weekend') need = ev.days.some(function (j) { var w = weekday(j); return w === 0 || w === 6; });
+      if (!need) return;
+      var j = ev.days[ev.days.length - 1] + 1;
+      while (weekday(j) === 0 || weekday(j) === 6 || base.has(j) || subs.has(j)) j++;
+      subs.set(j, { name: '대체공휴일(' + ev.name + ')', event: ev.name, substitute: true });
+    });
+    var list = [];
+    base.forEach(function (arr, j) { arr.forEach(function (h) { list.push(Object.assign({ jdn: j }, h)); }); });
+    subs.forEach(function (h, j) { list.push(Object.assign({ jdn: j }, h)); });
+    list.forEach(function (h) { var p = ymdFromJDN(h.jdn); h.y = p.y; h.m = p.m; h.d = p.d; });
+    list.sort(function (a, b) { return a.jdn - b.jdn; });
+    var map = new Map();
+    list.forEach(function (h) { if (!map.has(h.jdn)) map.set(h.jdn, []); map.get(h.jdn).push(h); });
+    var res = { list: list, byJdn: map };
+    holidayCache.set(Y, res);
+    return res;
+  }
+  function holidaysOn(jdn) {
+    var y = ymdFromJDN(jdn).y;
+    return holidaysOfYear(y).byJdn.get(jdn) || [];
+  }
+
+  // =====================================================================
+  // 12. 하루 정보 (일력 한 장)
+  // =====================================================================
+  function relationText(e1, e2) {
+    var d = mod(e2 - e1, 5);
+    if (d === 0) return { kind: 'same', ko: EL_KO[e1] + '(' + EL_HJ[e1] + ') 두 겹' };
+    if (d === 1) return { kind: 'stemGen', ko: EL_KO[e1] + '생' + EL_KO[e2] + '(' + EL_HJ[e1] + '生' + EL_HJ[e2] + ')' };
+    if (d === 4) return { kind: 'branchGen', ko: EL_KO[e2] + '생' + EL_KO[e1] + '(' + EL_HJ[e2] + '生' + EL_HJ[e1] + ')' };
+    if (d === 2) return { kind: 'stemCtl', ko: EL_KO[e1] + '극' + EL_KO[e2] + '(' + EL_HJ[e1] + '剋' + EL_HJ[e2] + ')' };
+    return { kind: 'branchCtl', ko: EL_KO[e2] + '극' + EL_KO[e1] + '(' + EL_HJ[e2] + '剋' + EL_HJ[e1] + ')' };
+  }
+
+  function getDay(y, m, d, opts) {
+    opts = opts || {};
+    var jdn = jdnFromYMD(y, m, d);
+    var wd = weekday(jdn);
+    var off = utcOffsetForJdn(jdn);
+    var endCivil = jdn + 0.5 - 1e-7;
+    var P = pillarsAt(endCivil);
+    var dp = pillar(dayPillarIndex(jdn));
+    var termsY = solarTermsOfYear(y);
+    var todayTerms = termsY.filter(function (t) { return t.jdn === jdn; });
+    var jeolToday = todayTerms.filter(function (t) { return t.jeol; })[0] || null;
+    var transition = null;
+    if (jeolToday) {
+      var prev = pillarsAt(jeolToday.civilJD - 1e-7);
+      transition = {
+        termName: jeolToday.name, termHanja: jeolToday.hanja, time: jeolToday.time,
+        yearChanged: prev.year.index !== P.year.index,
+        previousPillar: { year: prev.year, month: prev.month },
+        previousYearPillar: prev.year, previousMonthPillar: prev.month
+      };
+    }
+    var nextTerm = null;
+    var cand = termsY.concat(solarTermsOfYear(y + 1));
+    for (var i = 0; i < cand.length; i++) if (cand[i].jdn > jdn) { nextTerm = cand[i]; break; }
+    var lastTerm = null;
+    var prevCand = solarTermsOfYear(y - 1).concat(termsY);
+    for (var k = 0; k < prevCand.length; k++) if (prevCand[k].jdn <= jdn) lastTerm = prevCand[k];
+
+    var lunar = lunarFromJdn(jdn);
+    // 달: 시민시 정오
+    var noonUT = utFromCivil(jdn, 12);
+    var noonJDE = utToJDE(noonUT);
+    var kk = Math.floor((noonJDE - 2451550.09766) / 29.530588861);
+    var nm = moonPhaseJDE(kk);
+    while (nm > noonJDE) { kk--; nm = moonPhaseJDE(kk); }
+    while (moonPhaseJDE(kk + 1) <= noonJDE) { kk++; nm = moonPhaseJDE(kk); }
+    var illum = moonIllumination(noonJDE);
+    var phasesToday = moonPhasesOfYear(y).filter(function (e) { return e.jdn === jdn; });
+    var phaseName;
+    var main = phasesToday[0];
+    if (main) phaseName = main.name;
+    else {
+      var el = illum.elongation;
+      phaseName = el < 90 ? '초승' : el < 180 ? '차오름' : el < 270 ? '기움' : '그믐';
+    }
+    var moon = {
+      age: noonJDE - nm, fraction: illum.fraction, waxing: illum.waxing, elongation: illum.elongation,
+      phaseName: phaseName, events: phasesToday
+    };
+
+    var stem = dp.stem, branch = dp.branch;
+    var res = {
+      y: y, m: m, d: d, jdn: jdn, weekday: wd, iso: isoWeek(jdn), utcOffset: off,
+      lunar: lunar,
+      pillars: { year: P.year, month: P.month, day: dp, sajuYear: P.sajuYear },
+      transition: transition,
+      terms: todayTerms, nextTerm: nextTerm, lastTerm: lastTerm,
+      daysToNextTerm: nextTerm ? nextTerm.jdn - jdn : null,
+      sunLongitude: sunApparentLongitude(noonJDE),
+      mansion: mansion(jdn),
+      jikjeon: jikjeon(branch.index, P.month.branch.index),
+      sonEomneun: lunar ? isSonEomneun(lunar.day) : false,
+      moon: moon,
+      holidays: holidaysOn(jdn),
+      hours: hourPillars(jdn),
+      ohaeng: relationText(stem.element, branch.element)
+    };
+    res.isRedDay = wd === 0 || res.holidays.length > 0;
+    if (opts.ilgan !== undefined && opts.ilgan !== null && opts.ilgan >= 0 && opts.ilgan < 10) {
+      res.tenGods = {
+        ilgan: stemInfo(opts.ilgan),
+        stem: tenGod(opts.ilgan, stem.index),
+        branch: tenGod(opts.ilgan, branch.mainStem),
+        branchMainStem: stemInfo(branch.mainStem)
+      };
+    }
+    return res;
+  }
+
+  /** 월간 미니 달력용 */
+  function monthGrid(y, m) {
+    var first = jdnFromYMD(y, m, 1), n = daysInMonth(y, m);
+    var terms = solarTermsOfYear(y);
+    var days = [];
+    for (var d = 1; d <= n; d++) {
+      var j = first + d - 1;
+      var t = terms.filter(function (x) { return x.jdn === j; })[0] || null;
+      var hol = holidaysOn(j);
+      var lun = lunarFromJdn(j);
+      days.push({ d: d, jdn: j, weekday: weekday(j), iso: isoWeek(j), term: t, holidays: hol, lunarDay: lun ? lun.day : null, lunarMonth: lun ? lun.month : null, leap: lun ? lun.leap : false });
+    }
+    return days;
+  }
+
+  return {
+    version: '1.0.0',
+    RANGE: RANGE,
+    // 달력 기초
+    jdnFromYMD: jdnFromYMD, ymdFromJDN: ymdFromJDN, weekday: weekday, isoWeek: isoWeek, daysInMonth: daysInMonth,
+    utcOffsetForJdn: utcOffsetForJdn, civilFromUT: civilFromUT, utFromCivil: utFromCivil, fmtHM: fmtHM, fmtHMS: fmtHMS,
+    // 천문
+    deltaT: deltaT, jdeToUT: jdeToUT, utToJDE: utToJDE, earthHeliocentric: earthHeliocentric,
+    nutationLongitude: nutationLongitude, sunApparent: sunApparent, sunApparentLongitude: sunApparentLongitude,
+    solveSunLongitude: solveSunLongitude, solarTermsOfYear: solarTermsOfYear,
+    moonPhaseJDE: moonPhaseJDE, moonPhasesOfYear: moonPhasesOfYear, newMoonsBetween: newMoonsBetween, moonIllumination: moonIllumination,
+    // 음력
+    lunarSui: lunarSui, lunarFromJdn: lunarFromJdn, solarToLunar: solarToLunar, lunarToSolar: lunarToSolar, lunarToJdn: lunarToJdn,
+    lunarYearMonths: lunarYearMonths,
+    // 간지
+    pillar: pillar, pillarFromSB: pillarFromSB, dayPillarIndex: dayPillarIndex, pillarsAt: pillarsAt, hourPillars: hourPillars,
+    stemInfo: stemInfo, branchInfo: branchInfo, tenGod: tenGod,
+    mansion: mansion, jikjeon: jikjeon, isSonEomneun: isSonEomneun,
+    holidaysOfYear: holidaysOfYear, holidaysOn: holidaysOn,
+    getDay: getDay, monthGrid: monthGrid,
+    tables: {
+      STEM_HJ: STEM_HJ, STEM_KO: STEM_KO, BR_HJ: BR_HJ, BR_KO: BR_KO, EL_HJ: EL_HJ, EL_KO: EL_KO,
+      TERM_KO: TERM_KO, TERM_HJ: TERM_HJ, MANSION_HJ: MANSION_HJ, MANSION_KO: MANSION_KO,
+      MANSION_GROUP_HJ: MANSION_GROUP_HJ, MANSION_GROUP_KO: MANSION_GROUP_KO, JIK_HJ: JIK_HJ, JIK_KO: JIK_KO,
+      ANIMAL_KO: ANIMAL_KO, ANIMAL_EN: ANIMAL_EN
+    },
+    _vsopCounts: { L0: L0.length / 3, L1: L1.length / 3, L2: L2.length / 3, L3: L3.length / 3, L4: L4.length / 3, L5: L5.length / 3, B0: B0.length / 3, B1: B1.length / 3, R0: R0.length / 3, R1: R1.length / 3, R2: R2.length / 3, R3: R3.length / 3, R4: R4.length / 3 }
+  };
+});
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = globalThis.ManseEngine;
+  if (!E) return;
+  var T = E.tables;
+  var MIN = E.RANGE.min, MAX = E.RANGE.max;
+  var KO_WD = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+  var EN_MON = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+  var EL_HUE = ['푸른', '붉은', '누런', '흰', '검은'];
+
+  // ===== 검정 덧씌움(그라데이션) 상수: [일력 높이 %, 검정(#000) 농도]. 페이지 CSS와 _검증/v10.tone.mjs가 이 값만 씀 (A·B 공통 GRAD) =====
+  //   원화마다 같음(배율·덧층 없음), 꺾임 없는 smoothstep 마디
+  //   v9: 50%에서 0 → 70%에 0.7. v10(사용자 정정 「그라데이션 내려」, A·B 공통 하나): 같은 곡선(0.7 × smoothstep, 8마디)을 GRAD_S → GRAD_E로 내림.
+  //   GRAD_S·GRAD_E = 하단 블록(사주원국·달력) 글자 대비가 원화 60점 모두 4.5:1 이상인 범위에서 가장 아래 (_검증/v10.tone.mjs --search)
+  var GRAD_S = 60, GRAD_E = 80;
+  var GRAD = (function () {
+    var out = [[0, 0], [GRAD_S, 0]];
+    for (var k = 1; k <= 8; k++) { var t = k / 8; out.push([+(GRAD_S + (GRAD_E - GRAD_S) * t).toFixed(3), +(0.7 * (3 * t * t - 2 * t * t * t)).toFixed(3)]); }
+    return out.concat([[100, 0.7]]);
+  })();
+
+  // 빌드 때 채움: 원화별 하늘·땅 경계(src/horizon4.json), 글자색(src/tone12.json: v12 내용으로 v10과 같은 규칙을 다시 풀어 정함), 원화 배치 기준(src/geo5.json)
+  var HZ = [0.35,0.508,0.508,0.512,0.412,0.567,0.521,0.471,0.529,0.487,0.396,0.5,0.508,0.588,0.487,0.467,0.438,0.517,0.517,0.362,0.492,0.475,0.517,0.438,0.446,0.542,0.504,0.479,0.471,0.367,0.613,0.421,0.521,0.5,0.467,0.425,0.35,0.508,0.458,0.492,0.412,0.446,0.325,0.454,0.446,0.517,0.36,0.371,0.546,0.492,0.38,0.467,0.467,0.496,0.3,0.367,0.442,0.427,0.371,0.546];
+  var TONE = {"a":[[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1],[1,0,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,0,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[0,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1]],"b":[[0,1,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[0,0,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[0,0,1,0,1,1],[0,0,1,0,1,1],[1,1,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[1,1,1,0,1,1],[1,0,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[0,0,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[0,0,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[0,0,1,0,1,1],[0,1,1,0,1,1],[1,1,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[0,0,1,0,1,1],[1,1,1,0,1,1],[0,0,1,0,1,1],[0,0,1,0,1,1],[0,0,1,0,1,1],[0,1,1,0,1,1],[1,1,1,0,1,1],[1,1,1,0,1,1],[0,1,1,0,1,1],[0,0,1,0,1,1],[0,0,1,0,1,1],[0,1,1,0,1,1],[0,0,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[1,1,1,0,1,1],[1,1,1,0,1,1],[0,0,1,0,1,1],[0,1,1,0,1,1],[0,0,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[0,0,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[0,1,1,0,1,1],[1,1,1,0,1,1]]};   // 원화별 [윗단 1흰/0검정, 가운데 1흰/0검정, 하단 1흰/0검정, 윗단 빨강 1/0, 가운데 빨강 1/0, 하단 빨강 1/0, (A만) 사주팔자 표 1흰/0검정, 표 빨강 1/0]
+  var GEO = {"maxShift":50,"maxScale":1.35,"a":{"bind":4,"clearEnd":72.2}};
+  // ===== 원화 아래 끝 흐림: 원화가 150cqw 전에 끝나면 원화 자체 아래 끝 12cqw를 불투명 1 → 0 (smoothstep)으로 흐려 검정 바탕에 녹임.
+  //   마스크(mask-image)는 원화 그림 층에만. 60점 모두 같은 규칙, 끝선 = geo5 배치 그대로 (ty + 150·s). 150cqw까지 닿는 원화는 마스크 없음 =====
+  var EDGE_FADE = 12, EDGE_STEPS = 8;
+  globalThis.UNLN_V12 = { HZ: HZ, TONE: TONE, GEO: GEO, GRAD: GRAD };
+
+  var $ = function (s) { return document.querySelector(s); };
+  var sheets = { a: $('#sheet-a'), b: $('#sheet-b') };
+  var cur = null;
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function mod(a, n) { return ((a % n) + n) % n; }
+  function f2(n) { return Math.round(n * 100) / 100; }
+  function hz(s) { return '<span class="hz">' + s + '</span>'; }
+
+  // ---------------- 오늘·지금 (Asia/Seoul) ----------------
+  function todaySeoul() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var get = function (t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return +parts[i].value; return NaN; };
+      var j = E.jdnFromYMD(get('year'), get('month'), get('day'));
+      if (isFinite(j)) return j;
+    } catch (e) { /* 아래 대체 */ }
+    var n = new Date(Date.now() + 9 * 3600e3);
+    return E.jdnFromYMD(n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate());
+  }
+  function nowSeoulMinutes() { var n = new Date(Date.now() + 9 * 3600e3); return n.getUTCHours() * 60 + n.getUTCMinutes(); }
+  function hourRowAt(H, m) {
+    for (var i = 0; i < 12; i++) {
+      var r = H.rows[i];
+      if (r.startMin < r.endMin ? (m >= r.startMin && m < r.endMin) : (m >= r.startMin || m < r.endMin)) return r;
+    }
+    return H.rows[0];
+  }
+
+  // ---------------- 시진 = 서울 진태양시 (v7 그대로) ----------------
+  var RAD = Math.PI / 180, SEOUL_LON = 126.98;
+  function eotFromJDE(jde) {
+    var T = (jde - 2451545) / 36525, tau = T / 10;
+    var L0 = 280.4664567 + 360007.6982779 * tau + 0.03032028 * tau * tau + Math.pow(tau, 3) / 49931 - Math.pow(tau, 4) / 15300 - Math.pow(tau, 5) / 2000000;
+    var sa = E.sunApparent(jde);
+    var Om = (125.04452 - 1934.136261 * T) * RAD, Ls = (280.4665 + 36000.7698 * T) * RAD, Lm = (218.3165 + 481267.8813 * T) * RAD;
+    var deps = 9.20 * Math.cos(Om) + 0.57 * Math.cos(2 * Ls) + 0.10 * Math.cos(2 * Lm) - 0.09 * Math.cos(2 * Om);   // 초
+    var eps = (23.4392911111 - (46.8150 * T + 0.00059 * T * T - 0.001813 * T * T * T) / 3600 + deps / 3600) * RAD;
+    var lam = sa.lambda * RAD, bet = sa.beta * RAD;
+    var alpha = Math.atan2(Math.sin(lam) * Math.cos(eps) - Math.tan(bet) * Math.sin(eps), Math.cos(lam)) / RAD;
+    var Ed = L0 - 0.0057183 - alpha + (sa.dpsi / 3600) * Math.cos(eps);
+    Ed = mod(Ed + 180, 360) - 180;
+    return Ed * 4;   // 분
+  }
+  function hm(m) { m = mod(Math.round(m), 1440); return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60); }
+  function solarHours(jdn) {
+    var H = E.hourPillars(jdn), off = E.utcOffsetForJdn(jdn);
+    var eot = eotFromJDE(E.utToJDE(E.utFromCivil(jdn, 12)));
+    var lonCorr = (SEOUL_LON - 15 * off) * 4;
+    var shift = -lonCorr - eot;
+    var rows = H.rows.map(function (r, i) {
+      var st = mod(Math.round(i * 120 - 60 + shift), 1440), en = mod(st + 120, 1440);
+      return { index: i, name: r.name, pillar: r.pillar, startMin: st, endMin: en, start: hm(st), end: hm(en) };
+    });
+    return { rows: rows, shift: shift, eot: eot, lonCorr: lonCorr };
+  }
+  function rangeText(r) { return '(' + r.start + '~' + r.end + ')'; }
+
+  // ---------------- 예시 명식 (의뢰인 명식 아님): 1990-05-15 10:30 양력 (v7 그대로) ----------------
+  var NATAL = (function () {
+    var jdn = E.jdnFromYMD(1990, 5, 15), civ = jdn - .5 + 630 / 1440;
+    var P = E.pillarsAt(civ), row = hourRowAt(solarHours(jdn), 630);
+    return { year: P.year, month: P.month, day: E.pillar(E.dayPillarIndex(jdn)), hour: row.pillar, hourName: row.name };
+  })();
+
+  // ---------------- 신살 (v7 그대로) ----------------
+  var GUIIN = [[1, 7], [0, 8], [11, 9], [11, 9], [1, 7], [0, 8], [1, 7], [2, 6], [5, 3], [5, 3]];
+  var MUNCHANG = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3];
+  var DOHWA = [9, 6, 3, 0], YEOKMA = [2, 11, 8, 5], HWAGAE = [4, 1, 10, 7];
+  var WONJIN = [7, 6, 9, 8, 11, 10, 1, 0, 3, 2, 5, 4];
+  var BAEKHO = ['甲辰', '乙未', '丙戌', '丁丑', '戊辰', '壬戌', '癸丑'];
+  var GOEGANG = ['庚辰', '庚戌', '壬辰', '壬戌'];
+  var HYEONCHIM_S = [0, 7], HYEONCHIM_B = [3, 6, 8];
+  function shinsal(x, me) {
+    var s = x.stem.index, b = x.branch.index, il = me.day.stem.index, yb = me.year.branch.index, db = me.day.branch.index, out = [];
+    if (GUIIN[il].indexOf(b) >= 0) out.push('천을귀인');
+    if (MUNCHANG[il] === b) out.push('문창귀인');
+    if (DOHWA[yb % 4] === b || DOHWA[db % 4] === b) out.push('도화살');
+    if (YEOKMA[yb % 4] === b || YEOKMA[db % 4] === b) out.push('역마살');
+    if (HWAGAE[yb % 4] === b || HWAGAE[db % 4] === b) out.push('화개살');
+    if (WONJIN[db] === b) out.push('원진살');
+    if (BAEKHO.indexOf(x.hanja) >= 0) out.push('백호살');
+    if (GOEGANG.indexOf(x.hanja) >= 0) out.push('괴강살');
+    if (HYEONCHIM_S.indexOf(s) >= 0 || HYEONCHIM_B.indexOf(b) >= 0) out.push('현침살');
+    return out.slice(0, 2);
+  }
+  function tenGodStem(x, me) { return E.tenGod(me.day.stem.index, x.stem.index); }
+  function tenGodBranch(x, me) { return E.tenGod(me.day.stem.index, x.branch.mainStem); }
+
+  // ---------------- 원화 위치 (v6·v7 그대로: geo5.json a.bind·a.clearEnd, A·B 같은 자리) ----------------
+  function place(v, z0, z1) {
+    var y = z0 + (z1 - z0) * 2 / 3, ty = y - 150 * v, s = 1;
+    if (ty > 0) { s = Math.min(GEO.maxScale, y / (150 * v)); ty = 0; }
+    ty = Math.max(-GEO.maxShift, ty);
+    return { ty: f2(ty), s: f2(s) };
+  }
+  function placeFor(L, idx) { var g = GEO.a; return place(HZ[idx], g.bind, g.clearEnd); }
+  // 검정 덧씌움 농도: y = 일력 위에서부터 %(0~100), GRAD 마디 사이는 직선
+  function gradOf(L) { return GRAD; }   // v10: A·B 공통
+  function gradAlpha(L, p) {
+    var G = gradOf(L);
+    if (p <= G[0][0]) return G[0][1];
+    for (var i = 1; i < G.length; i++) if (p <= G[i][0]) { var a = G[i - 1], b = G[i]; return b[0] === a[0] ? b[1] : a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); }
+    return G[G.length - 1][1];
+  }
+  // 원화 아래 끝 흐림 마디 [일력 y(cqw), 원화 불투명도], 끝선이 150 이상이면 null. 마디 사이는 직선(CSS 그라데이션과 같음)
+  function edgeOf(L, idx) { var p = placeFor(L, idx); return f2(p.ty + 150 * p.s); }
+  function edgeStops(L, idx) {
+    var b = edgeOf(L, idx), out = [];
+    if (b >= 150) return null;
+    for (var k = 0; k <= EDGE_STEPS; k++) { var t = k / EDGE_STEPS; out.push([b - EDGE_FADE * (1 - t), +(1 - (3 * t * t - 2 * t * t * t)).toFixed(4)]); }
+    return out;
+  }
+  function edgeAlpha(L, idx, y) {
+    var S = edgeStops(L, idx); if (!S) return 1;
+    if (y <= S[0][0]) return 1; if (y >= S[S.length - 1][0]) return 0;
+    for (var i = 1; i < S.length; i++) if (y <= S[i][0]) { var a = S[i - 1], c = S[i]; return a[1] + (c[1] - a[1]) * (y - a[0]) / (c[0] - a[0]); }
+    return 0;
+  }
+  function edgeMaskCSS(L, idx) {
+    var S = edgeStops(L, idx); if (!S) return '';
+    var g = 'linear-gradient(180deg,' + S.map(function (s, k) { return 'rgba(0,0,0,' + s[1] + ') calc(100% - ' + f2(EDGE_FADE * (1 - k / EDGE_STEPS)) + 'cqw)'; }).join(',') + ')';
+    return '-webkit-mask-image:' + g + ';mask-image:' + g + ';';
+  }
+  function gradCSS(L) { return 'linear-gradient(180deg,' + gradOf(L).map(function (s) { return 'rgba(0,0,0,' + s[1] + ') ' + s[0] + '%'; }).join(',') + ')'; }
+  Object.assign(globalThis.UNLN_V12, { placeFor: placeFor, gradAlpha: gradAlpha, gradCSS: gradCSS, edgeOf: edgeOf, edgeStops: edgeStops, edgeAlpha: edgeAlpha, edgeMaskCSS: edgeMaskCSS, EDGE_FADE: EDGE_FADE, solarHours: solarHours, natal: NATAL, shinsal: shinsal });
+
+  // ---------------- 공통 글 조각 ----------------
+  // v11 달 이름 (사용자 표 「달의 주기」 이름만): 삭·상현·망·하현 사건이 든 날은 v10 그대로(삭/상현달/보름달/하현달),
+  //   그 밖의 날은 이각(elongation, 그날 시민시 정오) 0~65° 초승달 · 65~135° 상현달 · 135~225° 보름달 · 225~295° 하현달 · 295~360° 그믐달
+  function moonValue(g) {
+    var ev = g.moon.events[0];
+    if (ev) return ['삭', '상현달', '보름달', '하현달'][ev.phase];
+    var e = g.moon.elongation;
+    return e < 65 ? '초승달' : e < 135 ? '상현달' : e < 225 ? '보름달' : e < 295 ? '하현달' : '그믐달';
+  }
+  // v11 달 밝은 면 경로 (viewBox 100, 반지름 r): 밝은 쪽 반원(차는 달 오른쪽, 기우는 달 왼쪽) + 명암 경계 반타원(가로 반지름 r·|1 − 2k|)
+  //   = v10 어두운 면 경로를 (1 − k, 반대 방향)으로 그린 것과 같은 모양. k = 엔진 달 조도(밝은 면 비율)
+  function moonLit(r, k, waxing) {
+    var rx = f2(r * Math.abs(1 - 2 * k)), top = 50 - r, bot = 50 + r;
+    var s1 = waxing ? 1 : 0, s2 = waxing ? (k < 0.5 ? 0 : 1) : (k < 0.5 ? 1 : 0);
+    return 'M50 ' + top + 'A' + r + ' ' + r + ' 0 0 ' + s1 + ' 50 ' + bot + 'A' + rx + ' ' + r + ' 0 0 ' + s2 + ' 50 ' + top + 'Z';
+  }
+  // v21 수정: 「/」 방향 평행선을 달의 그림자에만 그린다. 밝은 면은 흰색 반투명 채움.
+  //   밝은 면 경로에 조도의 여집합과 반대 방향을 주면 같은 경계선을 둔 그림자 영역이 된다.
+  var MOON_HATCH = { a: 3.78, b: 3.15, ba: 3.78 };   // v21: 간격 ×0.7 (a·ba 5.4 → 3.78, 선 굵기 ×0.7은 a21.css).   // v18 ba = B에 쓰는 A 달. v19 지시 8: 간격 ×1.8 (a·ba 3.0 → 5.4, b 2.5 → 4.5, b는 지금 안 씀)
+  function moonHatch(L, r, k, waxing) {
+    var id = 'v11-mc-' + L, step = MOON_HATCH[L], s = '<clipPath id="' + id + '"><path d="' + moonLit(r, 1 - k, !waxing) + '"/></clipPath><g class="mhatch"><g clip-path="url(#' + id + ')">';
+    for (var t = -Math.floor(r / step) * step; t <= r; t += step) {
+      var h = Math.sqrt(Math.max(0, r * r - t * t)) + 1, cx = 50 + t / Math.SQRT2, cy = 50 + t / Math.SQRT2, d = h / Math.SQRT2;
+      s += '<line x1="' + f2(cx - d) + '" y1="' + f2(cy + d) + '" x2="' + f2(cx + d) + '" y2="' + f2(cy - d) + '" class="ln"' + ' vector-effect="non-scaling-stroke"/>';
+    }
+    return s + '</g></g>';
+  }
+  // v11 오늘의 오행 「화·화」: 앞 = 일간 오행, 뒤 = 일지 오행. 음양은 굵기(양 .y1 굵게 · 음 .y0 가늘게) — 천간 甲丙戊庚壬, 지지 子寅辰午申戌이 양
+  function ohaengHTML(g) {
+    var st = g.pillars.day.stem, br = g.pillars.day.branch, K = T.EL_KO;
+    return '<span class="y' + (st.yang ? 1 : 0) + '">' + K[st.element] + '</span>·<span class="y' + (br.yang ? 1 : 0) + '">' + K[br.element] + '</span>';
+  }
+  // v11 오늘의 띠 「붉은 말」: 일간 색 + 일지 동물 (일주 풀이 「붉은 말의 날」과 같은 값)
+  function ddiName(g) { var dp = g.pillars.day; return EL_HUE[dp.stem.element] + ' ' + dp.branch.animal; }
+  function holRaw(g) { var seen = {}, out = []; g.holidays.forEach(function (h) { if (!seen[h.name]) { seen[h.name] = 1; out.push(h.name); } }); return out; }
+  // 그날 절기 · 공휴일(빨강, .rx) · 손없는 날을 " · "로 이음 (v7 그대로). 없으면 빈 문자열
+  // v10: 항목마다 줄바꿈 없는 칸(.it)에 넣고 「 · 」는 앞 항목 끝에 붙임 → 줄은 「·」 뒤 띄어쓰기에서만 바뀜 (단어 중간·괄호 안에서 안 끊김)
+  function notesHTML(g) {
+    var parts = g.terms.map(function (t) { return t.name; });
+    holRaw(g).forEach(function (n) { parts.push('<span class="h rx">' + n.replace(/^대체공휴일\(/, '대체공휴일 (') + '</span>'); });
+    if (g.sonEomneun) parts.push('손없는 날');
+    return parts.map(function (p, i) { return '<span class="it">' + p + (i < parts.length - 1 ? '&nbsp;·' : '') + '</span>'; }).join(' ');
+  }
+  // 오늘 기준값: 오늘이면 그린 시각의 시진, 다른 날은 그날 첫 시진(자시)
+  function ctx(g) {
+    var isToday = g.jdn === todaySeoul(), nowM = nowSeoulMinutes(), S = solarHours(g.jdn);
+    // v18 (사용자 정정): 자시 규칙 없앰 — 어느 날이든 지금 시각(서울 진태양시)의 시진·시주(그날 일간 기준), 시계 바늘도 지금 시각
+    var hr = hourRowAt(S, nowM);
+    var tst = mod(nowM - S.shift, 1440);
+    var PP = g.pillars;
+    return {
+      isToday: isToday, hr: hr, tst: tst, S: S, idx: PP.day.index,
+      // v11(Aside 3번): 오늘이 아닌 날은 시주 칸 이름을 「자시」로 (그날 시주가 하나인 것처럼 읽히지 않게)
+      colsA: [['시주(현재)', hr.pillar], ['일주', PP.day], ['월주', PP.month], ['연주', PP.year]],   /* v18: 첫 칸 이름 늘 「시주(현재)」 */   // A: 시주·일주·월주·연주
+      colsB: [['연주', PP.year], ['월주', PP.month], ['일주', PP.day], ['시주(현재)', hr.pillar]]    // B: V2 순서
+    };
+  }
+  function bgHTML(L, idx) {
+    var p = placeFor(L, idx);
+    return '<div class="bg" aria-hidden="true"><img src="img/' + pad2(idx + 1) + '.jpg" alt="" style="top:' + p.ty + 'cqw;width:' + (p.s * 100) + '%;' + edgeMaskCSS(L, idx) + '"></div><div class="shade" aria-hidden="true"></div><div class="bind" aria-hidden="true"></div>';
+  }
+  function wordmark(fit) { return '<svg class="wm" viewBox="0 0 267 58"' + (fit ? ' preserveAspectRatio="' + fit + '"' : '') + ' role="img" aria-label="UNLN"><use href="#v4-wm" width="267" height="58"/></svg>'; }
+  function lunarText(g) { var L = g.lunar; return L ? '음 ' + (L.leap ? '윤' : '') + L.month + '.' + L.day : ''; }
+  function nickname(g) { return ddiName(g) + '의 날'; }
+  // v11 낙관 (defs의 #v11-seal: 확정 로고 잠금형의 낙관 + 「언씬라인」)
+  function seal() { return '<svg class="seal" viewBox="36 36 264.95 112" role="img" aria-label="UNLN 낙관, 언씬라인"><use href="#v11-seal" x="36" y="36" width="264.95" height="112"/></svg>'; }
+
+  // ================= A: 사용자 와이어프레임 (v7 내용 그대로, 크기·자리만 PPT) =================
+  // SVG 도해 (v7 그림, 색은 가운데 띠 변수)
+  function P(r, deg) { var a = deg * Math.PI / 180; return [f2(50 + r * Math.cos(a)), f2(50 - r * Math.sin(a))]; }
+  var VE = ' vector-effect="non-scaling-stroke"';
+  function circ(r, cls) { return '<circle cx="50" cy="50" r="' + r + '" class="' + (cls || 'ln') + '"' + VE + '/>'; }
+  function line(r1, r2, deg) { var a = P(r1, deg), b = P(r2, deg); return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" class="ln"' + VE + '/>'; }
+  function sector(r1, r2, a0, a1, cls) {
+    var p0 = P(r2, a0), p1 = P(r2, a1), p2 = P(r1, a1), p3 = P(r1, a0);
+    var lg = (a1 - a0) > 180 ? 1 : 0;
+    return '<path class="' + cls + '"' + (cls === 'rf' ? '' : VE) + ' d="M' + p0[0] + ' ' + p0[1] + 'A' + r2 + ' ' + r2 + ' 0 ' + lg + ' 0 ' + p1[0] + ' ' + p1[1] +
+      'L' + p2[0] + ' ' + p2[1] + 'A' + r1 + ' ' + r1 + ' 0 ' + lg + ' 1 ' + p3[0] + ' ' + p3[1] + 'Z"/>';
+  }
+  function svgOpen(label) { return '<svg viewBox="0 0 100 100" role="img" aria-label="' + label + '">'; }
+  var A_SVG = (function () {
+    function txt(x, y, s, size, cls) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" dy=".36em"' + (cls ? ' class="' + cls + '"' : '') + '>' + s + '</text>'; }
+    function arrowHead(tip, dir) {
+      var bx = tip[0] - dir[0] * 6, by = tip[1] - dir[1] * 6, nx = -dir[1] * 3.2, ny = dir[0] * 3.2;
+      return '<path class="rf" d="M' + f2(tip[0]) + ' ' + f2(tip[1]) + 'L' + f2(bx + nx) + ' ' + f2(by + ny) + 'L' + f2(bx - nx) + ' ' + f2(by - ny) + 'Z"/>';
+    }
+    // v10: 바깥 고리 12칸에 子~亥 (子 맨 위, 시계방향 — 칸 가운데 각 = 90 − 30·지지), 오늘 지지 칸은 빨간 칸 + 대비 글자(mknock).
+    //   고리 30~47(두께 17 = 2.3cqw), 고리 한자 12(= 1.62cqw), 가운데 한자 28
+    function zodiac(b) {
+      var s = svgOpen('12지 바퀴. 오늘 일지 ' + T.BR_HJ[b]), c = 90 - 30 * b;
+      s += sector(30, 47, c - 15, c + 15, 'rf');
+      s += circ(47) + circ(30);
+      for (var i = 0; i < 12; i++) s += line(30, 47, 90 - 30 * i + 15);
+      for (var k = 0; k < 12; k++) { var q = P(38.5, 90 - 30 * k); s += txt(q[0], q[1], T.BR_HJ[k], 12, k === b ? 'k' : ''); }
+      s += txt(50, 50, T.BR_HJ[b], 28);
+      return s + '</svg>';
+    }
+    function wuxing(se, be, kind, label) {
+      var s = svgOpen(label), R = 35, NR = 11.2, BR = 14.4, pos = [];
+      for (var k = 0; k < 5; k++) pos.push(P(R, 90 - 72 * k));
+      s += circ(R);
+      for (var i = 0; i < 5; i++) { var a = pos[i], b = pos[(i + 2) % 5]; s += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" class="ln"' + VE + '/>'; }
+      var from = null, to = null, gen = false;
+      if (kind === 'stemGen') { from = se; to = be; gen = true; }
+      else if (kind === 'branchGen') { from = be; to = se; gen = true; }
+      else if (kind === 'stemCtl') { from = se; to = be; }
+      else if (kind === 'branchCtl') { from = be; to = se; }
+      var arrow = '';
+      if (from !== null) {
+        var rr = (to === be ? BR : NR) + 1;
+        if (gen) {
+          var p0 = pos[from], p1 = pos[to];
+          s += '<path class="rl"' + VE + ' d="M' + p0[0] + ' ' + p0[1] + 'A' + R + ' ' + R + ' 0 0 1 ' + p1[0] + ' ' + p1[1] + '"/>';
+          var a1 = 90 - 72 * from - 72, th = (a1 + 2 * Math.asin(rr / (2 * R)) * 180 / Math.PI) * Math.PI / 180;
+          arrow = arrowHead([50 + R * Math.cos(th), 50 - R * Math.sin(th)], [Math.sin(th), Math.cos(th)]);
+        } else {
+          var q0 = pos[from], q1 = pos[to], dx = q1[0] - q0[0], dy = q1[1] - q0[1], L = Math.sqrt(dx * dx + dy * dy), d = [dx / L, dy / L];
+          s += '<line x1="' + q0[0] + '" y1="' + q0[1] + '" x2="' + q1[0] + '" y2="' + q1[1] + '" class="rl"' + VE + '/>';
+          arrow = arrowHead([q1[0] - d[0] * rr, q1[1] - d[1] * rr], d);
+        }
+      }
+      for (var j = 0; j < 5; j++) {
+        var q = pos[j];
+        if (j === be) s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + BR + '" class="' + (kind === 'same' ? 'rr' : 'nd') + '"' + VE + '/>';
+        s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + NR + '" class="' + (j === se ? 'nw' : 'nd') + '"' + VE + '/>';
+        s += txt(q[0], q[1], T.EL_HJ[j], 19, j === se ? 'k' : '');
+      }
+      return s + arrow + '</svg>';
+    }
+    function solar(lambda, last) {
+      var s = svgOpen('24절기 눈금. 지금 절기 ' + last.hanja);
+      s += circ(42);
+      for (var k = 0; k < 24; k++) { var deg = 15 * k; s += line(deg % 90 === 0 ? 33 : (deg % 30 === 0 ? 36.5 : 39), 42, deg); }
+      s += txt(50, 50, last.hanja, 19.5);
+      // v18: 시계방향(참고 바퀴) — 동지(270°) 12시, 춘분 3시, 하지 6시, 추분 9시. 화면 각 = 360 − 황경
+      var p = P(42, -lambda);
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5.2" class="rf"/>';
+      return s + '</svg>';
+    }
+    // v10: 바깥 원 테두리(r 41)와 어두운 면 윤곽선 없앰. 밝은 면 비율 = 엔진 달 조도(Meeus 48.4, 시민시 정오) 그대로
+    // v11 (사용자 표 「달을 빗금, 안 보이는 부분 비게」): v10은 밝은 면 = 흰 원판, 어두운 면 = 빗금이라 반대였음 → 밝은 면만 빗금(가운데 띠 글자색), 어두운 면은 비움.
+    //   테두리 없음은 v10 그대로 (원판·윤곽선 없음)
+    function moon(k, waxing, L) {
+      var s = svgOpen('달의 위상. 밝은 면 ' + Math.round(k * 100) + '퍼센트');
+      s += '<path class="moon-lit" fill="#fff" fill-opacity=".25" d="' + moonLit(45.6, k, waxing) + '"/>';
+      s += moonHatch(L || 'a', 45.6, k, waxing);   // B도 이 그림을 써서 clipPath id만 따로(L = 'ba')
+      s += circ(45.6);   // 달 전체 둥근 테두리, 지름 12.3cqw. 빗금은 그림자에만.
+      // v20 지시 4: 명암 경계선(밝은 면 경로의 안쪽 반타원, 반달이면 가운데 세로선) — 테두리와 같은 선(.ln). 삭·보름(밝은 면 1.5% 이하·98.5% 이상)은 테두리와 겹쳐 그리지 않음
+      if (k > .015 && k < .985) { var rx = f2(45.6 * Math.abs(1 - 2 * k)), s2 = waxing ? (k < 0.5 ? 0 : 1) : (k < 0.5 ? 1 : 0); s += '<path class="ln trm"' + VE + ' d="M50 ' + f2(50 + 45.6) + 'A' + rx + ' 45.6 0 0 ' + s2 + ' 50 ' + f2(50 - 45.6) + '"/>'; }
+      return s + '</svg>';
+    }
+    // v10: 가운데 바늘·가운데 점 없앰 → 지금 시진 방향(진태양시, v9 바늘과 같은 각)의 고리 위(r 42)에 빨간 점 하나. 다른 날은 자시(맨 위)
+    // v12: 다시 바늘 시계(V2 시계 구조)로 — 아래 참고
+    function hour(tst, label) {
+      var s = svgOpen('12시진 시계. ' + label);
+      s += circ(44.4);   // v13: 목업 시계 지름 12.25cqw (v12 42 → 44.4, 안쪽 눈금·글자·바늘도 같은 비율 ×1.057)
+      // v11: 눈금 12개를 12시진 경계에 (v10은 시진 가운데에 있었음). 다이얼 = 진태양시라 경계 = 홀수 시 = 子 가운데(맨 위) ±15°. 길이는 v10 짧은 눈금 하나로
+      for (var i = 0; i < 12; i++) s += line(40.7, 44.4, 75 - 30 * i);
+      // v12 검수: 子卯午酉를 B 시계(V2 그림 image38)와 같은 비율로 — 테두리 반지름의 72.5% 자리, 크기 24% (B: 반지름 40에서 29·9.6)
+      [0, 3, 6, 9].forEach(function (b) { var p = P(32.2, 90 - 30 * b); s += txt(p[0], p[1], T.BR_HJ[b], 10.65); });
+      // v12 (사용자 목업 12.png 「V2 시진(시계처럼)」): 고리 위 점 대신 B와 같은 시계 — 가운데 → 지금 진태양시 바늘, 끝 빨간 점(대비 테두리), 가운데 점. 다른 날은 자시 가운데(위).
+      //   바늘 길이 = 테두리 반지름의 48.75% (B 19.5/40, V2 그림 image38 실측 약 49%) = 20.48, 끝 점 반지름 3.3·가운데 점 2.4는 그대로. 子卯午酉 잉크 안쪽 끝 약 26.0에 안 닿음
+      var q = P(21.65, 90 - mod(tst, 1440) / 4);
+      s += '<line x1="50" y1="50" x2="' + q[0] + '" y2="' + q[1] + '" class="ln hand"' + VE + '/>';
+      s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3.3" class="hdot"' + VE + '/>';
+      s += '<circle cx="50" cy="50" r="2.4" class="hc"/>';
+      return s + '</svg>';
+    }
+    return { zodiac: zodiac, wuxing: wuxing, solar: solar, moon: moon, hour: hour };
+  })();
+  function aDias(g, c) {
+    var st = g.pillars.day.stem, br = g.pillars.day.branch;
+    function dia(lb, va, svg, extra) { return '<div class="dia">' + svg + '<span class="lb">' + lb + '</span><span class="va">' + va + '</span>' + (extra || '') + '</div>'; }
+    var el = T.EL_KO[st.element] + '·' + T.EL_KO[br.element];
+    var h = '<div class="dias zm">';   // v10 순서: 기둥(시·일·월·연)과 맞춰 시진 · 오행 · 띠 · 달 · 절기 (B는 연·월·일·시 → 절기 · 달 · 띠 · 오행 · 시진)
+    // v11 (사용자 다이얼 표): 제목 「12시진」「오늘의 오행」「오늘의 띠」「오늘의 달」「오늘의 절기」, 값 「자시 (23:20~01:20)」「화·화」(굵기 = 음양)「붉은 말」, 달 이름
+    h += dia('12시진', c.hr.name, A_SVG.hour(c.tst, c.hr.name + ' ' + rangeText(c.hr)), '<span class="rg">' + rangeText(c.hr) + '</span>');
+    h += dia('오늘의 오행', ohaengHTML(g), A_SVG.wuxing(st.element, br.element, g.ohaeng.kind, '오행 ' + el));
+    h += dia('오늘의 띠', ddiName(g), A_SVG.zodiac(br.index));
+    h += dia('오늘의 달', moonValue(g), A_SVG.moon(g.moon.fraction, g.moon.waxing));
+    h += dia('오늘의 절기', g.lastTerm.name, A_SVG.solar(g.sunLongitude, g.lastTerm));
+    return h + '</div>';
+  }
+  // Inter Tight 350 숫자 [폭, 잉크 왼쪽, 잉크 오른쪽] (em, v7 실측). DD 자간 −.095em
+  var DIG = { 0: [.5801, .042, .538], 1: [.3574, .031, .285], 2: [.5688, .058, .514], 3: [.5938, .058, .540], 4: [.5947, .041, .554],
+              5: [.5571, .059, .515], 6: [.5679, .042, .525], 7: [.52, .030, .490], 8: [.5713, .042, .529], 9: [.5679, .042, .525] };
+  function inkL(s) { return DIG[s.charAt(0)][1]; }
+  function inkW(s) { var w = 0; for (var i = 0; i < s.length - 1; i++) w += DIG[s.charAt(i)][0] - .095; return w + DIG[s.charAt(s.length - 1)][2] - inkL(s); }
+  // v10 끝 글자 오른쪽 여백(em, 글자 폭 끝 ~ 잉크 오른끝). 같은 글꼴 파일이면 기기와 상관없이 같음
+  //   (헤드리스 Edge에서 100px 글자를 실제로 그려 캡처한 픽셀의 절반 농도 경계로 잼 — 캔버스 measureText 값은 0.01~0.06em 어긋나서 안 씀)
+  var RB_EN = { Y: .005, H: .065, L: .028, E: .046, T: .018, R: .009 };                                  // A Inter Tight 500 (영문 월 끝 글자)
+  var RB_KO = { 0: .05, 1: .06, 2: .05, 3: .06, 4: .03, 5: .05, 6: .04, 7: .05, 8: .05, 9: .05, '일': .09 };   // A Noto Sans KR 500 (음력 끝 숫자·요일 끝 글자)
+  var RB_HJ = { '子': .04, '丑': .03, '寅': .04, '卯': .05, '辰': .03, '巳': .04, '午': .04, '未': .03, '申': .09, '酉': .04, '戌': .04, '亥': .04 };   // A Noto Serif KR 550 (일주 지지)
+  var RB_BN = { 0: .055, 1: .205, 2: .065, 3: .055, 4: .035, 5: .055, 6: .055, 7: .075, 8: .055, 9: .055 };   // B Pretendard 500 고정폭 숫자 (음력 끝 숫자)
+  // v20 지시 5: B 일주 칸 한자(Noto Serif KR 600) 잉크 치우침 [가로, 세로, 잉크 폭] (em, 칸 안쪽 상자 가운데 기준, v20 배치(칸 6.58·한자 5.04cqw)에서 옮김 없이 실측 _검증/v20.bhj.mjs, 1400px) → 글자를 거꾸로 옮겨 칸 정가운데에
+  var BHJ_INK = { '甲': [0.0104, 0.0441, 0.7333], '乙': [0.0226, 0.028, 0.8734], '丙': [0.001, 0.0334, 0.9166], '丁': [0.001, 0.0441, 0.895], '戊': [0.001, 0.028, 0.9381], '己': [0.0388, 0.0226, 0.8411], '庚': [0.001, 0.028, 0.9381], '辛': [-0.0165, 0.0441, 0.8734], '壬': [-0.0111, 0.0118, 0.8842], '癸': [0.001, 0.028, 0.9381], '子': [0.001, 0.0441, 0.9166], '丑': [0.001, 0.0172, 0.9381], '寅': [0.001, 0.028, 0.9166], '卯': [-0.0044, 0.028, 0.9274], '辰': [0.001, 0.0334, 0.9381], '巳': [0.0495, 0.0334, 0.8195], '午': [0.001, 0.0226, 0.9166], '未': [0.001, 0.028, 0.9381], '申': [0.0172, 0.028, 0.7764], '酉': [0.001, 0.0388, 0.9166], '戌': [0.001, 0.028, 0.9381], '亥': [-0.0044, 0.028, 0.9274] };
+  function bhj(c) { var v = BHJ_INK[c] || [0, 0, 1]; return '<span class="g" style="translate:' + (-v[0]) + 'em ' + (-v[1]) + 'em">' + c + '</span>'; }
+  var RB_BK = { '자': -.001, '축': .029, '인': .069, '묘': .019, '진': .069, '사': -.001, '오': .019, '미': .089, '신': .069, '유': .019, '술': .029, '해': .059, '날': .016 };   // B Pretendard 800 일주 한글 끝 글자 · 600 「날」
+  function rb(tbl, s) { var v = tbl[s.charAt(s.length - 1)]; return ' style="--rb:' + (v || 0) + 'em"'; }
+  function aHTML(g, c) {
+    var dp = g.pillars.day, n = notesHTML(g), d = String(g.d), sy = g.pillars.sajuYear, en = EN_MON[g.m - 1], lt = lunarText(g);
+    var h = bgHTML('a', c.idx);
+    h += '<header class="hd zu"><span class="lw">' + wordmark() + '</span><span class="yr">' + g.y + '</span></header>';
+    h += '<div class="num zu' + (g.isRedDay ? ' rx' : '') + '" style="left:calc(var(--edge) - ' + inkL(d) + 'em)">' + d + '</div>';   // v18: 빨간 날(일요일·공휴일 = 달력 빨강과 같은 규칙) 큰 날짜 빨강
+    h += '<div class="rc zu"><span class="en"' + rb(RB_EN, en) + '>' + en + '</span><span class="wd' + (g.isRedDay ? ' rx' : '') + '"' + rb(RB_KO, KO_WD[g.weekday]) + '>' + KO_WD[g.weekday] + '</span><span class="lun"' + rb(RB_KO, lt) + '>' + lt + '</span>' +
+      (n ? '<span class="npl">' + pillsHTML(g) + '</span>' : '') +   // v21: 알림 = 캡슐(B와 같은 알약, 공휴일 빨강 칠·흰 글자, 절기·손없는 날 테두리)
+      '<span class="ilj" role="img" aria-label="일진 ' + dp.hanja + ' ' + dp.hangul + '"><span class="cells"><span class="cell">' + bhj(dp.stem.hanja) + '</span><span class="cell">' + bhj(dp.branch.hanja) + '</span></span><i class="sq"></i></span><span class="nick">' + nickname(g) + '</span></div>';   // v21: 원고지 두 칸 박스 + 빨간 점
+    // v12: DD 아래 사주팔자 표 없앰 (만세력은 하단 왼쪽 단으로)
+    h += aDias(g, c);
+    // 하단: 왼쪽 만세력 + 내 사주로 본 오늘(신살·십성), 오른쪽 달력
+    h += '<div class="bot zl">';
+    // v12 만세력 블록 (사용자 목업 12.png): 머리(「○월」 기준선) · 가는 가로선 · 칸 이름(요일 줄, 일주 빨강) · 큰 명조 한자(천간·지지 가로, 일주 빨강) · 한글 읽기(일주 빨강)
+    var day = function (col) { return col[0] === '일주' ? ' rx' : ''; };
+    h += '<p class="mse cy"><span class="tt rx">만세력</span><span class="ys">' + sy + '년 ' + g.pillars.year.hangul + '년' + (sy !== g.y ? ' (입춘 전)' : '') + '</span></p>';
+    h += '<i class="rl rl1"></i><i class="rl rl2"></i>';
+    // v18: 만세력 칸 이름 「시주(현재)」 — 괄호 부분은 작게(.pp .62em) 해서 칸(10.85cqw) 안에
+    h += '<div class="prow pl cy">' + c.colsA.map(function (col) { return '<span class="pc' + day(col) + '">' + col[0].replace(/^(.+)\((.+)\)$/, '<span>$1</span><span class="pp">($2)</span>') + '</span>'; }).join('') + '</div>';
+    h += '<div class="prow phj" role="img" aria-label="오늘의 만세력 ' + c.colsA.map(function (col) { return col[0] + ' ' + col[1].hangul; }).join(', ') + '">' + c.colsA.map(function (col) { return '<span class="pc' + day(col) + '" aria-hidden="true">' + col[1].hanja + '</span>'; }).join('') + '</div>';
+    h += '<div class="prow pko" aria-hidden="true">' + c.colsA.map(function (col) { return '<span class="pc' + day(col) + '">' + col[1].hangul + '</span>'; }).join('') + '</div>';
+    var days = E.monthGrid(g.y, g.m), lead = (days[0].weekday + 6) % 7, weeks = Math.ceil((lead + days.length) / 7);
+    // 내 사주로 본 오늘 (v11 내용 그대로: 제목·「예시 경진일」·오늘이 아닌 날 「자시」), 칸 이름 줄 있음, 마지막 줄 = 달력 마지막 주
+    h += '<div class="mstk" aria-label="오늘 네 기둥을 예시 명식(' + NATAL.day.hangul + '일) 기준으로 본 신살과 십성" style="--wk:' + f2(21.1 / weeks) + 'cqw">';
+    h += '<div class="mine"><span class="rt rx">내 사주로 본 오늘</span><span class="tag">예시 ' + NATAL.day.hangul + '일</span></div>';
+    c.colsA.forEach(function (col) { h += '<span class="cl">' + col[0] + '</span>'; });
+    c.colsA.forEach(function (col) {
+      var ss = shinsal(col[1], NATAL);
+      h += '<span class="ss">' + (ss.length ? ss.map(function (nm) { return '<span' + (nm === '천을귀인' ? ' class="gw rx"' : '') + '>' + nm + '</span>'; }).join('') : '<span class="no">—</span>') + '</span>';
+    });
+    // v16: 십성 두 줄(천간 · 지지)을 한 줄로 — 「천간 십성·지지 십성」
+    c.colsA.forEach(function (col) { h += '<span class="tg">' + tenGodStem(col[1], NATAL) + '·' + tenGodBranch(col[1], NATAL) + '</span>'; });
+    h += '</div>';
+    h += '<i class="rl mrl"></i>';   // v13: 제목 아래 가는 가로선 (목업)
+    var nt = g.nextTerm;
+    // v11(Aside 7번): 「5월」 줄 위 그날 알림(절기·공휴일·손없는 날)은 위쪽 메모(.rc .nt)와 중복이라 뺌. 다음 절기 D-n은 남김
+    h += '<span class="mo cy">' + g.m + '월</span><span class="cnx cy">다음 절기 <b>' + nt.name + ' D-' + g.daysToNextTerm + '</b></span>';
+    h += '<div class="cwk cy cal">' + ['월', '화', '수', '목', '금', '토', '일'].map(function (w, i) { return '<span class="c h' + (i === 6 ? ' rx' : '') + '">' + w + '</span>'; }).join('') + '</div>';
+    h += '<div class="cg cal" aria-label="' + g.y + '년 ' + g.m + '월 달력" style="grid-template-rows:repeat(' + weeks + ',minmax(0,1fr));--cgk:' + (2 * weeks / (2 * weeks - 1)).toFixed(5) + '">';   // v18: 마지막 주 가운데 y 고정(높이 = D × 2w/(2w−1))
+    for (var i = 0; i < lead; i++) h += '<span class="c d"></span>';
+    days.forEach(function (dd) {
+      var cls = 'c d';
+      if (dd.weekday === 0 || dd.holidays.length) cls += ' rx';
+      if (dd.jdn === g.jdn) cls += ' td';
+      h += '<span class="' + cls + '"' + (dd.jdn === g.jdn ? ' aria-current="date"' : '') + '>' + dd.d + '</span>';
+    });
+    h += '</div></div>';
+    h += seal();   // v11 낙관: 하단 블록 아래, 오른끝 93
+    return h;
+  }
+
+  // ================= B: V2(src/page2.html) 그대로 — 뺀 것: 브랜드 표기·만세력 일력, FRIDAY, 11월, 초록 막대, 42·/60, 年柱 등 한자 칸 이름,
+  //                   오행 줄, 도해 영문 이름, 메모 칸 내용(절기·원화), ISO WEEK·주 번호 =================
+  var B_SVG = (function () {
+    function txt(x, y, s, size, cls) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" dy=".36em" class="' + cls + '">' + s + '</text>'; }
+    function arrowHead(tip, dir) {
+      var bx = tip[0] - dir[0] * 4.4, by = tip[1] - dir[1] * 4.4, nx = -dir[1] * 2.3, ny = dir[0] * 2.3;
+      return '<path class="ar" d="M' + f2(tip[0]) + ' ' + f2(tip[1]) + 'L' + f2(bx + nx) + ' ' + f2(by + ny) + 'L' + f2(bx - nx) + ' ' + f2(by - ny) + 'Z"/>';
+    }
+    function bsector(r1, r2, a0, a1, cls) {
+      var p0 = P(r2, a0), p1 = P(r2, a1), p2 = P(r1, a1), p3 = P(r1, a0), lg = (a1 - a0) > 180 ? 1 : 0;
+      return '<path class="' + cls + '"' + VE + ' d="M' + p0[0] + ' ' + p0[1] + 'A' + r2 + ' ' + r2 + ' 0 ' + lg + ' 0 ' + p1[0] + ' ' + p1[1] +
+        'L' + p2[0] + ' ' + p2[1] + 'A' + r1 + ' ' + r1 + ' 0 ' + lg + ' 1 ' + p3[0] + ' ' + p3[1] + 'Z"/>';
+    }
+    function zodiac(b) {
+      var s = svgOpen('12지 바퀴. 오늘 일지 ' + T.BR_HJ[b] + ' ' + T.ANIMAL_KO[b]), c = 90 - 30 * b;
+      s += bsector(33, 47, c - 15, c + 15, 'fl');
+      s += circ(47) + circ(33);
+      for (var i = 0; i < 12; i++) s += line(33, 47, 90 - 30 * i + 15);
+      for (var k = 0; k < 12; k++) { var p = P(40, 90 - 30 * k); s += txt(p[0], p[1], T.BR_HJ[k], 7.6, 'sr' + (k === b ? ' w' : '')); }
+      s += txt(50, 50, T.BR_HJ[b], 22, 'sr');   // v10: 가운데 아래 작은 동물 이름 없앰
+      return s + '</svg>';
+    }
+    function wuxing(se, be, kind, label) {
+      var s = svgOpen(label), R = 33, pos = [];
+      for (var k = 0; k < 5; k++) pos.push(P(R, 90 - 72 * k));
+      s += circ(R);
+      for (var i = 0; i < 5; i++) { var a = pos[i], b = pos[(i + 2) % 5]; s += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" class="ln"' + VE + '/>'; }
+      var from = null, to = null, gen = false;
+      if (kind === 'stemGen') { from = se; to = be; gen = true; }
+      else if (kind === 'branchGen') { from = be; to = se; gen = true; }
+      else if (kind === 'stemCtl') { from = se; to = be; }
+      else if (kind === 'branchCtl') { from = be; to = se; }
+      if (from !== null) {
+        var rr = (to === be ? 13.2 : 9.6) + 0.6;
+        if (gen) {
+          var a1 = 90 - 72 * from - 72, p0 = pos[from], p1 = pos[to];
+          s += '<path class="hl"' + VE + ' d="M' + p0[0] + ' ' + p0[1] + 'A' + R + ' ' + R + ' 0 0 1 ' + p1[0] + ' ' + p1[1] + '"/>';
+          var th = (a1 + 2 * Math.asin(rr / (2 * R)) * 180 / Math.PI) * Math.PI / 180;
+          s += arrowHead([50 + R * Math.cos(th), 50 - R * Math.sin(th)], [Math.sin(th), Math.cos(th)]);
+        } else {
+          var q0 = pos[from], q1 = pos[to], dx = q1[0] - q0[0], dy = q1[1] - q0[1], L = Math.sqrt(dx * dx + dy * dy), d = [dx / L, dy / L];
+          s += '<line x1="' + q0[0] + '" y1="' + q0[1] + '" x2="' + q1[0] + '" y2="' + q1[1] + '" class="hl"' + VE + '/>';
+          s += arrowHead([q1[0] - d[0] * rr, q1[1] - d[1] * rr], d);
+        }
+      }
+      for (var j = 0; j < 5; j++) {
+        var q = pos[j];
+        if (j === be) s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="13.2" class="' + (kind === 'same' ? 'hr' : 'pp') + '"' + VE + '/>';
+        s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="9.6" class="' + (j === se ? 'fi' : 'pp') + '"' + VE + '/>';
+        s += txt(q[0], q[1], T.EL_HJ[j], 9.4, 'sr' + (j === se ? ' w' : ''));
+      }
+      return s + '</svg>';
+    }
+    function solar(lambda, termToday, last) {
+      var s = svgOpen('24절기 눈금. 지금 절기 ' + last.name + '(' + last.hanja + ')');
+      s += circ(40);
+      for (var k = 0; k < 24; k++) { var deg = 15 * k; s += line(deg % 90 === 0 ? 31.5 : (deg % 30 === 0 ? 35 : 37.4), 40, deg); }
+      var p = P(40, lambda);
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.6" class="' + (termToday ? 'fr' : 'fi') + '"' + VE + '/>';
+      s += txt(50, 50, last.hanja, 11.5, 'sr');   // v10: 가운데 아래 작은 한글 이름 없앰
+      return s + '</svg>';
+    }
+    // v11 (사용자 표 「달을 빗금, 안 보이는 부분 비게」): v10은 밝은 면 = 흰 원판, 어두운 면 = 빗금이라 반대였음 → 밝은 면만 빗금(가운데 띠 글자색), 어두운 면은 비움.
+    //   선(바깥 원 + 명암 경계선)은 v10 B 그대로 둠
+    function moon(k, waxing) {
+      var r = 38, d = moonLit(r, k, waxing);
+      var s = svgOpen('달의 위상. 밝은 면 ' + Math.round(k * 100) + '퍼센트');
+      s += moonHatch('b', r, k, waxing);
+      s += '<path d="' + d + '" class="ln"' + VE + '/>';
+      s += circ(r);
+      return s + '</svg>';
+    }
+    // 12시진 시계: v10 — A와 같은 규칙(오늘 = 그린 시각의 진태양시, 다른 날 = 자시 0시 방향)으로 늘 바늘·끝 점을 그림
+    // v11 (사용자 PPT 4번 「V2 시진(시계처럼)」): 원 테두리 + 子 위·卯 오른쪽·午 아래·酉 왼쪽 작은 한자, 24시간 시계방향(子 0시 위 · 卯 6시 · 午 12시 · 酉 18시),
+    //   눈금 12개 = 12시진 경계(진태양시 홀수 시 = 子 가운데 ±15°, v10은 시진 가운데에 있었음), 가운데 → 지금 진태양시 바늘 + 끝 점(v10 그대로 빨강·대비 테두리) + 가운데 점.
+    //   선·색은 v10 B 다이얼 그대로(.ln 1px 가운데 띠 글자색), 크기·칸은 다른 B 다이얼과 같음
+    function hour(tst, row) {
+      var s = svgOpen('12시진 시계' + (row ? '. ' + row.name : ''));
+      s += circ(40);
+      for (var i = 0; i < 12; i++) s += line(36.8, 40, 75 - 30 * i);
+      [0, 3, 6, 9].forEach(function (b) { var p = P(29, 90 - 30 * b); s += txt(p[0], p[1], T.BR_HJ[b], 9.6, 'sr'); });
+      if (row) {
+        var tip = P(19.5, 90 - mod(tst, 1440) / 4);
+        s += '<line x1="50" y1="50" x2="' + tip[0] + '" y2="' + tip[1] + '" class="ln hand"' + VE + '/>';
+        s += '<circle cx="' + tip[0] + '" cy="' + tip[1] + '" r="3.3" class="fr hdot"' + VE + '/>';   // v11 검수: 끝 점 = v10 그대로(늘 빨강 + 대비 테두리)
+      }
+      s += '<circle cx="50" cy="50" r="2.3" class="fl"/>';
+      return s + '</svg>';
+    }
+    return { zodiac: zodiac, wuxing: wuxing, solar: solar, moon: moon, hour: hour };
+  })();
+  function relShort(g) {
+    var st = g.pillars.day.stem, br = g.pillars.day.branch, k = g.ohaeng.kind, K = T.EL_KO;
+    if (k === 'stemGen') return K[st.element] + '생' + K[br.element];
+    if (k === 'branchGen') return K[br.element] + '생' + K[st.element];
+    if (k === 'stemCtl') return K[st.element] + '극' + K[br.element];
+    if (k === 'branchCtl') return K[br.element] + '극' + K[st.element];
+    return '같은 ' + K[st.element];
+  }
+
+  // 알림 알약: 절기 · 공휴일 · 손없는 날, 하나씩. 줄바꿈은 <wbr>에서만
+  function pillsHTML(g) {
+    var out = g.terms.map(function (t) { return { s: t.name, red: false }; });   // v19 지시 5: 공휴일 알약만 빨강
+    holRaw(g).forEach(function (n) { out.push({ s: n, red: true }); });
+    if (g.sonEomneun) out.push({ s: '손없는 날', red: false });
+    return out.map(function (o) {
+      // v11: Aside 선거일 이름이 v10 왼쪽 단(14cqw) 알약 폭보다 길어 넘침 → 부처님오신날과 같은 방식으로 <wbr>에서만 줄바꿈
+      var s = o.s.replace(/ /g, '&nbsp;').replace(/^대체공휴일\(/, '대체공휴일<wbr>(').replace('부처님오신날', '부처님<wbr>오신날')
+        .replace('전국동시지방선거', '전국동시<wbr>지방선거').replace('국회의원선거', '국회의원<wbr>선거').replace('대통령선거', '대통령<wbr>선거');
+      return '<span class="badge rx' + (o.red ? ' hol' : '') + '">' + s + '</span>';
+    }).join('');
+  }
+  function bHTML(g, c) {
+    var L = g.lunar, PP = g.pillars, dp = PP.day, st = dp.stem, br = dp.branch, row = c.hr;   // v10: 시진은 A와 같은 규칙(오늘 = 지금, 다른 날 = 자시)
+    var preSpring = PP.sajuYear !== g.y;   // v11(Aside 5번): 1월 1일 ~ 입춘 전날(입춘 시각 전) — 연주가 전해 간지
+    var h = '<div class="bind" aria-hidden="true"></div><div class="inner">';   // v21: 하단 검정 띠 없음   // v20 지시 6: 원화·그라데이션 없음
+    h += '<header class="hdr zu"><span class="brand">' + wordmark('xMinYMid meet') + '</span><span class="yr">' + g.y + '</span></header>';
+    h += '<div class="main" aria-hidden="true"></div>';
+    // 네 기둥 (그날의 연월일시)
+    h += '<section class="pillars panel zm" aria-label="연주 월주 일주 시주"><div class="prow">' + c.colsB.map(function (col) {
+      return '<div class="pc"><span class="cap">' + col[0] + (col[0] === '연주' && preSpring ? ' · 입춘 전' : '') + '</span><span class="hj">' + col[1].hanja + '</span><span class="ko">' + col[1].hangul + '</span></div>';
+    }).join('') + '</div></section>';
+    // 도해 5종 — v10 순서: 절기 · 달 · 띠 · 오행 · 시진
+    function dia(lb, va, svg, extra) { return '<div class="dia">' + svg + '<span class="lb">' + lb + '</span><span class="va">' + va + '</span>' + (extra || '') + '</div>'; }
+    var rel = relShort(g);   // 그림 설명(aria)에만: 생·극 관계
+    // v11 (사용자 다이얼 표): 제목 「오늘의 절기」「오늘의 달」「오늘의 띠」「오늘의 오행」「12시진」, 값 「붉은 말」「화·화」(굵기 = 음양)「자시 (23:20~01:20)」, 달 이름
+    h += '<div class="dias panel zm">';
+    // v18: B 다이얼 = A 다이얼 그림 그대로(A_SVG, 순서만 B), 크기·글자는 CSS(a18.css)
+    h += g.lastTerm ? dia('오늘의 절기', g.lastTerm.name, A_SVG.solar(g.sunLongitude, g.lastTerm)) : '<div class="dia"></div>';
+    h += dia('오늘의 달', moonValue(g), A_SVG.moon(g.moon.fraction, g.moon.waxing, 'ba'));
+    h += dia('오늘의 띠', ddiName(g), A_SVG.zodiac(br.index));
+    h += dia('오늘의 오행', ohaengHTML(g), A_SVG.wuxing(st.element, br.element, g.ohaeng.kind, '오행 ' + rel));
+    h += dia('12시진', row.name, A_SVG.hour(c.tst, row.name + ' ' + rangeText(row)), '<span class="rg">' + rangeText(row) + '</span>');
+    h += '</div>';
+    // 하단: 메모 칸 자리 = 나의 사주원국 (V2 메모 글자 크기), 미니 달력
+    // v11(Aside 2번): 「나의 사주원국 경진일 (예시 명식)」 → 「내 사주로 본 오늘 (예시 경진일)」 (크기·자리 v10 그대로)
+    h += '<div class="bottom zl"><div class="notes panel" aria-label="오늘 네 기둥을 예시 명식 기준으로 본 신살과 십성"><p class="mhd"><b>내 사주로 본 오늘</b> <span class="ex">(예시 ' + NATAL.day.hangul + '일)</span></p><div class="mc">';
+    c.colsB.forEach(function (col) { h += '<span class="cl">' + col[0] + '</span>'; });
+    c.colsB.forEach(function (col) {
+      var ss = shinsal(col[1], NATAL);
+      h += '<span class="ss">' + (ss.length ? ss.map(function (nm) { return '<span' + (nm === '천을귀인' ? ' class="gw rx"' : '') + '>' + nm + '</span>'; }).join('') : '<span>—</span>') + '</span>';
+    });
+    c.colsB.forEach(function (col) { h += '<span class="tg">' + tenGodStem(col[1], NATAL) + '</span>'; });
+    c.colsB.forEach(function (col) { h += '<span class="tg">' + tenGodBranch(col[1], NATAL) + '</span>'; });
+    h += '</div></div>' + miniCal(g) + '</div></div>';
+    // 큰 날짜 (v10: 잉크 가운데 x 50cqw) · 영문 월(가운데 50) · 왼쪽 요일 단 · 오른쪽 일진 단 — 일력 좌표로 놓음
+    var d = String(g.d), left = 50 - inkW(d) * 45 / 2 - inkL(d) * 45, wk = KO_WD[g.weekday];
+    h += '<div class="num zu' + (g.isRedDay ? ' rx' : '') + '" style="left:' + f2(left) + 'cqw">' + d + '</div>';   // v18: 빨간 날(일요일·공휴일) 큰 날짜 빨강
+    h += '<div class="mon zu">' + EN_MON[g.m - 1] + '</div>';
+    h += '<div class="blc zu"><div class="vwd" role="img" aria-label="' + wk + '">' + [0, 1, 2].map(function (i) { return '<span class="vh" aria-hidden="true">' + wk.charAt(i) + '</span>'; }).join('') + '</div>' + pillsHTML(g) + '</div>';   // v10: 한자(金曜日) 대신 한글 요일 세로쓰기
+    h += '<div class="brc zu">' + (L ? '<div class="lun"' + rb(RB_BN, lunarText(g)) + '>' + lunarText(g) + '</div>' : '');
+    h += '<div class="ilj" role="img" aria-label="일진 ' + dp.hanja + ' ' + dp.hangul + '" style="--ijw:' + (BHJ_INK[br.hanja] || [0, 0, 1])[2] + '"><span class="cells"><span class="cell">' + bhj(st.hanja) + '</span><span class="cell">' + bhj(br.hanja) + '</span></span><i class="sq"></i></div>';
+    h += '<div class="nm"><span class="ani">' + nickname(g) + '</span></div></div>';   // v21: 일주 한글 큰 글자(.k) 뺌(목업), 가운데 정렬
+    h += seal();   // v11 낙관: 하단 블록 아래, 오른끝 94.4
+    return h;
+  }
+  function miniCal(g) {
+    var days = E.monthGrid(g.y, g.m), lead = (days[0].weekday + 6) % 7, nt = g.nextTerm;   // 월요일 시작
+    // v11(Aside 7번): 그날 절기·공휴일·손없는 날은 왼쪽 알약에만 (미니 달력 머리 중복 제거)
+    var h = '<div class="mini panel" aria-label="' + g.y + '년 ' + g.m + '월 달력"><div class="mh"><b>' + g.y + '년 ' + g.m + '월</b>' +
+      '<span class="nx">다음 절기 ' + nt.name + ' D-' + g.daysToNextTerm + '</span></div><div class="g">';
+    h += '<span class="c hd"></span>';
+    ['월', '화', '수', '목', '금', '토', '일'].forEach(function (w, i) { h += '<span class="c hd' + (i === 6 ? ' rx' : '') + '">' + w + '</span>'; });
+    var cells = [];
+    for (var i = 0; i < lead; i++) cells.push(null);
+    days.forEach(function (d) { cells.push(d); });
+    while (cells.length % 7) cells.push(null);
+    for (var r = 0; r < cells.length / 7; r++) {
+      h += '<span class="c"></span>';
+      cells.slice(r * 7, r * 7 + 7).forEach(function (d) {
+        if (!d) { h += '<span class="c"></span>'; return; }
+        var cls = 'c';
+        if (d.weekday === 0 || d.holidays.length) cls += ' rx';
+        if (d.jdn === g.jdn) cls += ' td';
+        h += '<span class="' + cls + '"' + (d.jdn === g.jdn ? ' aria-current="date"' : '') + '>' + d.d + '</span>';
+      });
+    }
+    return h + '</div></div>';
+  }
+
+  // ---------------- 그리기 ----------------
+  function paint(L, sheet, g, c, html) {
+    var q = (TONE[L] && TONE[L][c.idx]) || [1, 1, 1, 1, 1, 1, 1, 1];
+    sheet.innerHTML = html;
+    var noimg = sheet.classList.contains('noimg');
+    if (noimg) q = [1, 1, 1, 1, 1, 1, 1, 1];
+    if (L === 'b') q = [0, 0, 0, 0, 1, 1];   // v21: B 하단 검정 띠 없앰 → 하단도 짙은 글자(빨강 #d01f2c)   // v20 지시 6: B 원화 없음 → 윗단·가운데 = 흰 바탕 짙은 글자, 하단 = 검정 띠 흰 글자, 빨강 칸은 v19 그대로(윗단 0 = 알약 굵기 유지, 가운데·하단 1)
+    sheet.className = 'sheet s' + L + (q[0] ? ' u-white' : ' u-ink') + (q[1] ? ' m-white' : ' m-ink') + (q[2] ? ' l-white' : ' l-ink') +
+      (q[3] ? '' : ' u-r0') + (q[4] ? '' : ' m-r0') + (q[5] ? '' : ' l-r0') +
+      (L === 'a' ? (q[6] === 0 ? ' p-ink' : ' p-white') + (q[7] === 0 ? ' p-r0' : '') : '') + (noimg ? ' noimg' : '');
+    var shd = sheet.querySelector('.shade'); if (shd) shd.style.background = noimg ? 'none' : gradCSS(L);   // v20: B는 .shade 없음
+    sheet.setAttribute('aria-label', (L === 'a' ? '새 배치' : 'V2 배치') + ' 일력. ' + g.y + '년 ' + g.m + '월 ' + g.d + '일 ' + KO_WD[g.weekday] + ', 일진 ' + g.pillars.day.hangul);
+  }
+  function render(j) {
+    cur = Math.max(MIN, Math.min(MAX, j));
+    var q = E.ymdFromJDN(cur);
+    var g = E.getDay(q.y, q.m, q.d), c = ctx(g);
+    paint('a', sheets.a, g, c, aHTML(g, c));
+    paint('b', sheets.b, g, c, bHTML(g, c));
+    $('#prev').disabled = cur <= MIN;
+    $('#next').disabled = cur >= MAX;
+    var hsh = '#d' + q.y + pad2(q.m) + pad2(q.d);
+    if (location.hash !== hsh) try { history.replaceState(null, '', hsh); } catch (e) { /* 무시 */ }
+  }
+  function parseHash() {
+    var m = /^#?d(\d{4})(\d{2})(\d{2})$/.exec(location.hash || '');
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (mo < 1 || mo > 12 || d < 1 || d > E.daysInMonth(y, mo)) return null;
+    var j = E.jdnFromYMD(y, mo, d);
+    return j < MIN || j > MAX ? null : j;
+  }
+  // 원화를 못 불러오면 검정 바탕 + 흰 글자
+  Object.keys(sheets).forEach(function (L) {
+    sheets[L].addEventListener('error', function (e) {
+      if (e.target && e.target.tagName === 'IMG') {
+        var s = sheets[L];
+        s.classList.add('noimg');
+        s.classList.remove('u-ink', 'm-ink', 'l-ink', 'p-ink', 'u-r0', 'm-r0', 'l-r0', 'p-r0'); s.classList.add('u-white', 'm-white', 'l-white');
+        if (L === 'a') s.classList.add('p-white');
+        var sh = s.querySelector('.shade'); if (sh) sh.style.background = 'none';
+      }
+    }, true);
+  });
+  $('#prev').addEventListener('click', function () { render(cur - 1); });
+  $('#next').addEventListener('click', function () { render(cur + 1); });
+  $('#today').addEventListener('click', function () { render(todaySeoul()); });
+  var segBtns = document.querySelectorAll('.seg button');
+  function pick(v) {
+    segBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); });
+    document.querySelectorAll('.cmp > .col').forEach(function (col) { col.classList.toggle('on', col.getAttribute('data-v') === v); });
+  }
+  segBtns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-v')); }); });
+  var start = parseHash();
+  render(start === null ? todaySeoul() : start);
+  // v11(이전 v10 Aside 4번): 오늘을 보고 있을 때만 시진이 바뀌거나 자정이 지나면 다시 그림 (다른 날을 보는 중이면 그대로)
+  // v18: 시주·시계가 어느 날이든 지금 시각이라, 보고 있는 날의 시진이 바뀌면 그 날을 다시 그림 (오늘을 보는 중 자정이 지나면 새 오늘로)
+  function liveKey() { var t = todaySeoul(); return t + ':' + cur + ':' + hourRowAt(solarHours(cur), nowSeoulMinutes()).index; }
+  var shownToday = todaySeoul(), shownKey = liveKey();
+  function tick() {
+    var t = todaySeoul(), k = liveKey();
+    if (k !== shownKey) render(cur === shownToday && t !== shownToday ? t : cur);
+    shownToday = t; shownKey = liveKey();
+  }
+  setInterval(tick, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
+})();
+</script>
+</body>
+</html>
