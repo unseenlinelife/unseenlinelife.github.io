@@ -73,6 +73,8 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
   background: var(--ctl-bg); border: 1px solid var(--ui-line); border-radius: 999px;
   cursor: pointer; touch-action: manipulation; white-space: nowrap;
 }
+.jump input { height: 44px; box-sizing: border-box; padding: 0 12px; font: 600 14px/1 var(--f-sans); color: var(--ui-ink); background: var(--ctl-bg); border: 1px solid var(--ui-line); border-radius: 999px; color-scheme: light dark; min-width: 0; max-width: 168px; }
+.toolbar { flex-wrap: wrap; align-items: center; }
 .btn:hover { background: var(--ctl-hover); }
 .btn:active { background: var(--ctl-press); }
 .btn[disabled] { opacity: .45; cursor: default; }
@@ -90,6 +92,22 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
 /* v11(Aside 9번) 각주: 지면 밖 일반 글자 크기 */
 .fn { max-width: 480px; margin: 16px auto 0; padding: 0 0 0 1.1em; font: 400 13px/1.55 var(--f-sans); color: var(--ui-ink); opacity: .78; word-break: keep-all; }
 .fn li + li { margin-top: 4px; }
+/* 12-03 월별 일주 한눈에 */
+.mg { max-width: 480px; margin: 18px auto 0; padding: 12px 10px 10px; background: var(--ctl-bg); border: 1px solid var(--ui-line); border-radius: 14px; color: var(--ui-ink); font: 500 13px/1.3 var(--f-sans); }
+@media (min-width: 980px) { .mg { max-width: 952px; } }
+.mg .mgh { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+.mg .mgh b { font-size: 15px; font-weight: 700; } .mg .mgh small { display: block; font-weight: 500; font-size: 12.5px; color: var(--ui-ink-2); margin-top: 2px; }
+.mg .mgh button { min-width: 44px; height: 36px; border: 1px solid var(--ui-line); border-radius: 999px; background: var(--ctl-bg); color: var(--ui-ink); font: 600 14px/1 var(--f-sans); cursor: pointer; }
+.mg .mgh button:hover { background: var(--ctl-hover); } .mg .mgh button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mg .gr { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.mg .hd { text-align: center; font-size: 12.5px; color: var(--ui-ink-2); padding: 2px 0; } .mg .hd.rx, .mg .d.rx { color: #d01f2c; }
+.mg .d { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 0 4px; border: 1px solid var(--ui-line); border-radius: 8px; background: var(--ctl-bg); color: var(--ui-ink); font: inherit; cursor: pointer; min-width: 0; }
+.mg .d:hover { background: var(--ctl-hover); } .mg .d:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.mg .d i { font-style: normal; font-size: 12px; color: var(--ui-ink-2); } .mg .d.rx i { color: #d01f2c; }
+.mg .d b { font: 600 15px/1.15 "Noto Serif KR", "Nanum Myeongjo", serif; letter-spacing: 0; } .mg .d u { text-decoration: none; font-size: 12px; color: var(--ui-ink-2); }
+.mg .d.td { border-color: #d01f2c; box-shadow: inset 0 0 0 1px #d01f2c; }
+.mg .e { visibility: hidden; }
+@media (max-width: 379px) { .mg { padding: 10px 6px 8px; } .mg .d b { font-size: 14px; } }
 @media (min-width: 980px) { .fn { max-width: 952px; } }
 @media (max-width: 979px) {
   .seg { display: flex; }
@@ -264,6 +282,8 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
 .sa .mse .ys { font-weight: 500; letter-spacing: -.04em; }
 .sa .pl { top: 119cqw; font-size: var(--a-s); font-weight: 400; line-height: normal; }                     /* 칸 이름(2.6): 달력 요일 줄(2.6)과 같은 줄 */
 .sa .phj { top: 120.55cqw; font-family: var(--f-serif); font-weight: 600; font-size: var(--a-l); line-height: 1; }   /* 큰 한자 4.2 (천간·지지 가로) */
+.sa .phs { top: 127.4cqw; font-family: var(--f-serif); font-size: 1.9cqw; font-weight: 500; line-height: 1; letter-spacing: .08em; }   /* 12-03 지장간(여기·중기·정기, 정기 굵게): 한글 읽기(~126.5)와 칸 제목(130.0) 사이 */
+.sa .phs .jj b { font-weight: 800; }
 .sa .pko { top: 125cqw; font-size: var(--a-xs); font-weight: 500; line-height: 1; }                          /* 한글 읽기 2.3 */
 /* 내 사주로 본 오늘: 127.85cqw ~ (마지막 줄 아랫선 = 달력 마지막 주 가운데 + .5em). 줄: 제목(+예시 표) · 칸 이름 · 신살 2줄 · 십성(천간) · 십성(지지), 사이 간격은 고르게 */
 .sa .mstk { left: var(--edge); width: 45.4cqw; top: 127.85cqw; height: calc(143.3cqw - var(--wk, 4.22cqw) / 2 + 1.025cqw - 127.85cqw);
@@ -338,10 +358,12 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
 /* 네 기둥 (가운데 띠): 4칸 같은 폭(5.6~94.4를 넷으로, 칸막이 간격 같음), 칸 안 글자는 칸 가운데 (칸 이름 끝 자간도 빼서 가운데) */
 .sb .pillars { margin-top: 1.4cqw; border-top: 1px solid transparent; border-bottom: 1px solid transparent; }
 .sb .prow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.sb .pc { text-align: center; padding: 1.4cqw 0 calc(1.3cqw + 2.77cqw); border-left: 1px solid var(--mhair); min-width: 0; display: flex; flex-direction: column; align-items: center; }   /* 아래 2.77cqw = 지운 오행 줄 자리 */
+.sb .pc { text-align: center; padding: 1.4cqw 0 1.3cqw; border-left: 1px solid var(--mhair); min-width: 0; display: flex; flex-direction: column; align-items: center; }   /* 아래 2.77cqw = 지운 오행 줄 자리 */
 .sb .pc:first-child { border-left: 0; }
 .sb .pc .cap { font-size: 1.9cqw; letter-spacing: .08em; margin-right: -.08em; line-height: 1.2; white-space: nowrap; }
 .sb .pc .hj { font-family: var(--f-serif); font-weight: 600; font-size: 5.2cqw; line-height: 1.15; margin-top: .5cqw; letter-spacing: .06em; margin-right: -.06em; }
+.sb .pc .hs { margin-top: .49cqw; height: 2.28cqw; font-family: var(--f-serif); font-size: 1.9cqw; font-weight: 500; line-height: 1.2; letter-spacing: .1em; margin-right: -.1em; white-space: nowrap; }   /* 12-03 지장간: 아래 여백 2.77cqw(지운 오행 줄 자리)를 이 줄(.49+2.28)이 대신 씀 → 다른 칸 위치 그대로 */
+.sb .pc .hs .jj b { font-weight: 800; }
 .sb .pc .ko { font-size: 2.2cqw; font-weight: 600; letter-spacing: .24em; margin-right: -.24em; line-height: 1.3; }
 /* 도해 5종 (V2 그림): v10 순서 절기·달·띠·오행·시진, 5칸 같은 폭, 그림·글자는 칸 가운데 */
 .sb .dias { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1cqw; margin-top: 2cqw; padding-top: 1.7cqw; padding-bottom: 1.5cqw; }
@@ -656,6 +678,10 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
 .sa .cwk { translate: -0.34cqw -2.07cqw; }
 .sa .cg { translate: 0.1cqw 0.05cqw; }
 .sa .seal { translate: 0cqw 0cqw; }
+/* 12-02 사용자: 스타일2 일진 박스 세로(위 천간 · 아래 지지) — 왼쪽 세로 요일과 좌우 균형. 박스가 6.58cqw 길어진 만큼 오른쪽 단을 반만 내림 */
+.sb .ilj .cells { flex-direction: column; }
+.sb .ilj .cell + .cell { border-left: 0; border-top: 1px solid currentColor; }
+.sb .brc { translate: 0 3.29cqw; }
 /* v21 B 칸별 자리 (src/pos21.json b) */
 .sb .num { translate: 0.17cqw -0.06cqw; }
 .sb .mon { translate: 0.06cqw 0.26cqw; }
@@ -672,19 +698,46 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
 .sb .notes .ss { translate: 0cqw 0.35cqw; }
 .sb .mini .c.hd { translate: 0cqw 0.3cqw; }
 .sb .mini .c:not(.hd) { translate: 0cqw 0.03cqw; }
+/* 12-02 사용자: WHITE 오른쪽 단 세 줄(음력·일진 박스·일주풀이) 가운데 맞춤. 빨간 점은 박스 오른쪽 밖(가운데 계산에 안 들어가게) */
+.sb .ilj { padding-right: 0; }
+.sb .ilj .sq { left: calc(100% + .6cqw); }
+.sb .lun { letter-spacing: 0; }
+.sb .brc .lun { translate: 0 -13.61cqw; }
+.sb .brc .ilj { translate: 0 -14.13cqw; }
+.sb .brc .nm { translate: 0 -13.04cqw; }
+/* 12-02 사용자 댓글: 음력 아래 한 줄 띄우고 일진 박스부터 한 줄(2.8cqw) 아래로 — 음력 자리는 그대로(단 전체를 2.8 내리고 박스 위 여백을 2.8 늘림) */
+.sb .brc { translate: 0 calc(3.29cqw + 2.8cqw); }
+.sb .ilj { margin-top: calc(.82cqw + 2.8cqw); }
+/* 12-02 내 생일 입력 */
+.birth { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 0 auto 12px; font: 500 13px/1.3 var(--f-sans); color: var(--ui-ink); }
+.birth input { height: 36px; box-sizing: border-box; padding: 0 10px; font: 600 14px/1 var(--f-sans); color: var(--ui-ink); background: var(--ctl-bg); border: 1px solid var(--ui-line); border-radius: 999px; color-scheme: light dark; max-width: 168px; }
+.birth .btn { height: 36px; min-width: 0; padding: 0 12px; font-size: 13px; }
+.birth select, .birth .blun input[type=number] { height: 36px; box-sizing: border-box; padding: 0 8px; font: 600 14px/1 var(--f-sans); color: var(--ui-ink); background: var(--ctl-bg); border: 1px solid var(--ui-line); border-radius: 999px; color-scheme: light dark; }
+.birth .blun { display: inline-flex; align-items: center; gap: 4px; }
+.birth .blun[hidden], .birth input[hidden] { display: none; }
+.birth .blun input[type=number] { width: 76px; padding: 0 10px; }
+.birth .lp { display: inline-flex; align-items: center; gap: 3px; margin-left: 2px; }
+.birth .lp input { width: 16px; height: 16px; margin: 0; }
+.birth .bmsg { flex-basis: 100%; text-align: center; font-size: 12.5px; color: var(--red); }
+.birth .bmsg:empty { display: none; }
+/* 12-03 사용자: 시주·일주·월주·연주 칸 이름을 한글(신살·십성)보다 작게, 위치는 그대로 / 「예시로 보기」 버튼 뺌 / 첫 화면 WHITE */
+.sa .mstk .cl { font-size: 1.5cqw; translate: -0.13cqw 1cqw; }
+.sb .notes .cl { font-size: 1.45cqw; }
+#birth-x { display: none !important; }
 </style>
 </head>
 <body>
 <div class="page">
-  <h1 class="sr-only">만세력 일력 (언씬라인), 새 배치와 V2 배치</h1>
+  <h1 class="sr-only">만세력 일력 (언씬라인), BLACK과 WHITE</h1>
   <div class="toolbar">
     <button type="button" class="btn" id="prev" aria-label="하루 전으로">어제</button>
-    <button type="button" class="btn" id="today" aria-label="오늘로">오늘</button>
+    <label class="jump"><span class="sr-only">날짜로 바로 가기</span><input type="date" id="jump" required></label>
     <button type="button" class="btn" id="next" aria-label="하루 뒤로">내일</button>
   </div>
-  <div class="seg" role="group" aria-label="볼 배치">
-    <button type="button" data-v="a" aria-pressed="true">새 배치</button>
-    <button type="button" data-v="b" aria-pressed="false">V2 배치</button>
+  <div class="birth"><label for="bcal">내 생일</label><select id="bcal" aria-label="양력 음력"><option value="S">양력</option><option value="L">음력</option></select><input type="date" id="birth" aria-label="양력 생일"><span class="blun" id="blun" hidden><input type="number" id="ly" inputmode="numeric" placeholder="년" aria-label="음력 생년"><select id="lm" aria-label="음력 월"></select><select id="ld" aria-label="음력 일"></select><label class="lp"><input type="checkbox" id="leap">윤달</label></span><button type="button" class="btn" id="birth-x" hidden>예시로 보기</button><span class="bmsg" id="bmsg" role="status"></span></div>
+  <div class="seg" role="group" aria-label="볼 스타일">
+    <button type="button" data-v="a" aria-pressed="false">BLACK</button>
+    <button type="button" data-v="b" aria-pressed="true">WHITE</button>
   </div>
 
   <svg class="defs" aria-hidden="true" focusable="false">
@@ -714,20 +767,22 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
   </svg>
 
   <div class="cmp">
-    <figure class="col on" id="col-a" data-v="a">
-      <h2>새 배치</h2>
-      <div class="holder"><article class="sheet sa" id="sheet-a" aria-label="새 배치 일력"></article></div>
+    <figure class="col" id="col-a" data-v="a">
+      <h2>BLACK</h2>
+      <div class="holder"><article class="sheet sa noimg" id="sheet-a" aria-label="BLACK 일력"></article></div>
     </figure>
-    <figure class="col" id="col-b" data-v="b">
-      <h2>V2 배치</h2>
-      <div class="holder"><article class="sheet sb" id="sheet-b" aria-label="V2 배치 일력"></article></div>
+    <figure class="col on" id="col-b" data-v="b">
+      <h2>WHITE</h2>
+      <div class="holder"><article class="sheet sb" id="sheet-b" aria-label="WHITE 일력"></article></div>
     </figure>
   </div>
   <!-- v11(이전 v10 Aside 9번): 지면 밖 일반 글자 크기 각주 (기준·예시 명식 안내) -->
+  <section class="mg" id="mgrid" aria-label="이달 일주 한눈에"></section>
   <ul class="fn">
     <li>음력·일진·절기는 한국천문연구원 음양력 기준으로 계산합니다. 연주·월주는 절기 기준이며, 절기가 드는 날(입춘·대설 등)은 그 시각 이후의 값을 보여 줍니다.</li>
     <li>시진 시각은 서울 진태양시 기준이라 날마다 몇 분씩 달라집니다. 시주는 어느 날이든 지금 시각(서울 진태양시)의 시진 기준입니다.</li>
-    <li>「내 사주로 본 오늘」은 예시 명식(1990년 5월 15일 10시 30분, 양력, 경진일) 기준입니다. 실제 의뢰인의 명식이 아닙니다.</li>
+    <li>신살·귀인은 통설표 기준이며 판본에 따라 다를 수 있습니다.</li>
+  <li id="fn-natal">「내 사주로 본 오늘」은 예시 명식(1990년 5월 15일 10시 30분, 양력, 경진일) 기준입니다. 위 「내 생일」에 양력이나 음력 생일을 넣으면 그 날 기준으로 바뀝니다(이 기기에만 저장, 어디에도 보내지 않음).</li>
   </ul>
 </div>
 
@@ -1712,8 +1767,15 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
   var NATAL = (function () {
     var jdn = E.jdnFromYMD(1990, 5, 15), civ = jdn - .5 + 630 / 1440;
     var P = E.pillarsAt(civ), row = hourRowAt(solarHours(jdn), 630);
-    return { year: P.year, month: P.month, day: E.pillar(E.dayPillarIndex(jdn)), hour: row.pillar, hourName: row.name };
+    return { year: P.year, month: P.month, day: E.pillar(E.dayPillarIndex(jdn)), hour: row.pillar, hourName: row.name, mine: false };
   })();
+  var NATAL_EX = NATAL;
+  // 12-02 내 생일: 신살·십성은 일간·연지·일지만 씀(시주 안 씀) → 날짜만 받음. 연·월주는 그날 정오 기준(입춘·절입일 출생이면 시각에 따라 다를 수 있음)
+  function natalFrom(jdn, label) {
+    var P = E.pillarsAt(jdn - .5 + 720 / 1440);
+    return { year: P.year, month: P.month, day: E.pillar(E.dayPillarIndex(jdn)), mine: true, label: label };
+  }
+  function natalTag() { return (NATAL.mine ? '' : '예시 ') + NATAL.day.hangul + '일'; }   // 12-03 사용자: 「내」 뺌
 
   // ---------------- 신살 (v7 그대로) ----------------
   var GUIIN = [[1, 7], [0, 8], [11, 9], [11, 9], [1, 7], [0, 8], [1, 7], [2, 6], [5, 3], [5, 3]];
@@ -1721,20 +1783,59 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
   var DOHWA = [9, 6, 3, 0], YEOKMA = [2, 11, 8, 5], HWAGAE = [4, 1, 10, 7];
   var WONJIN = [7, 6, 9, 8, 11, 10, 1, 0, 3, 2, 5, 4];
   var BAEKHO = ['甲辰', '乙未', '丙戌', '丁丑', '戊辰', '壬戌', '癸丑'];
-  var GOEGANG = ['庚辰', '庚戌', '壬辰', '壬戌'];
+  var GOEGANG = ['庚辰', '庚戌', '壬辰', '壬戌', '戊戌'];   // 12-03 v23: 戊戌 추가(만세력 앱 1958 년주 戊戌 캡처에 괴강살, 캡처분석_261202.md 8장 6-가)
   var HYEONCHIM_S = [0, 7], HYEONCHIM_B = [3, 6, 8];
+  // 12-02 사용자: 귀인·길신 추가(빨강·굵게). 표 = 사주 엔진 saju.js GILSIN 그대로. 12-02 만세력 앱 캡처 3명식(일간 己·戊·丙, 월지 未·午·未)의 길신 줄과 모두 일치, 그 밖의 일간 칸은 통설표
+  //   일간 기준: 그 기둥 지지가 표에 있으면 / 월지 기준(천덕·월덕): 그 기둥 천간이나 지지가 표의 글자면
+  //   양인·비인·홍염·낙정관은 길신이 아니라 넣지 않음. 순서 = 표시 우선순위
+  var GIL_DAY = [
+    ['천을귀인', { 甲: '丑未', 乙: '子申', 丙: '亥酉', 丁: '亥酉', 戊: '丑未', 己: '子申', 庚: '丑未', 辛: '寅午', 壬: '卯巳', 癸: '卯巳' }],
+    ['태극귀인', { 甲: '子午', 乙: '子午', 丙: '卯酉', 丁: '卯酉', 戊: '辰戌丑未', 己: '辰戌丑未', 庚: '寅亥', 辛: '寅亥', 壬: '巳申', 癸: '巳申' }],
+    ['복성귀인', { 甲: '寅', 乙: '丑', 丙: '子', 丁: '酉', 戊: '申', 己: '未', 庚: '午', 辛: '巳', 壬: '辰', 癸: '卯' }],   // 12-02 앱 캡처(己 일간 未 칸 복성귀인) 대조 일치 → 복귀
+    ['문창귀인', { 甲: '巳', 乙: '午', 丙: '申', 丁: '酉', 戊: '申', 己: '酉', 庚: '亥', 辛: '子', 壬: '寅', 癸: '卯' }],
+    ['문곡귀인', { 甲: '亥', 乙: '子', 丙: '寅', 丁: '卯', 戊: '寅', 己: '卯', 庚: '巳', 辛: '午', 壬: '申', 癸: '酉' }],
+    ['학당귀인', { 甲: '亥', 乙: '午', 丙: '寅', 丁: '酉', 戊: '寅', 己: '酉', 庚: '巳', 辛: '子', 壬: '申', 癸: '卯' }],
+    ['관귀학관', { 甲: '巳', 乙: '巳', 丙: '申', 丁: '申', 戊: '亥', 己: '亥', 庚: '寅', 辛: '寅', 壬: '申', 癸: '申' }],
+    ['천주귀인', { 甲: '巳', 乙: '午', 丙: '巳', 丁: '午', 戊: '申', 己: '酉', 庚: '亥', 辛: '子', 壬: '寅', 癸: '卯' }],
+    ['금여', { 甲: '辰', 乙: '巳', 丙: '未', 丁: '申', 戊: '未', 己: '申', 庚: '戌', 辛: '亥', 壬: '丑', 癸: '寅' }],
+    ['건록', { 甲: '寅', 乙: '卯', 丙: '巳', 丁: '午', 戊: '巳', 己: '午', 庚: '申', 辛: '酉', 壬: '亥', 癸: '子' }],
+    ['암록', { 甲: '亥', 乙: '戌', 丙: '申', 丁: '未', 戊: '申', 己: '未', 庚: '巳', 辛: '辰', 壬: '寅', 癸: '丑' }],
+    ['협록', { 甲: '丑卯', 乙: '寅辰', 丙: '辰午', 丁: '巳未', 戊: '辰午', 己: '巳未', 庚: '未酉', 辛: '申戌', 壬: '戌子', 癸: '亥丑' }]
+  ];
+  var GIL_MON = [
+    ['천덕귀인', { 寅: '丁', 卯: '申', 辰: '壬', 巳: '辛', 午: '亥', 未: '甲', 申: '癸', 酉: '寅', 戌: '丙', 亥: '乙', 子: '巳', 丑: '庚' }],
+    ['월덕귀인', { 寅: '丙', 午: '丙', 戌: '丙', 申: '壬', 子: '壬', 辰: '壬', 亥: '甲', 卯: '甲', 未: '甲', 巳: '庚', 酉: '庚', 丑: '庚' }]
+  ];
+  var GOOD_ORDER = ['천을귀인', '천덕귀인', '월덕귀인', '태극귀인', '복성귀인', '문창귀인', '문곡귀인', '학당귀인', '관귀학관', '천주귀인', '금여', '건록', '암록', '협록'];
+  var GOOD_SS = GOOD_ORDER;
+  function gilsin(x, me) {
+    var ds = me.day.stem.hanja, mb = me.month.branch.hanja, sh = x.stem.hanja, bh = x.branch.hanja, out = [];
+    GIL_DAY.forEach(function (g) { if (g[1][ds].indexOf(bh) >= 0) out.push(g[0]); });
+    GIL_MON.forEach(function (g) { var t = g[1][mb]; if (t === sh || t === bh) out.push(g[0]); });
+    return out.sort(function (a, b) { return GOOD_ORDER.indexOf(a) - GOOD_ORDER.indexOf(b); });
+  }
+  // 칸에는 2개까지: 길신 1 + 그 밖의 신살 1 (한쪽이 없으면 다른 쪽에서 2개). 흉살이 길신에 가려 안 보이는 일을 줄임
   function shinsal(x, me) {
-    var s = x.stem.index, b = x.branch.index, il = me.day.stem.index, yb = me.year.branch.index, db = me.day.branch.index, out = [];
-    if (GUIIN[il].indexOf(b) >= 0) out.push('천을귀인');
-    if (MUNCHANG[il] === b) out.push('문창귀인');
-    if (DOHWA[yb % 4] === b || DOHWA[db % 4] === b) out.push('도화살');
-    if (YEOKMA[yb % 4] === b || YEOKMA[db % 4] === b) out.push('역마살');
-    if (HWAGAE[yb % 4] === b || HWAGAE[db % 4] === b) out.push('화개살');
-    if (WONJIN[db] === b) out.push('원진살');
-    if (BAEKHO.indexOf(x.hanja) >= 0) out.push('백호살');
-    if (GOEGANG.indexOf(x.hanja) >= 0) out.push('괴강살');
-    if (HYEONCHIM_S.indexOf(s) >= 0 || HYEONCHIM_B.indexOf(b) >= 0) out.push('현침살');
-    return out.slice(0, 2);
+    var s = x.stem.index, b = x.branch.index, yb = me.year.branch.index, db = me.day.branch.index, etc = [];
+    if (DOHWA[yb % 4] === b || DOHWA[db % 4] === b) etc.push('도화살');
+    if (YEOKMA[yb % 4] === b || YEOKMA[db % 4] === b) etc.push('역마살');
+    if (HWAGAE[yb % 4] === b || HWAGAE[db % 4] === b) etc.push('화개살');
+    if (WONJIN[db] === b) etc.push('원진살');
+    if (BAEKHO.indexOf(x.hanja) >= 0) etc.push('백호살');
+    if (GOEGANG.indexOf(x.hanja) >= 0) etc.push('괴강살');
+    if (HYEONCHIM_S.indexOf(s) >= 0 || HYEONCHIM_B.indexOf(b) >= 0) etc.push('현침살');
+    var good = gilsin(x, me);
+    if (!good.length) return etc.slice(0, 2);
+    if (!etc.length) return good.slice(0, 2);
+    return [good[0], etc[0]];
+  }
+  // 12-03 지장간: 엔진(엔진/src/saju.js, 지장간_261203.md) 표 그대로. 여기→중기→정기, 子卯酉는 2개. 앱 캡처로 확인된 지지 = 丑寅巳午未申辰戌亥, 子卯酉는 통설표(확인 필요)
+  var JIJANGGAN = { 子: '壬癸', 丑: '癸辛己', 寅: '戊丙甲', 卯: '甲乙', 辰: '乙癸戊', 巳: '戊庚丙', 午: '丙己丁', 未: '丁乙己', 申: '戊壬庚', 酉: '庚辛', 戌: '辛丁戊', 亥: '戊甲壬' };
+  var JJ_ROLE = ['여기', '중기', '정기'];
+  function jijanggan(x) {
+    var s = JIJANGGAN[x.branch.hanja] || '', n = s.length, i, t = '', a = [];
+    for (i = 0; i < n; i++) { t += (i === n - 1 ? '<b>' + s.charAt(i) + '</b>' : s.charAt(i)); a.push(JJ_ROLE[(3 - n) + i] + ' ' + s.charAt(i)); }
+    return '<span class="jj" title="지장간 ' + a.join(' · ') + '">' + t + '</span>';
   }
   function tenGodStem(x, me) { return E.tenGod(me.day.stem.index, x.stem.index); }
   function tenGodBranch(x, me) { return E.tenGod(me.day.stem.index, x.branch.mainStem); }
@@ -1835,8 +1936,7 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
     };
   }
   function bgHTML(L, idx) {
-    var p = placeFor(L, idx);
-    return '<div class="bg" aria-hidden="true"><img src="img/' + pad2(idx + 1) + '.jpg" alt="" style="top:' + p.ty + 'cqw;width:' + (p.s * 100) + '%;' + edgeMaskCSS(L, idx) + '"></div><div class="shade" aria-hidden="true"></div><div class="bind" aria-hidden="true"></div>';
+    return '<div class="bg" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div><div class="bind" aria-hidden="true"></div>';
   }
   function wordmark(fit) { return '<svg class="wm" viewBox="0 0 267 58"' + (fit ? ' preserveAspectRatio="' + fit + '"' : '') + ' role="img" aria-label="UNLN"><use href="#v4-wm" width="267" height="58"/></svg>'; }
   function lunarText(g) { var L = g.lunar; return L ? '음 ' + (L.leap ? '윤' : '') + L.month + '.' + L.day : ''; }
@@ -1996,14 +2096,15 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
     h += '<div class="prow pl cy">' + c.colsA.map(function (col) { return '<span class="pc' + day(col) + '">' + col[0].replace(/^(.+)\((.+)\)$/, '<span>$1</span><span class="pp">($2)</span>') + '</span>'; }).join('') + '</div>';
     h += '<div class="prow phj" role="img" aria-label="오늘의 만세력 ' + c.colsA.map(function (col) { return col[0] + ' ' + col[1].hangul; }).join(', ') + '">' + c.colsA.map(function (col) { return '<span class="pc' + day(col) + '" aria-hidden="true">' + col[1].hanja + '</span>'; }).join('') + '</div>';
     h += '<div class="prow pko" aria-hidden="true">' + c.colsA.map(function (col) { return '<span class="pc' + day(col) + '">' + col[1].hangul + '</span>'; }).join('') + '</div>';
+    h += '<div class="prow phs" aria-label="지장간 ' + c.colsA.map(function (col) { return col[0] + ' ' + (JIJANGGAN[col[1].branch.hanja] || '').split('').join(''); }).join(', ') + '">' + c.colsA.map(function (col) { return '<span class="pc' + day(col) + '" aria-hidden="true">' + jijanggan(col[1]) + '</span>'; }).join('') + '</div>';
     var days = E.monthGrid(g.y, g.m), lead = (days[0].weekday + 6) % 7, weeks = Math.ceil((lead + days.length) / 7);
     // 내 사주로 본 오늘 (v11 내용 그대로: 제목·「예시 경진일」·오늘이 아닌 날 「자시」), 칸 이름 줄 있음, 마지막 줄 = 달력 마지막 주
-    h += '<div class="mstk" aria-label="오늘 네 기둥을 예시 명식(' + NATAL.day.hangul + '일) 기준으로 본 신살과 십성" style="--wk:' + f2(21.1 / weeks) + 'cqw">';
-    h += '<div class="mine"><span class="rt rx">내 사주로 본 오늘</span><span class="tag">예시 ' + NATAL.day.hangul + '일</span></div>';
+    h += '<div class="mstk" aria-label="오늘 네 기둥을 ' + (NATAL.mine ? '내 생일' : '예시 명식') + '(' + NATAL.day.hangul + '일) 기준으로 본 신살과 십성" style="--wk:' + f2(21.1 / weeks) + 'cqw">';
+    h += '<div class="mine"><span class="rt rx">내 사주로 본 오늘</span><span class="tag">' + natalTag() + '</span></div>';
     c.colsA.forEach(function (col) { h += '<span class="cl">' + col[0] + '</span>'; });
     c.colsA.forEach(function (col) {
       var ss = shinsal(col[1], NATAL);
-      h += '<span class="ss">' + (ss.length ? ss.map(function (nm) { return '<span' + (nm === '천을귀인' ? ' class="gw rx"' : '') + '>' + nm + '</span>'; }).join('') : '<span class="no">—</span>') + '</span>';
+      h += '<span class="ss">' + (ss.length ? ss.map(function (nm) { return '<span' + (GOOD_SS.indexOf(nm) >= 0 ? ' class="gw rx"' : '') + '>' + nm + '</span>'; }).join('') : '<span class="no">—</span>') + '</span>';
     });
     // v16: 십성 두 줄(천간 · 지지)을 한 줄로 — 「천간 십성·지지 십성」
     c.colsA.forEach(function (col) { h += '<span class="tg">' + tenGodStem(col[1], NATAL) + '·' + tenGodBranch(col[1], NATAL) + '</span>'; });
@@ -2146,7 +2247,7 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
     h += '<div class="main" aria-hidden="true"></div>';
     // 네 기둥 (그날의 연월일시)
     h += '<section class="pillars panel zm" aria-label="연주 월주 일주 시주"><div class="prow">' + c.colsB.map(function (col) {
-      return '<div class="pc"><span class="cap">' + col[0] + (col[0] === '연주' && preSpring ? ' · 입춘 전' : '') + '</span><span class="hj">' + col[1].hanja + '</span><span class="ko">' + col[1].hangul + '</span></div>';
+      return '<div class="pc"><span class="cap">' + col[0] + (col[0] === '연주' && preSpring ? ' · 입춘 전' : '') + '</span><span class="hj">' + col[1].hanja + '</span><span class="ko">' + col[1].hangul + '</span><span class="hs">' + jijanggan(col[1]) + '</span></div>';
     }).join('') + '</div></section>';
     // 도해 5종 — v10 순서: 절기 · 달 · 띠 · 오행 · 시진
     function dia(lb, va, svg, extra) { return '<div class="dia">' + svg + '<span class="lb">' + lb + '</span><span class="va">' + va + '</span>' + (extra || '') + '</div>'; }
@@ -2162,11 +2263,11 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
     h += '</div>';
     // 하단: 메모 칸 자리 = 나의 사주원국 (V2 메모 글자 크기), 미니 달력
     // v11(Aside 2번): 「나의 사주원국 경진일 (예시 명식)」 → 「내 사주로 본 오늘 (예시 경진일)」 (크기·자리 v10 그대로)
-    h += '<div class="bottom zl"><div class="notes panel" aria-label="오늘 네 기둥을 예시 명식 기준으로 본 신살과 십성"><p class="mhd"><b>내 사주로 본 오늘</b> <span class="ex">(예시 ' + NATAL.day.hangul + '일)</span></p><div class="mc">';
+    h += '<div class="bottom zl"><div class="notes panel" aria-label="오늘 네 기둥을 예시 명식 기준으로 본 신살과 십성"><p class="mhd"><b>내 사주로 본 오늘</b> <span class="ex">(' + natalTag() + ')</span></p><div class="mc">';
     c.colsB.forEach(function (col) { h += '<span class="cl">' + col[0] + '</span>'; });
     c.colsB.forEach(function (col) {
       var ss = shinsal(col[1], NATAL);
-      h += '<span class="ss">' + (ss.length ? ss.map(function (nm) { return '<span' + (nm === '천을귀인' ? ' class="gw rx"' : '') + '>' + nm + '</span>'; }).join('') : '<span>—</span>') + '</span>';
+      h += '<span class="ss">' + (ss.length ? ss.map(function (nm) { return '<span' + (GOOD_SS.indexOf(nm) >= 0 ? ' class="gw rx"' : '') + '>' + nm + '</span>'; }).join('') : '<span>—</span>') + '</span>';
     });
     c.colsB.forEach(function (col) { h += '<span class="tg">' + tenGodStem(col[1], NATAL) + '</span>'; });
     c.colsB.forEach(function (col) { h += '<span class="tg">' + tenGodBranch(col[1], NATAL) + '</span>'; });
@@ -2192,7 +2293,7 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
     var cells = [];
     for (var i = 0; i < lead; i++) cells.push(null);
     days.forEach(function (d) { cells.push(d); });
-    while (cells.length % 7) cells.push(null);
+    while (cells.length < 42) cells.push(null);   // 12-03 사용자: WHITE 미니 달력은 항상 6주 높이(5주 달은 빈 줄 하나)
     for (var r = 0; r < cells.length / 7; r++) {
       h += '<span class="c"></span>';
       cells.slice(r * 7, r * 7 + 7).forEach(function (d) {
@@ -2217,7 +2318,25 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
       (q[3] ? '' : ' u-r0') + (q[4] ? '' : ' m-r0') + (q[5] ? '' : ' l-r0') +
       (L === 'a' ? (q[6] === 0 ? ' p-ink' : ' p-white') + (q[7] === 0 ? ' p-r0' : '') : '') + (noimg ? ' noimg' : '');
     var shd = sheet.querySelector('.shade'); if (shd) shd.style.background = noimg ? 'none' : gradCSS(L);   // v20: B는 .shade 없음
-    sheet.setAttribute('aria-label', (L === 'a' ? '새 배치' : 'V2 배치') + ' 일력. ' + g.y + '년 ' + g.m + '월 ' + g.d + '일 ' + KO_WD[g.weekday] + ', 일진 ' + g.pillars.day.hangul);
+    sheet.setAttribute('aria-label', (L === 'a' ? 'BLACK' : 'WHITE') + ' 일력. ' + g.y + '년 ' + g.m + '월 ' + g.d + '일 ' + KO_WD[g.weekday] + ', 일진 ' + g.pillars.day.hangul);
+  }
+  // 12-03 사용자: 월별 전체 일주 보기. 칸 = 그날 일주(한자·한글), 누르면 그날로. 월 이동 ◀ ▶
+  function mgrid(g) {
+    var host = $('#mgrid'); if (!host) return;
+    var days = E.monthGrid(g.y, g.m), lead = (days[0].weekday + 6) % 7, mp = g.pillars.month;
+    var h = '<div class="mgh"><button type="button" id="mg-p" aria-label="이전 달">◀</button><div><b>' + g.y + '년 ' + g.m + '월 일주 한눈에</b><small>월주 ' + mp.hanja + '(' + mp.hangul + ') · 날짜를 누르면 그날로 이동</small></div><button type="button" id="mg-n" aria-label="다음 달">▶</button></div><div class="gr" role="group" aria-label="' + g.y + '년 ' + g.m + '월 날짜별 일주">';
+    ['월', '화', '수', '목', '금', '토', '일'].forEach(function (w, i) { h += '<span class="hd' + (i === 6 ? ' rx' : '') + '">' + w + '</span>'; });
+    for (var i = 0; i < lead; i++) h += '<span class="e"></span>';
+    days.forEach(function (d) {
+      var p = E.pillar(E.dayPillarIndex(d.jdn)), cls = 'd' + ((d.weekday === 0 || d.holidays.length) ? ' rx' : '') + (d.jdn === cur ? ' td' : '');
+      h += '<button type="button" class="' + cls + '" data-j="' + d.jdn + '"' + (d.jdn === cur ? ' aria-current="date"' : '') + ' aria-label="' + g.m + '월 ' + d.d + '일 ' + p.hangul + '일"><i>' + d.d + '</i><b>' + p.hanja + '</b><u>' + p.hangul + '</u></button>';
+    });
+    host.innerHTML = h + '</div>';
+    var first = E.jdnFromYMD(g.y, g.m, 1), dim = E.daysInMonth(g.y, g.m);
+    $('#mg-p').addEventListener('click', function () { render(first - 1); });
+    $('#mg-n').addEventListener('click', function () { render(first + dim); });
+    $('#mg-p').disabled = first - 1 < MIN; $('#mg-n').disabled = first + dim > MAX;
+    host.querySelectorAll('.d').forEach(function (b) { b.addEventListener('click', function () { render(+b.getAttribute('data-j')); }); });
   }
   function render(j) {
     cur = Math.max(MIN, Math.min(MAX, j));
@@ -2227,6 +2346,8 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
     paint('b', sheets.b, g, c, bHTML(g, c));
     $('#prev').disabled = cur <= MIN;
     $('#next').disabled = cur >= MAX;
+    var jv = q.y + '-' + pad2(q.m) + '-' + pad2(q.d); if (jump.value !== jv) jump.value = jv;
+    mgrid(g);
     var hsh = '#d' + q.y + pad2(q.m) + pad2(q.d);
     if (location.hash !== hsh) try { history.replaceState(null, '', hsh); } catch (e) { /* 무시 */ }
   }
@@ -2252,7 +2373,55 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
   });
   $('#prev').addEventListener('click', function () { render(cur - 1); });
   $('#next').addEventListener('click', function () { render(cur + 1); });
-  $('#today').addEventListener('click', function () { render(todaySeoul()); });
+  // 12-02: 날짜로 바로 가기 (지원 범위 밖이면 끝 날짜로)
+  var jump = $('#jump');
+  (function () { var a = E.ymdFromJDN(MIN), b = E.ymdFromJDN(MAX); jump.min = a.y + '-' + pad2(a.m) + '-' + pad2(a.d); jump.max = b.y + '-' + pad2(b.m) + '-' + pad2(b.d); })();
+  jump.addEventListener('change', function () { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(jump.value); if (m) render(E.jdnFromYMD(+m[1], +m[2], +m[3])); });
+  var birth = $('#birth'), birthX = $('#birth-x'), BKEY = 'unln-cal-birth';
+  (function () { var a = E.ymdFromJDN(MIN), b = E.ymdFromJDN(MAX); birth.min = a.y + '-' + pad2(a.m) + '-' + pad2(a.d); birth.max = b.y + '-' + pad2(b.m) + '-' + pad2(b.d); })();
+  // 저장값: 'S:YYYY-MM-DD' 양력 / 'L:YYYY-MM-DD' 음력 / 'L:YYYY-MM-DD:1' 음력 윤달 (옛 형식 'YYYY-MM-DD' = 양력)
+  var bcal = $('#bcal'), blun = $('#blun'), ly = $('#ly'), lm = $('#lm'), ld = $('#ld'), leap = $('#leap'), bmsg = $('#bmsg');
+  (function () { var a = E.ymdFromJDN(MIN), b = E.ymdFromJDN(MAX); ly.min = a.y; ly.max = b.y; var o = '<option value="">월</option>', i; for (i = 1; i <= 12; i++) o += '<option value="' + i + '">' + i + '월</option>'; lm.innerHTML = o; o = '<option value="">일</option>'; for (i = 1; i <= 30; i++) o += '<option value="' + i + '">' + i + '일</option>'; ld.innerHTML = o; })();
+  function parseB(v) {
+    var m = /^(?:([SL]):)?(\d{4})-(\d{2})-(\d{2})(:1)?$/.exec(v || '');
+    return m ? { cal: m[1] || 'S', y: +m[2], m: +m[3], d: +m[4], leap: !!m[5] } : null;
+  }
+  function jdnOfB(b) {
+    var j = null;
+    try {
+      if (b.cal === 'S') j = (b.m >= 1 && b.m <= 12 && b.d >= 1 && b.d <= E.daysInMonth(b.y, b.m)) ? E.jdnFromYMD(b.y, b.m, b.d) : null;
+      else j = E.lunarToJdn(b.y, b.m, b.d, b.leap);
+    } catch (e) { j = null; }
+    return (j === null || j < MIN || j > MAX) ? null : j;
+  }
+  function bText(b) { return (b.cal === 'L' ? '음력 ' + (b.leap ? '윤' : '') : '양력 ') + b.y + '-' + pad2(b.m) + '-' + pad2(b.d); }
+  function showB(b) {
+    var L = b ? b.cal === 'L' : bcal.value === 'L';
+    bcal.value = L ? 'L' : 'S'; birth.hidden = L; blun.hidden = !L;
+    if (b && L) { ly.value = b.y; lm.value = String(b.m); ld.value = String(b.d); leap.checked = b.leap; birth.value = ''; }
+    else if (b) { birth.value = b.y + '-' + pad2(b.m) + '-' + pad2(b.d); }
+  }
+  function setNatal(v, save) {
+    var b = parseB(v), j = b ? jdnOfB(b) : null;
+    if (b && j === null) { bmsg.textContent = b.cal === 'L' ? '그 해에 없는 음력 날짜입니다. 윤달 여부와 날짜(29·30일)를 확인해 주세요.' : '지원 범위(1900~2100년) 밖이거나 없는 날짜입니다.'; return false; }
+    bmsg.textContent = '';
+    if (b) { var q = E.ymdFromJDN(j); NATAL = natalFrom(j, bText(b) + (b.cal === 'L' ? ' (양력 ' + q.y + '-' + pad2(q.m) + '-' + pad2(q.d) + ')' : '')); NATAL.key = b.cal + ':' + b.y + '-' + pad2(b.m) + '-' + pad2(b.d) + (b.cal === 'L' && b.leap ? ':1' : ''); }
+    else NATAL = NATAL_EX;
+    showB(b); birthX.hidden = !NATAL.mine;
+    $('#fn-natal').textContent = NATAL.mine ? '「내 사주로 본 오늘」은 입력한 생일(' + NATAL.label + ', ' + NATAL.day.hangul + '일) 기준입니다. 태어난 시각은 쓰지 않습니다(연·월주는 그날 정오 기준). 생일은 이 기기에만 저장되고 어디에도 보내지 않습니다.' : '「내 사주로 본 오늘」은 예시 명식(1990년 5월 15일 10시 30분, 양력, 경진일) 기준입니다. 위 「내 생일」에 양력이나 음력 생일을 넣으면 그 날 기준으로 바뀝니다(이 기기에만 저장, 어디에도 보내지 않음).';
+    if (save) try { if (NATAL.mine) localStorage.setItem(BKEY, NATAL.key); else localStorage.removeItem(BKEY); } catch (e) { /* 저장 안 돼도 화면은 그대로 */ }
+    return true;
+  }
+  function readUI() {
+    if (bcal.value === 'S') return birth.value ? 'S:' + birth.value : '';
+    if (!ly.value || !lm.value || !ld.value) return '';
+    return 'L:' + ly.value + '-' + pad2(+lm.value) + '-' + pad2(+ld.value) + (leap.checked ? ':1' : '');
+  }
+  function onB() { var v = readUI(); if (!v) { bmsg.textContent = ''; return; } if (setNatal(v, true)) render(cur); }
+  bcal.addEventListener('change', function () { birth.hidden = bcal.value === 'L'; blun.hidden = bcal.value !== 'L'; onB(); });
+  [birth, ly, lm, ld, leap].forEach(function (el) { el.addEventListener('change', onB); });
+  birthX.addEventListener('click', function () { setNatal('', true); bcal.value = 'S'; birth.value = ''; ly.value = ''; lm.value = ''; ld.value = ''; leap.checked = false; birth.hidden = false; blun.hidden = true; render(cur); });
+  try { setNatal(localStorage.getItem(BKEY), false); } catch (e) { setNatal('', false); }
   var segBtns = document.querySelectorAll('.seg button');
   function pick(v) {
     segBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); });
