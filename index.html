@@ -684,6 +684,8 @@ footer{padding:26px 0 30px;font-size:13px}
 .jf-k{margin:0;font-size:12.5px;font-weight:700;color:var(--d-sub);font-variant-numeric:tabular-nums}
 .jf-row{display:flex;align-items:center;flex-wrap:wrap;margin:0 0 4px}
 .jf .ms{--c:52px;margin:8px 26px 8px 0}
+.jf .ms::after{display:none}
+.jf .ms::before{right:-17px}
 .jf-name{margin:0;font-size:18px;font-weight:800;line-height:1.3;color:var(--d-text)}
 .jf-day{margin:0 0 8px;padding:8px 12px;border-radius:var(--r-m);background:var(--d-raised);font-size:13px;color:var(--d-body)}
 .jf-note{margin:0 0 8px;padding:8px 12px;border-radius:var(--r-m);border:1px solid var(--d-line);font-size:13px;color:var(--d-text)}
@@ -1956,7 +1958,7 @@ function iljuIndex(y, m, d, late) {
     x.fillStyle='#c9c6be';x.font='700 34px '+SANS;x.fillText('나의 일주 · '+r.no+' / 60',80,140);
     var C=210,X0=80,Y0=190;x.strokeStyle='#4a4842';x.lineWidth=2;x.strokeRect(X0,Y0,C*2,C);
     x.beginPath();x.moveTo(X0+C,Y0);x.lineTo(X0+C,Y0+C);x.stroke();
-    x.fillStyle='#8a877d';x.fillRect(X0,Y0+C/2,C*2+60,2);x.fillStyle='#f36458';x.fillRect(X0+C*2+36,Y0+C-24,24,24);
+    x.fillStyle='#f36458';x.fillRect(X0+C*2+36,Y0+C-24,24,24);
     x.fillStyle='#f3f1ec';x.font='600 156px '+SERIF;x.textAlign='center';x.textBaseline='middle';
     x.fillText(r.hz.charAt(0),X0+C/2,Y0+C/2+8);x.fillText(r.hz.charAt(1),X0+C*1.5,Y0+C/2+8);
     x.textAlign='left';x.textBaseline='alphabetic';
