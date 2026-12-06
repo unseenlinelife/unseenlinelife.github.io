@@ -1006,7 +1006,7 @@ footer{padding:26px 0 30px;font-size:13px}
           </ol>
         </details>
         <!-- 바꿀 위치: 유료 접수 폼 주소 (href) -->
-<a class="btn btn-line" href="https://forms.gle/LT7Sj8zkS6gv2QLr5" data-link="paid">신청하기</a>
+<span class="btn btn-wait" aria-disabled="true">신청 준비 중</span>
       </article>
       <article class="card prod feat">
         <span class="flag rec">추천</span>
@@ -1027,7 +1027,7 @@ footer{padding:26px 0 30px;font-size:13px}
           </ol>
         </details>
         <!-- 바꿀 위치: 유료 접수 폼 주소 (href) -->
-<a class="btn btn-primary" href="https://forms.gle/LT7Sj8zkS6gv2QLr5" data-link="paid">신청하기</a>
+<span class="btn btn-wait" aria-disabled="true">신청 준비 중</span>
       </article>
       <article class="card prod">
         <h3>리포트 통합 <span class="plus">+ 상담 30분</span></h3>
@@ -1046,7 +1046,7 @@ footer{padding:26px 0 30px;font-size:13px}
           </ol>
         </details>
         <!-- 바꿀 위치: 유료 접수 폼 주소 (href) -->
-<a class="btn btn-line" href="https://forms.gle/LT7Sj8zkS6gv2QLr5" data-link="paid">신청하기</a>
+<span class="btn btn-wait" aria-disabled="true">신청 준비 중</span>
       </article>
       <article class="card prod">
         <span class="flag wait">준비 중</span>
@@ -1070,6 +1070,7 @@ footer{padding:26px 0 30px;font-size:13px}
         <span class="btn btn-wait" aria-disabled="true">준비 중</span>
       </article>
     </div>
+    <p class="after">유료 리포트 신청은 준비 중입니다. 궁금한 점은 <a href="https://pf.kakao.com/_teYvX/chat" data-link="kakao">카카오톡 채널</a>로 문의해 주세요.</p>
     <p class="after">연간운 리포트(29,000원)와 주제형 리포트(39,000원)는 리포트를 구매하신 분께 따로 안내합니다.</p>
   </div>
 </div>
@@ -1112,7 +1113,7 @@ footer{padding:26px 0 30px;font-size:13px}
         <!-- 바꿀 위치: 무료 기질카드 폼 주소 (href) -->
         <a class="btn btn-primary" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free">무료 기질카드 신청서 열기</a>
         <!-- 바꿀 위치: 유료 접수 폼 주소 (href) -->
-        <a class="btn btn-paper" href="https://forms.gle/LT7Sj8zkS6gv2QLr5" data-link="paid">유료 리포트 신청서 열기</a>
+        <span class="btn btn-wait" aria-disabled="true">유료 리포트 신청 준비 중</span>
         <!-- 바꿀 위치: 카카오톡 채널 주소 (href) -->
         <a class="btn btn-line" href="https://pf.kakao.com/_teYvX/chat" data-link="kakao">카카오톡 채널로 문의</a>
       </div>
@@ -1221,7 +1222,7 @@ footer{padding:26px 0 30px;font-size:13px}
 /* 감응형 동작. 이 스크립트가 없어도 모든 내용은 보인다. 입력값은 저장·전송하지 않는다 */
 /* ===== 설정: 아래 세 주소만 바꾸면 됩니다 (https:// 로 시작하는 전체 주소). 비워 두거나 # 로 시작하면 버튼의 href를 그대로 씁니다 ===== */
 const LINKS = {
-  paid: "https://forms.gle/LT7Sj8zkS6gv2QLr5",   /* 유료 접수 폼 주소 */
+  paid: "",   /* 유료 접수 폼 주소: 판매 오픈 전이라 비워 둠(유료 버튼은 '준비 중' 표시, 다시 열 때 주소와 버튼을 함께 되돌림) */
   free: "https://forms.gle/2QW6NWZhCTcyH7Yf9",   /* 무료 기질카드 폼 주소 */
   kakao: "https://pf.kakao.com/_teYvX/chat"  /* 카카오톡 채널 주소 */
 };
