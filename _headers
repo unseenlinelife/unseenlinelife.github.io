@@ -1,0 +1,12 @@
+# Cloudflare Pages 헤더 (v6, 2026-12-03)
+# sw.js는 항상 최신본 확인
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+# v7 후보(2026-12-06): 보안 헤더. 페이지 동작에 영향이 없는 것만 넣음.
+# CSP·HSTS는 넣지 않음(초안: _headers_보안초안_261206.txt). 호스팅이 Cloudflare Pages가 아니면 이 파일은 적용되지 않음.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

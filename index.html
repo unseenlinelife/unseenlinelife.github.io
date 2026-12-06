@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&text=%E6%9C%A8%E4%B9%99%E5%B7%B3%E4%B8%99%E6%88%8A%E4%BA%A5%E8%BE%9B%E5%B7%B1%E5%8D%AF%E7%81%AB%E5%9C%9F%E9%87%91%E6%B0%B4%E5%8D%88%E9%A3%9F%E5%82%B7%E5%AD%90%E8%BE%B0%E6%88%8C%E4%B8%91%E6%9C%AA%E5%8C%96%E7%A5%BF%E5%BA%9A%E5%A3%AC%E7%99%B8%E7%94%B2%E4%B8%81%E5%A4%AA%E9%99%BD%E5%B7%A8%E9%96%80%E5%A4%A9%E6%A2%81%E7%A0%B4%E8%BB%8D%E5%BB%89%E8%B2%9E%E6%A9%9F%E5%90%8C%E9%99%B0%E8%B2%AA%E7%8B%BC%E6%AD%A6%E6%9B%B2&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&text=%E6%9C%A8%E4%B9%99%E5%B7%B3%E4%B8%99%E6%88%8A%E4%BA%A5%E8%BE%9B%E5%B7%B1%E5%8D%AF%E7%81%AB%E5%9C%9F%E9%87%91%E6%B0%B4%E5%8D%88%E9%A3%9F%E5%82%B7%E5%AD%90%E8%BE%B0%E6%88%8C%E4%B8%91%E6%9C%AA%E5%8C%96%E7%A5%BF%E5%BA%9A%E5%A3%AC%E7%99%B8%E7%94%B2%E4%B8%81%E5%A4%AA%E9%99%BD%E5%B7%A8%E9%96%80%E5%A4%A9%E6%A2%81%E7%A0%B4%E8%BB%8D%E5%BB%89%E8%B2%9E%E6%A9%9F%E5%90%8C%E9%99%B0%E8%B2%AA%E7%8B%BC%E6%AD%A6%E6%9B%B2%E5%AF%85%E7%94%B3%E9%85%89&display=swap">
 <script>/* js 표시 + 767px 이하면 앱 화면(app). 아래 스크립트가 끝까지 돌지 못하면 app을 떼어 v1 세로 배치로 둔다 */
 (function(){var r=document.documentElement;r.classList.add("js");try{if(matchMedia("(max-width: 767px)").matches){r.classList.add("app");addEventListener("DOMContentLoaded",function(){if(!window.__unlnApp)r.classList.remove("app")})}}catch(e){r.classList.remove("app")}})();</script>
 <style>
@@ -69,7 +69,7 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
 .brand svg{display:block;height:22px;width:auto;transition:height .2s}
 .js .top.scrolled .brand svg{height:19px}
-.brand span{font-size:12.5px;font-weight:600;color:var(--d-sub);white-space:nowrap}
+.brand span{font-size:13px;font-weight:600;color:var(--d-sub);white-space:nowrap}
 .menu{display:flex;gap:2px;margin-left:auto}
 .menu a{padding:6px 10px;border-radius:var(--r-s);font-size:14px;font-weight:600;color:var(--d-body);text-decoration:none}
 .menu a:hover{background:var(--d-raised);color:var(--d-text)}
@@ -108,7 +108,7 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .cf::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--el)}
 .cf.metal{--el:var(--metal-d)}.cf.water{--el:var(--water-d)}.cf.earth{--el:var(--earth-d)}.cf.wood{--el:var(--wood-d)}.cf.fire{--el:var(--fire-d)}
 .cf .em{--dot:var(--el);color:var(--d-text);width:54px;height:54px}
-.cf-k{margin:0;font-size:12.5px;font-weight:700;color:var(--d-sub)}
+.cf-k{margin:0;font-size:13px;font-weight:700;color:var(--d-sub)}
 .el-tag{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;margin-right:6px;padding:0 4px;border-radius:6px;background:var(--el);color:var(--d-bg);font-family:var(--font-hanja);font-size:13px;font-weight:700;vertical-align:middle}
 .el-tag:empty{display:none}
 .cf-mid{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
@@ -119,7 +119,7 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .ms::before{content:"";position:absolute;z-index:1;right:-21px;bottom:-1px;width:9px;height:9px;background:var(--red-dk)}
 .cf-mid .em{margin-bottom:12px}
 .cf-n{margin:0 0 4px;font-size:18px;font-weight:800;line-height:1.3;color:var(--d-text)}
-.cf-l{margin:0 0 8px;font-size:13.5px;color:var(--d-body)}
+.cf-l{margin:0 0 8px;font-size:14px;color:var(--d-body)}
 .cf code.ev,.dk code.ev{background:var(--d-raised);border-color:#4f4d46;color:var(--d-text)}
 
 /* 2. 첫 화면 띠: 잉크 다크 + 원고지 8칸 격자 + 예시 카드 앞면 */
@@ -127,7 +127,7 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .band-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:center}
 .band-grid{position:absolute;z-index:0;top:-8px;bottom:-12px;left:16px;width:calc(var(--full) - 32px);height:calc(var(--full) + 20px);pointer-events:none}
 .band-t,.hero-card{position:relative;z-index:1}
-.eyebrow{margin:0 0 6px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--d-sub)}
+.eyebrow{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--d-sub)}
 .band h1{position:relative;font-size:30px;font-weight:800;line-height:1.3;letter-spacing:-0.02em;margin-bottom:10px;color:var(--d-text)}
 .s-in{position:relative;display:inline-block;padding:2px 0}
 .g8{display:none}
@@ -135,10 +135,14 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .band .lead{max-width:600px;margin:0 0 14px;color:var(--d-body)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .actions .btn{min-height:44px}
-.disc{margin:0;font-size:12.5px;color:var(--d-sub)}
+.disc{margin:0;font-size:13px;color:var(--d-sub)}
+.m-home[hidden]{display:none !important}
+.hc-wrap{display:grid;gap:18px;align-content:start;position:relative;z-index:1}
 .hero-card{margin:0;transform:rotate(-2.5deg)}
+.hero-card.jj{transform:rotate(2deg)}
+.hero-card.jj figcaption{transform:rotate(-2deg)}
 .hero-card .cf{padding:16px 18px 14px 24px}
-.hero-card figcaption{margin:10px 4px 0;font-size:12.5px;color:var(--d-sub);transform:rotate(2.5deg)}
+.hero-card figcaption{margin:10px 4px 0;font-size:13px;color:var(--d-sub);transform:rotate(2.5deg)}
 .hero-card .tagx{display:inline-block;margin-right:6px;padding:0 7px;border-radius:var(--r-pill);background:var(--d-raised);font-weight:700;color:var(--d-text)}
 
 /* 섹션 공통: 면으로 나눈다(선 없음) */
@@ -147,12 +151,18 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .sec.lt-sand{background:var(--sand)}
 .sec>.wrap>h2,.sec-top>.wrap>h2{font-size:18px;font-weight:800;margin-bottom:4px}
 .sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.hook{display:grid;gap:8px;margin:0 0 12px;max-width:480px}
+.hk{position:relative;display:block;padding:12px 40px 12px 14px;background:#fff;border-radius:var(--r-l);box-shadow:var(--sh-1);color:var(--ink);text-decoration:none;min-height:56px}
+.hk b{display:block;font-size:15px;font-weight:800}
+.hk span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.hk i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:18px;color:var(--red-press)}
+.hk:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .mg{max-width:480px;background:#fff;border-radius:var(--r-l);box-shadow:var(--sh-1);padding:12px 10px 10px}
 .mg .mgh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
 .mg .mgh b{font-size:15px;font-weight:700;color:var(--ink)}
-.mg .mgh button{min-width:44px;height:40px;border:1px solid var(--l-line);border-radius:var(--r-pill);background:#fff;color:var(--ink);font:600 14px/1 var(--font-sans);cursor:pointer}
+.mg .mgh button{min-width:44px;height:44px;border:1px solid var(--l-line);border-radius:var(--r-pill);background:#fff;color:var(--ink);font:600 14px/1 var(--font-sans);cursor:pointer}
 .mg .gr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
-.mg .hd{text-align:center;font-size:12.5px;color:var(--muted);padding:2px 0}
+.mg .hd{text-align:center;font-size:13px;color:var(--muted);padding:2px 0}
 .mg .hd.rx,.mg a.d.rx i{color:var(--red-press)}
 .mg a.d{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 4px;border:1px solid var(--l-line);border-radius:var(--r-s);background:#fff;color:var(--ink);text-decoration:none}
 .mg a.d i{font-style:normal;font-size:12px;color:var(--muted)}
@@ -167,14 +177,15 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .card p{margin:0 0 8px}
 
 /* 리포트 표기 재현: 근거 칩·신호 배지 (앱 v2와 같은 규칙) */
-code.ev{display:inline-block;font-family:var(--font-sans);font-size:12.5px;font-weight:600;line-height:1.5;margin:1px 2px 3px 0;padding:1px 8px;border:1px solid var(--chip-ln);border-radius:var(--r-pill);background:#fff;color:var(--ink);white-space:normal;transition:background-color .2s,color .2s,border-color .2s}
-.bdg{display:inline-block;min-width:72px;padding:1px 9px;border:1.5px solid transparent;border-radius:var(--r-pill);font-size:12.5px;font-weight:700;line-height:1.35;text-align:center;white-space:nowrap;vertical-align:.05em}
+code.ev{display:inline-block;font-family:var(--font-sans);font-size:13px;font-weight:600;line-height:1.5;margin:1px 2px 3px 0;padding:1px 8px;border:1px solid var(--chip-ln);border-radius:var(--r-pill);background:#fff;color:var(--ink);white-space:normal;transition:background-color .2s,color .2s,border-color .2s}
+.bdg{display:inline-block;min-width:72px;padding:1px 9px;border:1.5px solid transparent;border-radius:var(--r-pill);font-size:13px;font-weight:700;line-height:1.35;text-align:center;white-space:nowrap;vertical-align:.05em}
 .bdg.strong{background:var(--red);color:#fff}
 .bdg.mixed{border-color:var(--ink);background:#fff;color:var(--ink)}
 .bdg.ref{background:var(--gray);color:var(--gray-tx)}
 
 /* 3. 차별점 (5: 기울기 + 근거 말풍선) — 카드 머리는 다크 앞면(원고지 칸 번호 + 허리선 + 붉은 점 + 선 아이콘) */
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.feats .fbody .frag{background:transparent;border:0;border-top:1px solid var(--l-line);border-radius:0;padding:10px 0 0}
 .feats .card{display:flex;flex-direction:column;padding:0;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease}
 .fhead{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 8px;padding:12px 16px 14px;border-radius:var(--r-l) var(--r-l) 0 0;background:var(--d-card);color:var(--d-text)}
 .fhead .ms{--c:46px;justify-self:start;margin:2px 26px 10px 0}
@@ -192,7 +203,7 @@ code.ev{display:inline-block;font-family:var(--font-sans);font-size:12.5px;font-
 .frag .ok-line{font-weight:700;color:var(--ink)}
 .feats code.ev[data-tip]{cursor:help}
 .feats code.ev[data-tip]:hover,.feats code.ev[data-tip]:focus{background:var(--ink);border-color:var(--ink);color:#fff;outline:none}
-.feats code.ev[data-tip]::after{content:"이 해석은 어디서 나왔나\A" attr(data-tip);white-space:pre-line;position:absolute;left:6px;right:6px;bottom:calc(2 * 50% + 6px);z-index:3;padding:9px 11px;background:var(--d-bg);color:var(--d-text);border-radius:var(--r-m);box-shadow:var(--sh-d);font-size:12.5px;font-weight:400;line-height:1.45;text-align:left;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}
+.feats code.ev[data-tip]::after{content:"이 해석은 어디서 나왔나\A" attr(data-tip);white-space:pre-line;position:absolute;left:6px;right:6px;bottom:calc(2 * 50% + 6px);z-index:3;padding:9px 11px;background:var(--d-bg);color:var(--d-text);border-radius:var(--r-m);box-shadow:var(--sh-d);font-size:13px;font-weight:400;line-height:1.45;text-align:left;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}
 .feats code.ev[data-tip]:hover::after,.feats code.ev[data-tip]:focus::after{opacity:1;visibility:visible}
 
 /* 4. 상품·가격 (8: 포함 Step 펼침) — 위는 다크 띠, 카드는 샌드 면으로 걸쳐 내려온다 */
@@ -207,7 +218,7 @@ code.ev{display:inline-block;font-family:var(--font-sans);font-size:12.5px;font-
 .flag.rec{background:var(--red);color:#fff}
 .flag.wait{background:var(--gray);color:var(--gray-tx)}
 .prod h3{margin-bottom:2px}
-.prod .kind{margin:0 0 6px;font-size:12.5px;color:var(--muted)}
+.prod .kind{margin:0 0 6px;font-size:13px;color:var(--muted)}
 .prod .price{margin:0 0 8px;font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.2;font-variant-numeric:tabular-nums}
 .prod ul{margin:0 0 8px;padding:0;list-style:none;font-size:13px}
 .prod ul li{display:flex;gap:6px;align-items:flex-start;margin:4px 0}
@@ -217,12 +228,12 @@ code.ev{display:inline-block;font-family:var(--font-sans);font-size:12.5px;font-
 .prod summary::-webkit-details-marker{display:none}
 .prod summary::after{content:"";width:8px;height:8px;margin-right:4px;border-right:1.75px solid currentColor;border-bottom:1.75px solid currentColor;transform:rotate(45deg) translateY(-2px)}
 .prod details[open] summary::after{transform:rotate(-135deg)}
-.prod details ol{margin:0 0 4px;padding-left:0;list-style:none;font-size:12.5px;color:var(--body)}
+.prod details ol{margin:0 0 4px;padding-left:0;list-style:none;font-size:13px;color:var(--body)}
 .prod details li{margin:4px 0;padding-left:8px;border-left:2px solid var(--l-line)}
 .prod details li b{font-weight:700}
 .prod details li.lock{display:flex;align-items:flex-start;gap:6px;color:var(--muted)}
 .prod details li.lock .ic{width:15px;height:15px;margin-top:1px;flex:none}
-.prod details li.lock small{display:block;font-size:12.5px;color:var(--muted)}
+.prod details li.lock small{display:block;font-size:13px;color:var(--muted)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .prod .btn{margin-top:auto;align-self:stretch}
 .prod.feat{background:var(--d-card);color:var(--d-body);box-shadow:0 0 0 1px var(--d-line),0 16px 34px rgba(28,27,25,.34)}
@@ -245,11 +256,11 @@ code.ev{display:inline-block;font-family:var(--font-sans);font-size:12.5px;font-
 .sample-body{padding:14px 18px 18px}
 .sample-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
 .sample h4{font-size:15px;font-weight:800;margin:0 0 6px}
-.r-disc{display:flex;gap:8px;margin:0 0 10px;padding:9px 12px;border-radius:var(--r-m);background:var(--gray);font-size:12.5px;color:var(--body)}
+.r-disc{display:flex;gap:8px;margin:0 0 10px;padding:9px 12px;border-radius:var(--r-m);background:var(--gray);font-size:13px;color:var(--body)}
 .r-disc .ic{width:18px;height:18px;color:var(--ink);margin-top:1px}
-table.pc{width:var(--full);border-collapse:separate;border-spacing:4px;margin:0 0 6px;font-size:12.5px;table-layout:fixed}
+table.pc{width:var(--full);border-collapse:separate;border-spacing:4px;margin:0 0 6px;font-size:13px;table-layout:fixed}
 .pc th,.pc td{padding:3px 2px;text-align:center;vertical-align:middle;border-radius:var(--r-s);transition:outline-color .2s}
-.pc thead th{font-size:12.5px;font-weight:700;color:var(--muted);padding-bottom:2px}
+.pc thead th{font-size:13px;font-weight:700;color:var(--muted);padding-bottom:2px}
 .pc thead th.day{color:var(--red-press)}
 .pc thead th.day::after{content:"";display:block;width:16px;height:3px;margin:2px auto 0;border-radius:3px;background:var(--red)}
 .pc th[scope=row]{width:62px;text-align:left;font-size:12px;font-weight:700;color:var(--muted)}
@@ -265,9 +276,9 @@ table.pc{width:var(--full);border-collapse:separate;border-spacing:4px;margin:0 
 .pc td.gz{color:#1c1b19}
 .js .pc td[data-k]{cursor:pointer}
 .pc td.hl{outline:2.5px solid var(--red);outline-offset:1px}
-.pc-note{margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+.pc-note{margin:0 0 14px;font-size:13px;color:var(--muted)}
 .link-hint{display:none}
-.js .link-hint{display:block;margin:0 0 12px;padding:8px 12px;border-left:3px solid var(--red);border-radius:0 var(--r-s) var(--r-s) 0;background:var(--red-tint);font-size:12.5px;color:var(--ink)}
+.js .link-hint{display:block;margin:0 0 12px;padding:8px 12px;border-left:3px solid var(--red);border-radius:0 var(--r-s) var(--r-s) 0;background:var(--red-tint);font-size:13px;color:var(--ink)}
 .xc{padding:12px 14px;border-radius:var(--r-m);background:var(--soft);box-shadow:inset 0 0 0 1px var(--l-line)}
 .xc .xc-h{margin:0 0 6px;font-weight:700;color:var(--ink)}
 .xc dl{display:grid;grid-template-columns:66px 1fr;gap:4px 8px;margin:0;font-size:13px}
@@ -285,24 +296,24 @@ table.pc{width:var(--full);border-collapse:separate;border-spacing:4px;margin:0 
 .ev-line .k{font-weight:700;color:var(--muted);margin-right:2px}
 .js .ev-line code.ev[data-cells]{cursor:pointer}
 .ev-line code.ev.hl{background:var(--red);border-color:var(--red);color:#fff}
-.step .note{margin:0;font-size:12.5px;color:var(--muted)}
+.step .note{margin:0;font-size:13px;color:var(--muted)}
 
 /* 7. 내 화록 별 찾기 — 다크 섹션, 결과는 카드 앞면 */
 .star{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px;align-items:start}
 .star .card{background:var(--d-card);color:var(--d-body);box-shadow:var(--sh-d)}
 .star .card h3{color:var(--d-text)}
-.star .card p{font-size:13.5px}
+.star .card p{font-size:14px}
 .hl-form{display:none}
 .js .hl-form{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:6px 0 8px}
-.hl-form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--d-sub)}
+.hl-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--d-sub)}
 .hl-form input,.hl-form select{min-height:42px;padding:0 12px;border:1.5px solid var(--d-waist);border-radius:var(--r-m);background:var(--d-bg);color:var(--d-text);font-family:inherit;font-size:14px}
 .hl-form input:focus,.hl-form select:focus{border-color:var(--red-dk);box-shadow:0 0 0 3px rgba(243,100,88,.22);outline:none}
 .hl-form input{width:104px;font-variant-numeric:tabular-nums}
 .hl-form input::placeholder{color:#a9a69e}
 .hl-form select{max-width:230px}
 .hl-form .btn{min-height:42px}
-.hl-help{margin:0 0 4px;font-size:12.5px;color:var(--d-sub)}
-.star .card .hl-help{font-size:12.5px}
+.hl-help{margin:0 0 4px;font-size:13px;color:var(--d-sub)}
+.star .card .hl-help{font-size:13px}
 .hl-out{margin-top:12px}
 .hl-out[hidden]{display:none}
 .hl-out .o-err{margin:0;padding:10px 12px;border-radius:var(--r-m);background:var(--d-raised);border-left:3px solid var(--red-dk);font-weight:700;color:var(--d-text)}
@@ -310,8 +321,8 @@ table.pc{width:var(--full);border-collapse:separate;border-spacing:4px;margin:0 
 .o-card .o-meta{margin:0;font-variant-numeric:tabular-nums}
 .o-card .ms{--c:58px;margin:10px 26px 10px 0}
 .o-card .em{width:50px;height:50px}
-.star .card .o-line{margin:0;font-size:13.5px;color:var(--d-body)}
-.star .card .o-fix{margin:10px 0 4px;font-size:12.5px;color:var(--d-sub)}
+.star .card .o-line{margin:0;font-size:14px;color:var(--d-body)}
+.star .card .o-fix{margin:10px 0 4px;font-size:13px;color:var(--d-sub)}
 .star .card .o-next{margin:0 0 10px;font-size:13px}
 .hl-out .acts{display:flex;flex-wrap:wrap;gap:6px}
 .star details summary{display:flex;align-items:center;min-height:36px;padding:0 0 6px;font-size:13px;font-weight:800;color:var(--d-text);cursor:pointer}
@@ -325,7 +336,7 @@ table.hl-tab{width:var(--full);border-collapse:collapse;font-size:13px;color:var
 .hl-tab td.t{vertical-align:top}
 .hl-tab tr.hl td{background:var(--d-raised)}
 .hl-tab tr.hl td:first-child{box-shadow:inset 3px 0 0 var(--red-dk)}
-.hl-fixnote{margin:8px 0 0;font-size:12.5px;color:var(--d-sub)}
+.hl-fixnote{margin:8px 0 0;font-size:13px;color:var(--d-sub)}
 
 /* 6. 진행 방식 — 네 단계를 운명의 선(레드 점)으로 잇는다 */
 .steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 12px;padding:18px 0 0;list-style:none}
@@ -337,7 +348,7 @@ table.hl-tab{width:var(--full);border-collapse:collapse;font-size:13px;color:var
 .steps .s-h .ic{width:36px;height:36px;padding:8px;border-radius:10px;background:var(--d-bg);color:var(--d-text)}
 .steps .n{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--red-press)}
 .steps h3{margin:0}
-.steps p{font-size:13.5px;margin:0}
+.steps p{font-size:14px;margin:0}
 .lead-time{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none;font-size:13px}
 .lead-time li{display:inline-flex;align-items:center;gap:6px;margin:0;padding:4px 12px;border-radius:var(--r-pill);background:#fff;box-shadow:var(--sh-s)}
 .lead-time li .ic{width:15px;height:15px;color:var(--muted)}
@@ -350,7 +361,7 @@ table.hl-tab{width:var(--full);border-collapse:collapse;font-size:13px;color:var
 .apply .ph{color:var(--d-sub)}
 .apply ul{max-width:680px;margin:0 0 10px;padding-left:18px;font-size:13px;columns:2;column-gap:28px}
 .apply li::marker{color:var(--red-dk)}
-.apply .small{margin:0;font-size:12.5px;color:var(--d-sub)}
+.apply .small{margin:0;font-size:13px;color:var(--d-sub)}
 .more{margin-top:14px;padding:16px 18px}
 .more p{margin:0 0 10px;font-size:14px;line-height:1.55}
 .more .mh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
@@ -359,6 +370,7 @@ table.hl-tab{width:var(--full);border-collapse:collapse;font-size:13px;color:var
 .more .sns{margin:0}
 .more .sns .btn{gap:6px}
 .foot .sns-l a{margin-right:12px;white-space:nowrap}
+.foot a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
 
 /* 7. FAQ */
 .faq{background:#fff;border-radius:var(--r-l);box-shadow:var(--sh-1);overflow:hidden}
@@ -383,7 +395,7 @@ footer{padding:26px 0 30px;font-size:13px}
 .foot dl{display:grid;grid-template-columns:118px 1fr;gap:6px 10px;margin:0 0 10px}
 .foot dt{font-weight:700;color:var(--d-text)}
 .foot dd{margin:0;color:var(--d-body)}
-.copy{margin:0;color:var(--d-sub);font-size:12.5px}
+.copy{margin:0;color:var(--d-sub);font-size:13px}
 
 /* 3. 스크롤 등장 · 2. 글자 등장 · 원고지 (움직임 허용일 때만) */
 @media (prefers-reduced-motion:no-preference){
@@ -454,13 +466,15 @@ footer{padding:26px 0 30px;font-size:13px}
 /* ===== v3 추가: 모바일(767px 이하) 앱 화면 =====
    스크립트가 html에 app 클래스를 붙였을 때만 적용한다. PC(768px 이상)와 스크립트 없음은 위의 v1 그대로.
    화면 5개(홈·상품·샘플·내 별·신청·문의)를 가로로 놓고 transform으로 넘긴다. 각 화면은 따로 세로 스크롤 */
-.deck,.scr{display:contents}
+@view-transition{navigation:auto}
+.top{view-transition-name:unln-top}.tabbar{view-transition-name:unln-tabbar}
+.deck,.scr{display:contents}.scr[hidden]{display:none !important}
 .tabbar,.splash,.prog,.m-only{display:none}
 @supports (padding:max(0px)){.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}}
 
 @media (max-width:767px){
-  .app{--bar:52px;--tabh:58px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);height:var(--full);overflow:hidden}
-  .app body{height:var(--full);overflow:hidden;overscroll-behavior:none;background:var(--d-bg)}
+  .app{--bar:52px;--tabh:58px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)} /* 세로 이어보기 */
+  .app body{background:var(--d-bg)}
   .app .btn{min-height:44px}
   .app [tabindex="-1"]:focus{outline:none}
 
@@ -469,7 +483,8 @@ footer{padding:26px 0 30px;font-size:13px}
   .app .top .wrap{min-height:var(--bar)}
   .app .brand{min-height:44px}
   .app .brand span{display:inline}
-  .app .top .btn{position:relative;min-height:40px;font-size:13px}
+  .app .top .btn{display:none} /* ui2 */
+  .app .band .actions .btn-line{min-height:44px;border-color:transparent;background:transparent;box-shadow:none;color:var(--d-text);text-decoration:underline;text-underline-offset:4px}
   .app .top .btn::before{content:"";position:absolute;left:0;right:0;top:-3px;bottom:-3px}
   .app .fate,.app .fate-h{display:none}
   .app .prog{display:block;position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--d-line);pointer-events:none}
@@ -477,17 +492,17 @@ footer{padding:26px 0 30px;font-size:13px}
   .app .prog b{position:absolute;left:0;top:-3px;width:7px;height:7px;background:var(--red-dk);will-change:transform}
 
   /* 화면 묶음: 상단 바와 탭 바 사이. 가로로 5화면, transform만 움직인다 */
-  .app .deck{display:block;position:fixed;left:0;right:0;top:calc(var(--bar) + var(--st));bottom:calc(var(--tabh) + var(--sb));overflow:hidden;overflow:clip;background:var(--sand)}
-  .app .track{display:flex;height:var(--full);transform:translate3d(calc(var(--i,0) * -1 * var(--full)),0,0);transition:transform .3s cubic-bezier(.22,.7,.25,1);will-change:transform}
+  .app .deck{display:block;padding:calc(var(--bar) + var(--st)) 0 calc(var(--tabh) + var(--sb));background:var(--sand)}
+  .app .track{display:block}
   .app .track.drag{transition:none}
-  .app .scr{display:block;position:relative;flex:0 0 var(--full);width:var(--full);height:var(--full);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
+  .app .scr{display:block;position:relative}
   .app #scr-home,.app #scr-products,.app #scr-apply{background:var(--sand)}
   .app #scr-sample{background:var(--cream)}
   .app #scr-star{background:var(--d-bg)}
-  .app .sec,.app .sec-top,.app .apply{scroll-margin-top:8px}
+  .app .sec,.app .sec-top,.app .apply{scroll-margin-top:calc(var(--bar) + var(--st) + 8px)}
 
   /* 아래 탭 바 (앱 시안 .tb: 흰 면, 선 아이콘, 활성 = 레드 글자 + 위 짧은 막대) */
-  .app .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:4px max(6px,env(safe-area-inset-right)) calc(4px + var(--sb)) max(6px,env(safe-area-inset-left));background:#fff;box-shadow:0 -1px 0 var(--l-line),0 -8px 24px rgba(33,25,34,.08)}
+  .app .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px max(6px,env(safe-area-inset-right)) calc(4px + var(--sb)) max(6px,env(safe-area-inset-left));background:#fff;box-shadow:0 -1px 0 var(--l-line),0 -8px 24px rgba(33,25,34,.08)}
   .app .tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;border-radius:var(--r-m);font-size:12px;font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap}
   .app .tabbar a .ic{width:24px;height:24px}
   .app .tabbar a.on{color:var(--red)}
@@ -505,6 +520,7 @@ footer{padding:26px 0 30px;font-size:13px}
   .app .hero-card{max-width:none;margin:4px 0 0;padding:20px 28px 14px 16px;border:1px solid var(--d-grid);border-radius:var(--r-xl);background:linear-gradient(var(--d-waist),var(--d-waist)) 0 50% / var(--full) 1px no-repeat,linear-gradient(90deg,transparent calc(25% - 1px),var(--d-grid) calc(25% - 1px) 25%,transparent 25% calc(50% - 1px),var(--d-grid) calc(50% - 1px) 50%,transparent 50% calc(75% - 1px),var(--d-grid) calc(75% - 1px) 75%,transparent 75%);transform:none;animation:none}
   .app .hero-card::after{content:"";position:absolute;right:8px;top:calc(50% - 4px);width:8px;height:8px;background:var(--red-dk)}
   .app .hero-card .cf{transform:rotate(-2deg)}
+  .app .hero-card.jj .cf{transform:rotate(2deg)} /* 12-04 댓글: 일주 예시 카드는 시계방향 */
   .app .hero-card figcaption{position:relative;z-index:1;margin:12px 0 0;padding:6px 8px;border-radius:var(--r-s);background:var(--d-bg);transform:none}
 
   /* 카드 앞면: 2026-11-23 결정대로 허리선 없이 원고지 칸 + 붉은 점 */
@@ -565,7 +581,7 @@ footer{padding:26px 0 30px;font-size:13px}
   .app .hl-out .acts .btn{flex:1 1 auto}
   .app .st14{margin:12px 0 0;padding:14px 12px 12px;border-radius:var(--r-l);background:var(--d-card);box-shadow:var(--sh-d)}
   .app .st14 h3{margin:0 0 2px;font-size:15px;font-weight:800;color:var(--d-text)}
-  .app .st14 p{margin:0 0 10px;font-size:12.5px;color:var(--d-sub)}
+  .app .st14 p{margin:0 0 10px;font-size:13px;color:var(--d-sub)}
   .app .st14 ul{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 2px;margin:0;padding:0;list-style:none}
   .app .st14 li{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0;padding:6px 0 4px;border-radius:10px;font-size:12px;font-weight:600;color:var(--d-sub);text-align:center}
   .app .st14 .em{width:28px;height:28px;color:var(--d-text);--dot:var(--red-dk)}
@@ -593,13 +609,94 @@ footer{padding:26px 0 30px;font-size:13px}
 }
 @media (max-width:767px) and (prefers-reduced-motion:no-preference){
   .app .hero-card .cf{animation:cfIn .7s cubic-bezier(.2,.7,.2,1) .35s both}
+  .app .hero-card.jj .cf{animation-name:cfInJ}
 }
+@keyframes cfInJ{from{opacity:0;transform:translateY(16px) rotate(0deg)}to{opacity:1;transform:rotate(2deg)}}
 @keyframes cfIn{from{opacity:0;transform:translateY(16px) rotate(0deg)}to{opacity:1;transform:rotate(-2deg)}}
 @media print{
   .tabbar,.splash,.prog{display:none !important}
 }
 </style>
 <style id="unln-intro-css">#unln-intro{position:fixed;inset:0;z-index:2147483000;background:#262622;cursor:pointer;transition:opacity .7s ease}#unln-intro.out{opacity:0;pointer-events:none}#unln-intro .unln-intro-stage,#unln-intro .unln-intro-stage svg{display:block;width:100%;height:100%}#unln-intro .unln-skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:44px;font:500 13px/1 var(--font-sans,system-ui);color:#f3f1ec;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:10px 16px;cursor:pointer}html.unln-intro-on{overflow:hidden}</style>
+<style id="c12">
+/* 12-05 사용자 댓글 12건 반영 */
+.band{padding:34px 0 38px}
+.band-in{grid-template-columns:minmax(0,1fr) 360px;align-items:center}
+.hc-box{position:relative;z-index:1;min-width:0}
+.hc-tabs{display:flex;gap:6px;margin:0 0 6px}
+.hc-tabs button{min-height:40px;padding:0 16px;border-radius:9999px;border:1px solid var(--d-grid);background:transparent;color:var(--d-sub);font:700 13px/1 var(--font-sans);cursor:pointer}
+.hc-tabs button.on{background:var(--d-text);color:var(--ink);border-color:var(--d-text)}
+.hc-tabs button:focus-visible{outline:2px solid var(--red-dk);outline-offset:2px}
+.hc-wrap{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 2px 10px;scrollbar-width:none;align-content:start}
+.hc-wrap::-webkit-scrollbar{display:none}
+.hc-wrap .hero-card{flex:0 0 100%;min-width:0;max-width:none;margin:0;transform:none;animation:none;scroll-snap-align:center}
+.hc-wrap .hero-card figcaption{transform:none}
+.hc-wrap .hero-card .cf,.hc-wrap .hero-card.jj .cf{transform:none !important;animation:none !important}
+@media (max-width:719px){.band-in{grid-template-columns:1fr}.hc-wrap .hero-card{max-width:none;margin:0}}
+.ph-list h4{margin:12px 0 4px;font-size:14px;color:var(--red-press)}.feat .ph-list h4{color:var(--red-dk)}
+.ph-list li b{display:block}.ph-list li span{display:block;font-size:13px;color:var(--muted)}.feat .ph-list li span{color:var(--d-sub)}
+.ph-n{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.more .story{margin:8px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}.more .story dt{font-weight:800;color:var(--ink);white-space:nowrap}.more .story dd{margin:0;color:var(--body)}
+.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(28,27,25,.5);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:78vh;display:flex;flex-direction:column;background:#fff;color:var(--body);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(28,27,25,.25);transform:translateY(100%);visibility:hidden;transition:transform .25s,visibility .25s}
+.sheet.open{transform:none;visibility:visible}.sheet-bg.open{opacity:1;visibility:visible}
+.sheet header{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 4px 18px;border-bottom:1px solid var(--l-line)}
+.sheet h3{font-size:16px;color:var(--ink)}
+.sheet .x{min-width:44px;min-height:44px;border:0;background:none;font-size:24px;line-height:1;color:var(--ink);cursor:pointer}
+.sheet .sb{overflow:auto;overscroll-behavior:contain;padding:8px 18px 22px;font-size:14px}
+.sheet .sb h4{margin:14px 0 6px;font-size:14px;color:var(--red-press)}
+.sheet .sb ol{list-style:none;margin:0;padding:0}.sheet .sb li{margin:7px 0;padding-left:9px;border-left:2px solid var(--l-line)}
+.sheet .sb li b{display:block;color:var(--ink)}.sheet .sb li span{display:block;font-size:13px;color:var(--muted)}
+.sheet .sb li.lock{color:var(--muted)}
+@media (min-width:768px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:560px;border-radius:18px;transform:translate(-50%,-46%);opacity:0}.sheet.open{transform:translate(-50%,-50%);opacity:1}}
+@media (max-width:719px){
+.sample-head{flex-wrap:nowrap;gap:6px 8px;padding:12px 14px}.sample-head p{font-size:12px;min-width:0}.tag-ex{font-size:11px;white-space:nowrap;flex:none}
+.lead-time{flex-wrap:nowrap !important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.lead-time::-webkit-scrollbar{display:none}.lead-time>*{flex:none;white-space:nowrap}
+.actions.sns{flex-wrap:nowrap;gap:6px}.actions.sns .btn{flex:1 1 auto;padding:0 8px;font-size:12.5px;white-space:nowrap}.actions.sns .btn .ic{display:none}
+}
+/* 12-05 핫픽스: 모바일 상단바 52 -> 40px */
+.app{--bar:40px}
+.app .brand{min-height:40px}
+.app .brand svg{height:18px;width:auto}
+.app .brand span{font-size:12px}
+.app .band-grid{display:none !important}
+/* 12-05 PC: 상품과 가격 뒤 검은 띠 제거(카드 위 겹침 없이 샌드 바탕) */
+@media (min-width:768px){.sec-top.dk{background:var(--sand);color:var(--body);color-scheme:light}.sec-top.dk h2{color:var(--ink)}.sec-top.dk .sub{color:var(--muted)}.sec-top{padding:30px 0 14px}.prods{margin-top:0}}
+</style>
+<style id="jf-css">
+/* 12-06 v7 후보: 첫 화면 「내 일주 찾기」(시안_v2 내일주찾기 이식, 그림 없는 글자 카드). 잉크 다크 띠 안에 둔다 */
+.jf{max-width:600px;margin:0 0 14px;padding:14px 16px;border-radius:var(--r-l);background:var(--d-card);box-shadow:var(--sh-d)}
+.jf[hidden],.jf [hidden]{display:none !important}
+.jf-h{margin:0 0 4px;font-size:17px;font-weight:800;line-height:1.3;color:var(--d-text)}
+.jf-s{margin:0 0 10px;font-size:13px;color:var(--d-body)}
+.jf-f{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:flex-end;margin:0}
+.jf-n{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--d-sub)}
+.jf-f input[type=text]{min-height:44px;padding:0 12px;border:1.5px solid var(--d-waist);border-radius:var(--r-m);background:var(--d-bg);color:var(--d-text);font-family:inherit;font-size:16px;font-variant-numeric:tabular-nums}
+.jf-f input[type=text]:focus{border-color:var(--red-dk);box-shadow:0 0 0 3px rgba(243,100,88,.22);outline:none}
+.jf-f input::placeholder{color:#a9a69e}
+.jf-f .jf-y{width:88px}.jf-f .jf-md{width:60px}
+.jf-chk{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1.5px solid var(--d-line);border-radius:var(--r-m);font-size:14px;font-weight:700;color:var(--d-text);cursor:pointer}
+.jf-chk input{width:18px;height:18px;margin:0;accent-color:var(--red-dk)}
+.jf-f .btn,.jf-acts .btn{min-height:44px}
+.jf-help{margin:10px 0 0;font-size:12.5px;color:var(--d-sub)}
+.jf-err{margin:10px 0 0;padding:10px 12px;border-radius:var(--r-m);background:var(--d-raised);border-left:3px solid var(--red-dk);font-weight:700;color:var(--d-text)}
+.jf-out{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--d-line)}
+.jf-k{margin:0;font-size:12.5px;font-weight:700;color:var(--d-sub);font-variant-numeric:tabular-nums}
+.jf-row{display:flex;align-items:center;flex-wrap:wrap;margin:0 0 4px}
+.jf .ms{--c:52px;margin:8px 26px 8px 0}
+.jf-name{margin:0;font-size:18px;font-weight:800;line-height:1.3;color:var(--d-text)}
+.jf-day{margin:0 0 8px;padding:8px 12px;border-radius:var(--r-m);background:var(--d-raised);font-size:13px;color:var(--d-body)}
+.jf-note{margin:0 0 8px;padding:8px 12px;border-radius:var(--r-m);border:1px solid var(--d-line);font-size:13px;color:var(--d-text)}
+.jf-t{margin:0 0 10px;padding:12px 14px;border-radius:var(--r-m);background:var(--d-raised);box-shadow:inset 3px 0 0 var(--red-dk)}
+.jf-tk{margin:0 0 4px;font-size:12.5px;font-weight:700;color:var(--d-sub)}
+.jf-tn{margin:0 0 8px;font-size:15px;font-weight:800;line-height:1.4;color:var(--d-text)}
+.jf-kw{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.jf-kw li{margin:0;padding:2px 10px;border:1px solid #5a5850;border-radius:var(--r-pill);font-size:13px;font-weight:700;color:var(--d-text)}
+.jf-disc{margin:0 0 10px;font-size:12.5px;color:var(--d-sub)}
+.jf-acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.jf-sm{margin:0;font-size:12.5px;color:var(--d-sub)}
+@media (max-width:420px){.jf{padding:12px}.jf-f .jf-y{width:80px}.jf-f .jf-md{width:54px}.jf-f .btn{flex:1 1 auto}.jf-acts .btn{flex:1 1 100%}}
+</style>
 </head>
 <body>
 <script>(function(){try{if(!matchMedia('(max-width: 767px)').matches||location.hash.length>1||sessionStorage.getItem('unln-intro')==='1'||sessionStorage.getItem('unln-start-seen')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('unln-start-seen','1')}catch(e){return}document.documentElement.classList.add('unln-intro-on');var d=document.createElement('div');d.id='unln-intro';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','언씬라인 소개 화면. 누르면 건너뜁니다');d.innerHTML='<div class="unln-intro-stage" aria-hidden="true"></div><button type="button" class="unln-skip">건너뛰기</button>';document.body.insertBefore(d,document.body.firstChild);try{d.querySelector('button').focus({preventScroll:true})}catch(e){}setTimeout(function(){var x=document.getElementById('unln-intro');if(x){x.parentNode.removeChild(x);document.documentElement.classList.remove('unln-intro-on')}},12000)})();</script>
@@ -666,14 +763,13 @@ footer{padding:26px 0 30px;font-size:13px}
     <a class="brand" href="#top" aria-label="UNLN 언씬라인 처음으로"><svg xmlns="http://www.w3.org/2000/svg" viewBox="46 42 247.00 61" role="img" aria-label="UNLN"><title>UNLN</title><clipPath id="mk1t"><rect x="-9999" y="-9999" width="99999" height="10068.51"/></clipPath><clipPath id="mk1b"><rect x="-9999" y="75.06" width="99999" height="99999"/></clipPath><path clip-path="url(#mk1t)" fill="#f3f1ec" d="M83.77 44L83.77 79.78C83.77 86.27 79.23 91.03 72.13 91.03C65.09 91.03 60.48 86.27 60.48 79.78L60.48 44L48.77 44L48.77 80.72C48.77 93.14 58.06 101.34 72.13 101.34C86.19 101.34 95.56 93.14 95.56 80.72L95.56 44Z M157.08 44L145.44 44L145.44 79.94L144.89 79.94L120.21 44L109.89 44L109.89 100.56L121.61 100.56L121.61 64.63L122.08 64.63L146.93 100.56L157.08 100.56Z M171.41 100.56L212.51 100.56L212.51 90.88L183.13 90.88L183.13 44L171.41 44Z M272.07 44L260.43 44L260.43 79.94L259.88 79.94L235.20 44L224.88 44L224.88 100.56L236.60 100.56L236.60 64.63L237.07 64.63L261.92 100.56L272.07 100.56Z"/><path clip-path="url(#mk1b)" fill="#f3f1ec" d="M83.77 44L83.77 79.78C83.77 86.27 79.23 91.03 72.13 91.03C65.09 91.03 60.48 86.27 60.48 79.78L60.48 44L48.77 44L48.77 80.72C48.77 93.14 58.06 101.34 72.13 101.34C86.19 101.34 95.56 93.14 95.56 80.72L95.56 44Z M157.08 44L145.44 44L145.44 79.94L144.89 79.94L120.21 44L109.89 44L109.89 100.56L121.61 100.56L121.61 64.63L122.08 64.63L146.93 100.56L157.08 100.56Z M171.41 100.56L212.51 100.56L212.51 90.88L183.13 90.88L183.13 44L171.41 44Z M272.07 44L260.43 44L260.43 79.94L259.88 79.94L235.20 44L224.88 44L224.88 100.56L236.60 100.56L236.60 64.63L237.07 64.63L261.92 100.56L272.07 100.56Z"/><rect x="280.07" y="90.06" width="10.5" height="10.5" fill="#f36458"/></svg><span>언씬라인</span></a>
     <nav class="menu" aria-label="주요 메뉴">
       <a href="#top">홈</a>
-      <a href="#star">내 별</a>
-      <a href="calendar/">만세력</a>
       <a href="#sample">샘플</a>
       <a href="#products">상품</a>
       <a href="#process">신청·문의</a>
+      <a href="calendar/index.html">만세력</a>
     </nav>
     <!-- 바꿀 위치: 무료 기질카드 폼 주소 (href) -->
-<a class="btn btn-paper" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free">무료 기질카드</a>
+<a class="btn btn-paper" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">무료 기질카드</a>
   </div>
   <span class="prog" aria-hidden="true"><i></i><b></b></span>
 </header>
@@ -691,31 +787,80 @@ footer{padding:26px 0 30px;font-size:13px}
       <p class="eyebrow">사주명리 × 자미두수 리포트</p>
       <h1 id="slogan"><span class="s-in"><span class="g8" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="s-t">보이지 않는 운명의 선을 읽습니다.</span></span></h1>
       <p class="lead">사주명리와 자미두수를 함께 놓고 교차해 읽습니다.<br>모든 해석에 근거가 된 글자·궁·별을 적고, 사람이 검수한 리포트를 PDF로 보내 드립니다.</p>
+      <!-- 12-06 v7 후보: 내 일주 찾기. 계산·서머타임 표·맛보기 문구는 40_카드\무료카드\시안_v2\내일주찾기.html 그대로. 그림 없음. 입력값은 이 브라우저 안에서만 계산하고 저장·전송하지 않는다(스크립트가 없으면 숨김) -->
+      <div class="jf" id="jf" hidden>
+        <h2 class="jf-h" id="jf-h">내 일주 찾기</h2>
+        <p class="jf-s">생년월일(양력)만 넣으면 태어난 날의 일주를 바로 보여 드립니다. 계산은 이 브라우저 안에서만 하고, 입력한 날짜는 저장하거나 보내지 않습니다.</p>
+        <form class="jf-f" id="jf-f" novalidate aria-labelledby="jf-h">
+          <label class="jf-n">년<input type="text" class="jf-y" id="jf-y" inputmode="numeric" maxlength="4" placeholder="1990" autocomplete="off"></label>
+          <label class="jf-n">월<input type="text" class="jf-md" id="jf-m" inputmode="numeric" maxlength="2" placeholder="7" autocomplete="off"></label>
+          <label class="jf-n">일<input type="text" class="jf-md" id="jf-d" inputmode="numeric" maxlength="2" placeholder="23" autocomplete="off"></label>
+          <label class="jf-chk"><input type="checkbox" id="jf-late">23시 이후 출생</label>
+          <button type="submit" class="btn btn-primary">찾기<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+        <p class="jf-help">밤 11시(23:00) 이후에 태어났다면 체크하세요. 다음 날 일주로 봅니다(야자시 미적용 기준). 서머타임을 쓰던 기간에 태어났다면 같은 날로 봅니다. 태어난 시각을 몰라도 일주는 찾을 수 있습니다.</p>
+        <p class="jf-err" id="jf-err" role="alert" hidden></p>
+        <div class="jf-out" id="jf-out" aria-live="polite" hidden>
+          <p class="jf-k" id="jf-k"></p>
+          <div class="jf-row"><span class="ms" aria-hidden="true"><span id="jf-h1"></span><span id="jf-h2"></span></span><p class="jf-name" id="jf-name"></p></div>
+          <p class="jf-day" id="jf-day"></p>
+          <p class="jf-note" id="jf-dst" hidden>서머타임 기간이라 표준시로는 22시대여서 같은 날 일주로 봅니다.</p>
+          <p class="jf-note" id="jf-std" hidden>1954~1961년은 당시 표준시가 지금과 30분 달라, 밤 10시 30분~11시 59분 출생이면 기질카드 접수 때 다시 확인해 드립니다.</p>
+          <section class="jf-t" aria-labelledby="jf-tk">
+            <p class="jf-tk" id="jf-tk">일주 맛보기</p>
+            <p class="jf-tn" id="jf-tn"></p>
+            <ul class="jf-kw" id="jf-kw" aria-label="키워드"></ul>
+          </section>
+          <p class="jf-disc">사주명리 이론에 따른 일주 풀이이며 미래를 단정하지 않습니다. 일주는 태어난 날 하나로 본 것이라 사람 전체를 뜻하지 않습니다.</p>
+          <div class="jf-acts">
+            <button type="button" class="btn btn-paper" id="jf-save">카드 이미지 저장</button>
+            <a class="btn btn-primary" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">무료 기질카드 신청</a>
+            <a class="btn btn-line" href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의</a>
+          </div>
+          <p class="jf-sm">저장 이미지에는 생년월일과 태어난 시각이 들어가지 않습니다. 무료 기질카드는 태어난 시각까지 받아 만드는 카드입니다.</p>
+        </div>
+      </div>
       <div class="actions">
         <!-- 바꿀 위치: 무료 기질카드 폼 주소 (href) -->
-<a class="btn btn-primary" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free">무료 기질카드 신청<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<a class="btn btn-primary" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">무료 기질카드 신청<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-line" href="#products">상품 보기</a>
       </div>
       <p class="disc">본 리포트는 사주명리·자미두수 이론에 따른 해석이며 미래를 단정하지 않습니다. 의료·법률·재무 판단은 해당 전문가와 상의하십시오.</p>
     </div>
+    <div class="hc-box">
+    <div class="hc-tabs" role="tablist" aria-label="예시 카드"><button type="button" role="tab" class="on" data-i="0" aria-selected="true">명궁 카드</button><button type="button" role="tab" data-i="1" aria-selected="false">일주 카드</button></div>
+    <div class="hc-wrap" id="hc">
     <figure class="hero-card">
       <div class="cf wood">
-        <p class="cf-k"><span class="el-tag">木</span>화록 별 · 생년 천간 乙</p>
+        <p class="cf-k"><span class="el-tag">木</span>명궁 예시 · 명궁 주성</p>
         <div class="cf-mid"><div class="ms" aria-label="천기 天機"><span>天</span><span>機</span></div><svg class="em" role="img" aria-label="천기 엠블럼: 나침반 원과 방향을 가리키는 바늘, 사방 눈금"><use href="#em-cheongi"/></svg></div>
         <p class="cf-n">천기</p>
         <p class="cf-l">생각과 기획에 힘이 실리기 쉬워, 상황을 읽고 방법을 바꿔 보는 쪽으로 드러나기 쉽습니다.</p>
-        <p class="evs" style="margin:0"><code class="ev">생년 천간 乙</code> <code class="ev">乙년 사화 · 천기 화록</code></p>
+        <p class="evs" style="margin:0"><code class="ev">명궁 주성 天機</code> <code class="ev">자미두수 14주성</code></p>
       </div>
-      <figcaption><span class="tagx">예시 카드</span>가상 인물 예시입니다. 실존 인물의 명식이 아닙니다. 생년 한 가지로 본 경향이며 개인 명반에 따라 달라집니다.</figcaption>
+      <figcaption><span class="tagx">예시 카드</span>가상 인물 예시입니다. 실존 인물의 명식이 아닙니다. 명궁 주성 한 가지로 본 경향이며 개인 명반에 따라 달라집니다.</figcaption>
     </figure>
+    <figure class="hero-card jj">
+      <div class="cf water">
+        <p class="cf-k"><span class="el-tag">水</span>일주 예시 · 임자일(壬子)</p>
+        <div class="cf-mid"><div class="ms" aria-label="임자 壬子"><span>壬</span><span>子</span></div></div>
+        <p class="cf-n">임자일</p>
+        <p class="cf-l">일간 壬(큰 물)이 일지 子(물)를 만나 같은 기운이 겹칩니다. 흐름이 크고 유연한 쪽으로 읽히기 쉬운 일주입니다.</p>
+        <p class="evs" style="margin:0"><code class="ev">일간 壬</code> <code class="ev">일지 子 · 지장간 癸</code></p>
+      </div>
+      <figcaption><span class="tagx">예시 카드</span>가상 예시입니다. 일주 한 가지로 본 경향이며 연·월·시와 개인 명식에 따라 달라집니다.</figcaption>
+    </figure>
+    </div>
+    </div>
   </div>
 </section>
 
 <!--@@HOME_A@@-->
 <!-- v3 모바일 전용 (PC에서는 숨김): 화록 별 10종 카드 넘김 + 추천 배너 -->
-<section class="m-only m-home" aria-labelledby="m-h-cards">
+<!-- 12-04 사용자 댓글: 14주성 별 카드·리포트 추천 배너가 뜬금없다 → 흐름에서 뺌(hidden만 지우면 복원) -->
+<section class="m-only m-home" aria-labelledby="m-h-cards" hidden>
   <div class="wrap">
-    <h2 class="m-sec-h" id="m-h-cards">14주성 별 카드 <a href="#star">내 화록 별 찾기<svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></a></h2>
+    <h2 class="m-sec-h" id="m-h-cards">14주성 별 카드</h2>
     <div class="mcs" id="m-mcs"></div>
     <a class="m-banner" href="#products">
       <span class="lab">추천</span>
@@ -727,11 +872,18 @@ footer{padding:26px 0 30px;font-size:13px}
 </section>
 
 <!-- 12-03 사용자: 홈에 한 달 일주표(만세력의 「월별 일주」와 같은 계산: (JDN+49) mod 60). 날짜를 누르면 만세력 그날로 이동 -->
-<section class="sec lt-cream mg-sec" id="month" aria-labelledby="h-month">
+<!-- 12-04 흐름 정리: 후킹(이달 일주·만세력 연결 카드)은 흐름 확정 전까지 숨김. 되살리려면 hidden만 지우면 됨 -->
+<section class="sec lt-cream mg-sec" id="month" aria-labelledby="h-month" hidden>
   <div class="wrap">
     <h2 id="h-month">이달 일주 한눈에</h2>
     <p class="sub" id="mg-sub">날짜를 누르면 만세력에서 그날을 볼 수 있습니다. 월주 기준(절기)은 만세력에서 확인합니다.</p>
+    <div class="hook">
+      <a class="hk" href="calendar/index.html"><b>오늘의 일진 바로 보기</b><span id="hk-today">누르면 만세력에서 오늘을 엽니다</span><i aria-hidden="true">→</i></a>
+      <a class="hk" href="calendar/index.html?install=1"><b>내 폰에 만세력 저장하기</b><span>홈 화면에 추가하면 앱처럼 바로 열립니다</span><i aria-hidden="true">→</i></a>
+    </div>
     <div class="mg" id="mg"></div>
+    <p style="margin:12px 0 0"><a class="btn btn-line" href="myeong/index.html">내 명식 보기 (생년월일시 입력)</a></p>
+    <p class="sub" style="margin:6px 0 0">입력값은 기기 밖으로 나가지 않습니다.</p>
   </div>
 </section>
 
@@ -742,8 +894,7 @@ footer{padding:26px 0 30px;font-size:13px}
     <p class="sub">아래 회색 칸은 실제 리포트에 들어가는 표기를 그대로 옮긴 것입니다.</p>
     <div class="feats">
       <article class="card">
-        <div class="fhead"><span class="ms" aria-hidden="true"><span>0</span><span>1</span></span><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span class="sr">01</span>
-          <h3>해석마다 근거를 적습니다</h3></div>
+        <div class="fhead"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>          <h3>해석마다 근거를 적습니다</h3></div>
         <div class="fbody">
           <p>각 해석 끝에 그 해석이 나온 글자(사주)와 궁·별(자미두수)을 칩으로 표기합니다. 근거를 지목할 수 없는 문장은 쓰지 않습니다.</p>
           <div class="frag">
@@ -754,8 +905,7 @@ footer{padding:26px 0 30px;font-size:13px}
         </div>
       </article>
       <article class="card">
-        <div class="fhead"><span class="ms" aria-hidden="true"><span>0</span><span>2</span></span><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">02</span>
-          <h3>두 체계가 겹칠 때 강하게 말합니다</h3></div>
+        <div class="fhead"><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg>          <h3>두 체계가 겹칠 때 강하게 말합니다</h3></div>
         <div class="fbody">
           <p>사주명리와 자미두수를 따로 읽은 뒤 서로 대조합니다. 같은 방향이면 강한 신호, 다른 방향이면 엇갈림, 한쪽에서만 보이면 참고 신호로 나눕니다.</p>
           <div class="frag">
@@ -769,8 +919,7 @@ footer{padding:26px 0 30px;font-size:13px}
         </div>
       </article>
       <article class="card">
-        <div class="fhead"><span class="ms" aria-hidden="true"><span>0</span><span>3</span></span><svg class="ic" aria-hidden="true"><use href="#i-range"/></svg><span class="sr">03</span>
-          <h3>단정하지 않고 가능성으로 말합니다</h3></div>
+        <div class="fhead"><svg class="ic" aria-hidden="true"><use href="#i-range"/></svg>          <h3>단정하지 않고 가능성으로 말합니다</h3></div>
         <div class="fbody">
           <p>날짜를 약속하거나 결과를 장담하지 않습니다. 경향과 구간으로 설명하고, 판단은 읽는 분께 남깁니다.</p>
           <div class="frag">
@@ -796,95 +945,6 @@ footer{padding:26px 0 30px;font-size:13px}
     </a>
   </div>
 </div>
-</div>
-
-<div class="scr" id="scr-star" data-screen="star">
-<!-- 화면: 내 별 -->
-<!-- 7. 내 화록 별 찾기 (잉크 다크, 미니 체험) -->
-<section class="sec dk" id="star" aria-labelledby="h-star">
-  <div class="wrap">
-    <h2 id="h-star">내 화록 별 찾기</h2>
-    <p class="sub">화록(化祿)은 자미두수에서 태어난 해의 천간에 따라 한 별에 붙는 변화로, 그 별의 기운이 순하게 흐르고 쓰임이 넓어지는 쪽을 뜻합니다.</p>
-    <div class="star">
-      <div class="card">
-        <h3>태어난 해로 찾기</h3>
-        <p>태어난 해를 넣으면 화록이 붙는 별과 한 줄 경향을 보여 드립니다. 입력하신 연도는 이 화면에서만 쓰고, 저장하거나 보내지 않습니다.</p>
-        <noscript><p class="hl-help">이 화면에서는 끝자리별 전체 표에서 태어난 해의 끝자리를 찾아보세요.</p></noscript>
-        <div class="hl-form" id="hl-form" role="group" aria-label="태어난 해로 화록 별 찾기">
-          <label for="hl-y">태어난 해
-            <input id="hl-y" type="text" inputmode="numeric" maxlength="4" placeholder="예: 1995" autocomplete="off" aria-describedby="hl-help">
-          </label>
-          <label for="hl-m">태어난 때
-            <select id="hl-m">
-              <option value="0">2월 5일 이후(대부분)</option>
-              <option value="1">1월 1일 ~ 2월 4일 무렵</option>
-            </select>
-          </label>
-          <button class="btn btn-primary" type="button" id="hl-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>별 찾기</button>
-        </div>
-        <p class="hl-help" id="hl-help">1월·2월 초 출생이면 한 해 앞 연도를 넣어 주세요(입춘 기준). '태어난 때'를 고르면 자동으로 보정합니다. 2월 3~5일 경계 출생은 리포트에서 앱 값으로 확인합니다.</p>
-        <div class="hl-out" id="hl-out" aria-live="polite" hidden>
-          <p class="o-err" hidden></p>
-          <div class="o-ok">
-            <div class="cf o-card metal">
-              <p class="cf-k o-meta"></p>
-              <div class="cf-mid"><div class="ms" aria-hidden="true"><span class="o-h1"></span><span class="o-h2"></span></div><svg class="em o-em" aria-hidden="true"><use href="#em-taeyang"/></svg></div>
-              <p class="cf-n o-star"></p>
-              <p class="o-line"></p>
-            </div>
-            <p class="o-fix">생년 한 가지로 본 경향이며 개인 명반에 따라 달라집니다.</p>
-            <p class="o-next">이 별이 내 명반의 어느 궁에 있는지, 어떤 별과 함께 있는지는 통합 리포트에서 봅니다. 먼저 기질부터 보시려면 무료 기질카드로 시작하세요.</p>
-            <div class="acts"><!-- 바꿀 위치: 무료 기질카드 폼 주소 (href) -->
-<a class="btn btn-paper" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free">무료 기질카드 신청</a><a class="btn btn-line" href="#products">리포트 통합 보기</a></div>
-          </div>
-        </div>
-      </div>
-      <div class="card">
-        <details id="hl-all" open>
-          <summary>끝자리별 전체 표</summary>
-          <table class="hl-tab" id="hl-tab">
-            <thead><tr><th scope="col">끝자리</th><th scope="col">생년 천간</th><th scope="col">화록 별</th><th scope="col">한 줄 경향</th></tr></thead>
-            <tbody>
-              <tr data-d="0" data-el="metal" data-eh="金" data-em="taeyang" data-hj="太陽"><td class="n">0</td><td class="g">庚</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-taeyang"/></svg>태양<span class="hj" lang="zh-Hant">太陽</span></td><td class="t">드러내고 베푸는 쪽에 힘이 실리기 쉬워, 앞에 나서서 일을 맡는 모습으로 드러나기 쉽습니다.</td></tr>
-              <tr data-d="1" data-el="metal" data-eh="金" data-em="geomun" data-hj="巨門"><td class="n">1</td><td class="g">辛</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-geomun"/></svg>거문<span class="hj" lang="zh-Hant">巨門</span></td><td class="t">말과 설명에 힘이 실리기 쉬워, 따져 보고 풀어 말하는 쪽으로 드러나기 쉽습니다.</td></tr>
-              <tr data-d="2" data-el="water" data-eh="水" data-em="cheonryang" data-hj="天梁"><td class="n">2</td><td class="g">壬</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-cheonryang"/></svg>천량<span class="hj" lang="zh-Hant">天梁</span></td><td class="t">돌보고 조언하는 쪽에 힘이 실리기 쉬워, 주변을 챙기고 기준을 세워 주는 쪽으로 드러나기 쉽습니다.</td></tr>
-              <tr data-d="3" data-el="water" data-eh="水" data-em="pagun" data-hj="破軍"><td class="n">3</td><td class="g">癸</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-pagun"/></svg>파군<span class="hj" lang="zh-Hant">破軍</span></td><td class="t">바꾸고 새로 여는 쪽에 힘이 실리기 쉬워, 익숙한 방식을 정리하고 다시 짜는 쪽으로 드러나기 쉽습니다.</td></tr>
-              <tr data-d="4" data-el="wood" data-eh="木" data-em="yeomjeong" data-hj="廉貞"><td class="n">4</td><td class="g">甲</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-yeomjeong"/></svg>염정<span class="hj" lang="zh-Hant">廉貞</span></td><td class="t">원칙과 집중에 힘이 실리기 쉬워, 맡은 일을 꼼꼼히 다듬고 관계를 정성껏 챙기는 쪽으로 드러나기 쉽습니다.</td></tr>
-              <tr data-d="5" data-el="wood" data-eh="木" data-em="cheongi" data-hj="天機"><td class="n">5</td><td class="g">乙</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-cheongi"/></svg>천기<span class="hj" lang="zh-Hant">天機</span></td><td class="t">생각과 기획에 힘이 실리기 쉬워, 상황을 읽고 방법을 바꿔 보는 쪽으로 드러나기 쉽습니다.</td></tr>
-              <tr data-d="6" data-el="fire" data-eh="火" data-em="cheondong" data-hj="天同"><td class="n">6</td><td class="g">丙</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-cheondong"/></svg>천동<span class="hj" lang="zh-Hant">天同</span></td><td class="t">편안함과 조화에 힘이 실리기 쉬워, 분위기를 부드럽게 만들고 여유를 찾는 쪽으로 드러나기 쉽습니다.</td></tr>
-              <tr data-d="7" data-el="fire" data-eh="火" data-em="taeeum" data-hj="太陰"><td class="n">7</td><td class="g">丁</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-taeeum"/></svg>태음<span class="hj" lang="zh-Hant">太陰</span></td><td class="t">차분히 모으고 가꾸는 쪽에 힘이 실리기 쉬워, 안쪽을 정돈하며 꾸준히 쌓는 쪽으로 드러나기 쉽습니다.</td></tr>
-              <tr data-d="8" data-el="earth" data-eh="土" data-em="tamrang" data-hj="貪狼"><td class="n">8</td><td class="g">戊</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-tamrang"/></svg>탐랑<span class="hj" lang="zh-Hant">貪狼</span></td><td class="t">관심과 교류에 힘이 실리기 쉬워, 여러 분야를 넓게 겪고 사람을 만나는 쪽으로 드러나기 쉽습니다.</td></tr>
-              <tr data-d="9" data-el="earth" data-eh="土" data-em="mugok" data-hj="武曲"><td class="n">9</td><td class="g">己</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-mugok"/></svg>무곡<span class="hj" lang="zh-Hant">武曲</span></td><td class="t">실행과 실무에 힘이 실리기 쉬워, 숫자와 결과를 직접 챙기며 일을 맺는 쪽으로 드러나기 쉽습니다.</td></tr>
-            </tbody>
-          </table>
-          <p class="hl-fixnote">모든 문장은 생년 한 가지로 본 경향이며 개인 명반에 따라 달라집니다. 화록은 유파 간 차이가 거의 없는 통설 사화표를 따랐고, 화권·화과·화기는 이 체험에 넣지 않았습니다.</p>
-        </details>
-      </div>
-    </div>
-<!--@@ST14@@-->
-    <!-- v3 모바일 전용: 14주성 엠블럼 (찾은 화록 별에 표시) -->
-    <div class="m-only st14">
-      <h3>14주성 엠블럼</h3>
-      <p>화록 별을 찾으면 그 별에 표시됩니다.</p>
-      <ul>
-        <li data-em="jami"><svg class="em" aria-hidden="true"><use href="#em-jami"/></svg>자미</li>
-        <li data-em="cheongi"><svg class="em" aria-hidden="true"><use href="#em-cheongi"/></svg>천기</li>
-        <li data-em="taeyang"><svg class="em" aria-hidden="true"><use href="#em-taeyang"/></svg>태양</li>
-        <li data-em="mugok"><svg class="em" aria-hidden="true"><use href="#em-mugok"/></svg>무곡</li>
-        <li data-em="cheondong"><svg class="em" aria-hidden="true"><use href="#em-cheondong"/></svg>천동</li>
-        <li data-em="yeomjeong"><svg class="em" aria-hidden="true"><use href="#em-yeomjeong"/></svg>염정</li>
-        <li data-em="cheonbu"><svg class="em" aria-hidden="true"><use href="#em-cheonbu"/></svg>천부</li>
-        <li data-em="taeeum"><svg class="em" aria-hidden="true"><use href="#em-taeeum"/></svg>태음</li>
-        <li data-em="tamrang"><svg class="em" aria-hidden="true"><use href="#em-tamrang"/></svg>탐랑</li>
-        <li data-em="geomun"><svg class="em" aria-hidden="true"><use href="#em-geomun"/></svg>거문</li>
-        <li data-em="cheonsang"><svg class="em" aria-hidden="true"><use href="#em-cheonsang"/></svg>천상</li>
-        <li data-em="cheonryang"><svg class="em" aria-hidden="true"><use href="#em-cheonryang"/></svg>천량</li>
-        <li data-em="chilsal"><svg class="em" aria-hidden="true"><use href="#em-chilsal"/></svg>칠살</li>
-        <li data-em="pagun"><svg class="em" aria-hidden="true"><use href="#em-pagun"/></svg>파군</li>
-      </ul>
-    </div>
-  </div>
-</section>
 </div>
 
 <div class="scr" id="scr-sample" data-screen="sample">
@@ -957,7 +1017,7 @@ footer{padding:26px 0 30px;font-size:13px}
 <div class="sec-top dk">
   <div class="wrap">
     <h2 id="h-products">상품과 가격</h2>
-    <p class="sub">리포트는 개인 맞춤 종합 풀이를 PDF로 전달하고, 상담은 일대일로 진행합니다. 카드의 '포함 Step 보기'를 누르면 들어가는 내용이 펼쳐집니다.</p>
+    <p class="sub">리포트는 개인 맞춤 종합 풀이를 PDF로 전달하고, 상담은 일대일로 진행합니다. 카드의 '포함 Step 보기'를 누르면 들어가는 내용이 창으로 열립니다.</p>
   </div>
 </div>
 <div class="prod-body">
@@ -985,7 +1045,7 @@ footer{padding:26px 0 30px;font-size:13px}
           </ol>
         </details>
         <!-- 바꿀 위치: 무료 기질카드 폼 주소 (href) -->
-<a class="btn btn-ink" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free">신청하기</a>
+<a class="btn btn-ink" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">신청하기</a>
       </article>
       <article class="card prod">
         <h3>리포트 기본</h3>
@@ -1020,11 +1080,7 @@ footer{padding:26px 0 30px;font-size:13px}
         </ul>
         <details>
           <summary>포함 Step 보기</summary>
-          <ol>
-            <li><b>Step 1~5</b> 사주로 본 기질·힘·보완</li>
-            <li><b>Step 6~10</b> 자미두수 선천 본질 / 핵심궁 / 12궁 / 궁 사이의 인과 / 10년·1년 흐름</li>
-            <li><b>Step 11~14</b> 커리어 흐름 / 재물 구조 / 10년 단위 흐름 / 생활 처방, 교차 신호 표기</li>
-          </ol>
+          <div class="ph-list"><h4>사주로 본 큰 틀 · Step 1~5</h4><ol><li><b>Step 1 본질과 환경</b><span>어떤 기질로, 어떤 계절과 온도에서 태어났나</span></li><li><b>Step 2 무기와 에너지</b><span>어떤 무기를 가졌고, 힘은 얼마나 센가</span></li><li><b>Step 3 수호와 특수 조건</b><span>무엇이 비어 있고, 어려울 때 어떤 도움이 오나</span></li><li><b>Step 4 지지의 변화</b><span>숨은 자원은 무엇이고, 언제 흔들리고 바뀌나</span></li><li><b>Step 5 살리는 기운과 피할 기운</b><span>어떤 기운이 나를 살리고, 어떤 기운을 피해야 하나</span></li></ol><h4>자미두수로 본 세부 · Step 6~10</h4><ol><li><b>Step 6 선천 본질</b><span>평생의 주제는 무엇이고, 강점과 약점은 어디에 있나</span></li><li><b>Step 7 핵심궁</b><span>겉모습과 본성, 속마음, 후반생은 어떻게 다른가</span></li><li><b>Step 8 12궁 스캔</b><span>재물·직업·집·부모·관계는 어떻게 놓여 있나</span></li><li><b>Step 9 인과 구조</b><span>어느 궁이 어느 궁을 움직이나</span></li><li><b>Step 10 미시 타이밍</b><span>10년, 1년 단위로 록과 기가 어디에 떨어지나</span></li></ol><h4>사주·자미두수로 본 흐름 · Step 11~14</h4><ol><li><b>Step 11 커리어 흐름</b><span>어떤 방식으로 일할 때 힘이 나고, 지금과 다음 10년의 일 과제는 무엇인가</span></li><li><b>Step 12 재물 구조</b><span>돈은 어떻게 벌고, 모으고, 어디서 새기 쉬운가</span></li><li><b>Step 13 대운·대한 흐름</b><span>10년마다 어떤 주제가 오나(사주 대운과 자미 대한 함께)</span></li><li><b>Step 14 업상·물상대체와 생활처방</b><span>넘치고 모자란 기운을 무엇으로 쓰나</span></li></ol><p class="ph-n">각 Step 끝에 근거 글자·궁·별을 칩으로 적고, 두 체계가 겹치는지(강한 신호·엇갈림·참고 신호)를 표기합니다.</p></div>
         </details>
         <!-- 바꿀 위치: 유료 접수 폼 주소 (href) -->
 <span class="btn btn-wait" aria-disabled="true">신청 준비 중</span>
@@ -1070,7 +1126,7 @@ footer{padding:26px 0 30px;font-size:13px}
         <span class="btn btn-wait" aria-disabled="true">준비 중</span>
       </article>
     </div>
-    <p class="after">유료 리포트 신청은 준비 중입니다. 궁금한 점은 <a href="https://pf.kakao.com/_teYvX/chat" data-link="kakao">카카오톡 채널</a>로 문의해 주세요.</p>
+    <p class="after">유료 리포트 신청은 준비 중입니다. 궁금한 점은 <a href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널</a>로 문의해 주세요.</p>
     <p class="after">연간운 리포트(29,000원)와 주제형 리포트(39,000원)는 리포트를 구매하신 분께 따로 안내합니다.</p>
   </div>
 </div>
@@ -1085,7 +1141,7 @@ footer{padding:26px 0 30px;font-size:13px}
     <h2 id="h-process">진행 방식</h2>
     <p class="sub">신청부터 전달까지 네 단계입니다.</p>
     <ol class="steps">
-      <li class="card"><div class="s-h"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg><div><span class="n">01</span><h3>신청</h3></div></div><p>신청서(구글폼)에 생년월일, 태어난 시각, 궁금한 점 1~2개 등을 적어 주세요. 실명은 받지 않습니다.</p></li>
+      <li class="card"><div class="s-h"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg><div><span class="n">01</span><h3>신청</h3></div></div><p>신청서(구글폼)에 생년월일, 태어난 시각, 궁금한 점 1~2개 등을 적어 주세요. 실명은 받지 않습니다. 시각은 주민등록(호적)에 적힌 시각이 아니라 실제로 태어난 시각을 적어 주세요.</p></li>
       <li class="card"><div class="s-h"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><div><span class="n">02</span><h3>명식 확인</h3></div></div><p>신청서의 생년월일시로 만세력 앱과 자미두수 앱에서 명식·명반을 뽑아 확인합니다. 리포트는 이렇게 확인한 값으로만 씁니다. 날짜나 시각이 애매하면 작성 전에 먼저 여쭙겠습니다.</p></li>
       <li class="card"><div class="s-h"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><div><span class="n">03</span><h3>작성과 사람 검수</h3></div></div><p>근거를 붙여 작성한 뒤, 보내기 전에 사람이 근거·문장·표를 한 번 더 확인합니다.</p></li>
       <li class="card"><div class="s-h"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><div><span class="n">04</span><h3>PDF 전달</h3></div></div><p>카카오톡 채널 대화방으로 PDF를 보내 드립니다. 상담 상품은 이때 상담 시간을 정합니다.</p></li>
@@ -1111,18 +1167,21 @@ footer{padding:26px 0 30px;font-size:13px}
       </ul>
       <div class="actions">
         <!-- 바꿀 위치: 무료 기질카드 폼 주소 (href) -->
-        <a class="btn btn-primary" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free">무료 기질카드 신청서 열기</a>
+        <a class="btn btn-primary" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">무료 기질카드 신청서 열기</a>
         <!-- 바꿀 위치: 유료 접수 폼 주소 (href) -->
         <span class="btn btn-wait" aria-disabled="true">유료 리포트 신청 준비 중</span>
         <!-- 바꿀 위치: 카카오톡 채널 주소 (href) -->
-        <a class="btn btn-line" href="https://pf.kakao.com/_teYvX/chat" data-link="kakao">카카오톡 채널로 문의</a>
+        <a class="btn btn-line" href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의</a>
       </div>
       <p class="small">입력하신 정보는 리포트 작성과 전달에만 씁니다.</p>
     </div>
     <!-- SNS 주소: 브랜딩/SNS_계정_261125.md -->
     <div class="card more" aria-labelledby="h-more">
       <p class="mh"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg><strong id="h-more">사주·자미두수 이야기 더 보기</strong></p>
-      <p>사주 여덟 글자를 하나씩 읽는 「여덟글자」, 자미두수 14주성을 다루는 「명궁의 큰 별」을 블로그·인스타그램·스레드에 연재하고 있습니다. 길신·흉신, 길성·흉성 이야기도 이어서 올립니다.</p>
+      <p>리포트를 신청하기 전에 읽어 볼 수 있는 연재입니다. 어려운 용어를 카드 한 장씩으로 풀어 쓰고, 리포트에 쓰는 표기와 같은 방식(근거 글자·별을 함께 적기)으로 설명합니다.</p>
+      <dl class="story"><dt>여덟글자</dt><dd>사주 여덟 글자(년·월·일·시의 천간과 지지)를 한 글자씩 읽습니다.</dd><dt>명궁의 큰 별</dt><dd>자미두수 14주성이 명궁에 앉았을 때의 기질을 한 별씩 다룹니다.</dd><dt>길신·흉신, 길성·흉성</dt><dd>명식과 명반에 붙는 길한 별·살을 이어서 올립니다.</dd></dl>
+      <p style="margin:6px 0 10px"><button class="btn btn-ink" type="button" id="series-btn">연재 목차 전체 보기 (5개 연재 · 61회)</button></p>
+      <p class="small">연재는 풀이의 예시이며 개인 명식에 대한 판단이 아닙니다. 블로그·인스타그램·스레드에서 보실 수 있습니다.</p>
       <div class="actions sns"><a class="btn btn-line" href="https://blog.naver.com/unseenline" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-blog"/></svg>블로그</a><a class="btn btn-line" href="https://www.instagram.com/unseenline.kr/" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg>인스타그램</a><a class="btn btn-line" href="https://www.threads.com/@unseenline.kr" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-at"/></svg>스레드</a><a class="btn btn-line" href="https://pf.kakao.com/_teYvX" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널</a></div>
     </div>
   </div>
@@ -1136,7 +1195,7 @@ footer{padding:26px 0 30px;font-size:13px}
     <div class="faq">
       <details>
         <summary><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>태어난 시각을 모르는데 신청할 수 있나요?</summary>
-        <div class="a"><p>유료 리포트는 신청할 수 있습니다. 사주는 시주(태어난 시각의 기둥)를 빼고 읽고, 뺀 부분은 리포트에 적어 둡니다. 자미두수는 태어난 시각으로 명반이 정해지므로 시각을 모르시면 통합 리포트의 범위가 줄어듭니다. 신청 전에 문의해 주시면 맞는 상품을 안내해 드립니다.</p><p>무료 기질카드는 명궁의 주성이 태어난 시각으로 정해지기 때문에 시각을 모르시면 만들기 어렵습니다. 대신 생년월일만으로 받는 일주풍경 카드를 준비 중입니다. 준비되면 홈페이지와 카카오톡 채널에서 안내해 드립니다.</p></div>
+        <div class="a"><p>유료 리포트는 신청할 수 있습니다. 사주는 시주(태어난 시각의 기둥)를 빼고 읽고, 뺀 부분은 리포트에 적어 둡니다. 자미두수는 태어난 시각으로 명반이 정해지므로 시각을 모르시면 통합 리포트의 범위가 줄어듭니다. 신청 전에 문의해 주시면 맞는 상품을 안내해 드립니다.</p><p>무료 기질카드는 명궁의 주성이 태어난 시각으로 정해지기 때문에 시각을 모르시면 만들기 어렵습니다. 대신 생년월일만으로 받는 일주풍경 카드를 준비 중입니다. 준비되면 홈페이지와 카카오톡 채널에서 안내해 드립니다.</p><p>시각을 아시는 경우에는 주민등록상 시각이 아닌 실제 태어난 시각을 적어 주세요. 출생증명서·산모수첩 기록이나 가족에게 들은 시각이 있으면 그것이 우선입니다.</p></div>
       </details>
       <details>
         <summary><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>음력 생일만 알아도 되나요?</summary>
@@ -1167,6 +1226,99 @@ footer{padding:26px 0 30px;font-size:13px}
 </section>
 
 <!-- 8. 하단 (잉크 다크) -->
+
+</div>
+
+<div class="scr" id="scr-star" data-screen="star" hidden> <!-- 12-05 사용자: 내 화록 별 찾기·내 별 탭을 일단 뺌(hidden만 지우고 탭 2개를 되살리면 복원) -->
+<!-- 화면: 내 별 -->
+<!-- 7. 내 화록 별 찾기 (잉크 다크, 미니 체험) -->
+<section class="sec dk" id="star" aria-labelledby="h-star">
+  <div class="wrap">
+    <h2 id="h-star">내 화록 별 찾기</h2>
+    <p class="sub">화록(化祿)은 자미두수에서 태어난 해의 천간에 따라 한 별에 붙는 변화로, 그 별의 기운이 순하게 흐르고 쓰임이 넓어지는 쪽을 뜻합니다.</p>
+    <div class="star">
+      <div class="card">
+        <h3>태어난 해로 찾기</h3>
+        <p>태어난 해를 넣으면 화록이 붙는 별과 한 줄 경향을 보여 드립니다. 입력하신 연도는 이 화면에서만 쓰고, 저장하거나 보내지 않습니다.</p>
+        <noscript><p class="hl-help">이 화면에서는 끝자리별 전체 표에서 태어난 해의 끝자리를 찾아보세요.</p></noscript>
+        <div class="hl-form" id="hl-form" role="group" aria-label="태어난 해로 화록 별 찾기">
+          <label for="hl-y">태어난 해
+            <input id="hl-y" type="text" inputmode="numeric" maxlength="4" placeholder="예: 1995" autocomplete="off" aria-describedby="hl-help">
+          </label>
+          <label for="hl-m">태어난 때
+            <select id="hl-m">
+              <option value="0">2월 5일 이후(대부분)</option>
+              <option value="1">1월 1일 ~ 2월 4일 무렵</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" type="button" id="hl-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>별 찾기</button>
+        </div>
+        <p class="hl-help" id="hl-help">1월·2월 초 출생이면 한 해 앞 연도를 넣어 주세요(입춘 기준). '태어난 때'를 고르면 자동으로 보정합니다. 2월 3~5일 경계 출생은 리포트에서 앱 값으로 확인합니다.</p>
+        <div class="hl-out" id="hl-out" aria-live="polite" hidden>
+          <p class="o-err" hidden></p>
+          <div class="o-ok">
+            <div class="cf o-card metal">
+              <p class="cf-k o-meta"></p>
+              <div class="cf-mid"><div class="ms" aria-hidden="true"><span class="o-h1"></span><span class="o-h2"></span></div><svg class="em o-em" aria-hidden="true"><use href="#em-taeyang"/></svg></div>
+              <p class="cf-n o-star"></p>
+              <p class="o-line"></p>
+            </div>
+            <p class="o-fix">생년 한 가지로 본 경향이며 개인 명반에 따라 달라집니다.</p>
+            <p class="o-next">이 별이 내 명반의 어느 궁에 있는지, 어떤 별과 함께 있는지는 통합 리포트에서 봅니다. 먼저 기질부터 보시려면 무료 기질카드로 시작하세요.</p>
+            <div class="acts"><!-- 바꿀 위치: 무료 기질카드 폼 주소 (href) -->
+<a class="btn btn-paper" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">무료 기질카드 신청</a><a class="btn btn-line" href="#products">리포트 통합 보기</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <details id="hl-all" open>
+          <summary>끝자리별 전체 표</summary>
+          <table class="hl-tab" id="hl-tab">
+            <thead><tr><th scope="col">끝자리</th><th scope="col">생년 천간</th><th scope="col">화록 별</th><th scope="col">한 줄 경향</th></tr></thead>
+            <tbody>
+              <tr data-d="0" data-el="metal" data-eh="金" data-em="taeyang" data-hj="太陽"><td class="n">0</td><td class="g">庚</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-taeyang"/></svg>태양<span class="hj" lang="zh-Hant">太陽</span></td><td class="t">드러내고 베푸는 쪽에 힘이 실리기 쉬워, 앞에 나서서 일을 맡는 모습으로 드러나기 쉽습니다.</td></tr>
+              <tr data-d="1" data-el="metal" data-eh="金" data-em="geomun" data-hj="巨門"><td class="n">1</td><td class="g">辛</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-geomun"/></svg>거문<span class="hj" lang="zh-Hant">巨門</span></td><td class="t">말과 설명에 힘이 실리기 쉬워, 따져 보고 풀어 말하는 쪽으로 드러나기 쉽습니다.</td></tr>
+              <tr data-d="2" data-el="water" data-eh="水" data-em="cheonryang" data-hj="天梁"><td class="n">2</td><td class="g">壬</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-cheonryang"/></svg>천량<span class="hj" lang="zh-Hant">天梁</span></td><td class="t">돌보고 조언하는 쪽에 힘이 실리기 쉬워, 주변을 챙기고 기준을 세워 주는 쪽으로 드러나기 쉽습니다.</td></tr>
+              <tr data-d="3" data-el="water" data-eh="水" data-em="pagun" data-hj="破軍"><td class="n">3</td><td class="g">癸</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-pagun"/></svg>파군<span class="hj" lang="zh-Hant">破軍</span></td><td class="t">바꾸고 새로 여는 쪽에 힘이 실리기 쉬워, 익숙한 방식을 정리하고 다시 짜는 쪽으로 드러나기 쉽습니다.</td></tr>
+              <tr data-d="4" data-el="wood" data-eh="木" data-em="yeomjeong" data-hj="廉貞"><td class="n">4</td><td class="g">甲</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-yeomjeong"/></svg>염정<span class="hj" lang="zh-Hant">廉貞</span></td><td class="t">원칙과 집중에 힘이 실리기 쉬워, 맡은 일을 꼼꼼히 다듬고 관계를 정성껏 챙기는 쪽으로 드러나기 쉽습니다.</td></tr>
+              <tr data-d="5" data-el="wood" data-eh="木" data-em="cheongi" data-hj="天機"><td class="n">5</td><td class="g">乙</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-cheongi"/></svg>천기<span class="hj" lang="zh-Hant">天機</span></td><td class="t">생각과 기획에 힘이 실리기 쉬워, 상황을 읽고 방법을 바꿔 보는 쪽으로 드러나기 쉽습니다.</td></tr>
+              <tr data-d="6" data-el="fire" data-eh="火" data-em="cheondong" data-hj="天同"><td class="n">6</td><td class="g">丙</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-cheondong"/></svg>천동<span class="hj" lang="zh-Hant">天同</span></td><td class="t">편안함과 조화에 힘이 실리기 쉬워, 분위기를 부드럽게 만들고 여유를 찾는 쪽으로 드러나기 쉽습니다.</td></tr>
+              <tr data-d="7" data-el="fire" data-eh="火" data-em="taeeum" data-hj="太陰"><td class="n">7</td><td class="g">丁</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-taeeum"/></svg>태음<span class="hj" lang="zh-Hant">太陰</span></td><td class="t">차분히 모으고 가꾸는 쪽에 힘이 실리기 쉬워, 안쪽을 정돈하며 꾸준히 쌓는 쪽으로 드러나기 쉽습니다.</td></tr>
+              <tr data-d="8" data-el="earth" data-eh="土" data-em="tamrang" data-hj="貪狼"><td class="n">8</td><td class="g">戊</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-tamrang"/></svg>탐랑<span class="hj" lang="zh-Hant">貪狼</span></td><td class="t">관심과 교류에 힘이 실리기 쉬워, 여러 분야를 넓게 겪고 사람을 만나는 쪽으로 드러나기 쉽습니다.</td></tr>
+              <tr data-d="9" data-el="earth" data-eh="土" data-em="mugok" data-hj="武曲"><td class="n">9</td><td class="g">己</td><td class="s"><svg class="em" aria-hidden="true"><use href="#em-mugok"/></svg>무곡<span class="hj" lang="zh-Hant">武曲</span></td><td class="t">실행과 실무에 힘이 실리기 쉬워, 숫자와 결과를 직접 챙기며 일을 맺는 쪽으로 드러나기 쉽습니다.</td></tr>
+            </tbody>
+          </table>
+          <p class="hl-fixnote">모든 문장은 생년 한 가지로 본 경향이며 개인 명반에 따라 달라집니다. 화록은 유파 간 차이가 거의 없는 통설 사화표를 따랐고, 화권·화과·화기는 이 체험에 넣지 않았습니다.</p>
+        </details>
+      </div>
+    </div>
+<!--@@ST14@@-->
+    <!-- v3 모바일 전용: 14주성 엠블럼 (찾은 화록 별에 표시) -->
+    <div class="m-only st14">
+      <h3>14주성 엠블럼</h3>
+      <p>화록 별을 찾으면 그 별에 표시됩니다.</p>
+      <ul>
+        <li data-em="jami"><svg class="em" aria-hidden="true"><use href="#em-jami"/></svg>자미</li>
+        <li data-em="cheongi"><svg class="em" aria-hidden="true"><use href="#em-cheongi"/></svg>천기</li>
+        <li data-em="taeyang"><svg class="em" aria-hidden="true"><use href="#em-taeyang"/></svg>태양</li>
+        <li data-em="mugok"><svg class="em" aria-hidden="true"><use href="#em-mugok"/></svg>무곡</li>
+        <li data-em="cheondong"><svg class="em" aria-hidden="true"><use href="#em-cheondong"/></svg>천동</li>
+        <li data-em="yeomjeong"><svg class="em" aria-hidden="true"><use href="#em-yeomjeong"/></svg>염정</li>
+        <li data-em="cheonbu"><svg class="em" aria-hidden="true"><use href="#em-cheonbu"/></svg>천부</li>
+        <li data-em="taeeum"><svg class="em" aria-hidden="true"><use href="#em-taeeum"/></svg>태음</li>
+        <li data-em="tamrang"><svg class="em" aria-hidden="true"><use href="#em-tamrang"/></svg>탐랑</li>
+        <li data-em="geomun"><svg class="em" aria-hidden="true"><use href="#em-geomun"/></svg>거문</li>
+        <li data-em="cheonsang"><svg class="em" aria-hidden="true"><use href="#em-cheonsang"/></svg>천상</li>
+        <li data-em="cheonryang"><svg class="em" aria-hidden="true"><use href="#em-cheonryang"/></svg>천량</li>
+        <li data-em="chilsal"><svg class="em" aria-hidden="true"><use href="#em-chilsal"/></svg>칠살</li>
+        <li data-em="pagun"><svg class="em" aria-hidden="true"><use href="#em-pagun"/></svg>파군</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+
 <footer class="dk" role="contentinfo">
   <div class="wrap foot">
     <div class="foot-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 283.50 182.34" role="img" aria-label="UNLN 언씬라인 (Unseen Line) 보이지 않는 운명의 선을 읽습니다."><title>언씬라인 UNLN</title><rect x="44" y="44" width="256" height="113.13" fill="none" stroke="#3d3b36"/><line x1="108" y1="44" x2="108" y2="157.13" stroke="#3d3b36" stroke-width="1"/><line x1="172" y1="44" x2="172" y2="157.13" stroke="#3d3b36" stroke-width="1"/><line x1="236" y1="44" x2="236" y2="157.13" stroke="#3d3b36" stroke-width="1"/><line x1="44" y1="100.56" x2="300" y2="100.56" stroke="#8a877d" stroke-width="1"/><clipPath id="ft2t"><rect x="-9999" y="-9999" width="99999" height="10096.79"/></clipPath><clipPath id="ft2b"><rect x="-9999" y="103.34" width="99999" height="99999"/></clipPath><path clip-path="url(#ft2t)" fill="#f3f1ec" d="M87.60 72.28L87.60 108.06C87.60 114.55 83.07 119.31 75.96 119.31C68.93 119.31 64.32 114.55 64.32 108.06L64.32 72.28L52.60 72.28L52.60 109C52.60 121.42 61.90 129.63 75.96 129.63C90.02 129.63 99.40 121.42 99.40 109L99.40 72.28Z M163.59 72.28L151.95 72.28L151.95 108.22L151.41 108.22L126.72 72.28L116.41 72.28L116.41 128.84L128.13 128.84L128.13 92.91L128.59 92.91L153.44 128.84L163.59 128.84Z M183.45 128.84L224.55 128.84L224.55 119.16L195.17 119.16L195.17 72.28L183.45 72.28Z M291.59 72.28L279.95 72.28L279.95 108.22L279.41 108.22L254.72 72.28L244.41 72.28L244.41 128.84L256.13 128.84L256.13 92.91L256.59 92.91L281.44 128.84L291.59 128.84Z"/><path clip-path="url(#ft2b)" fill="#f3f1ec" d="M87.60 72.28L87.60 108.06C87.60 114.55 83.07 119.31 75.96 119.31C68.93 119.31 64.32 114.55 64.32 108.06L64.32 72.28L52.60 72.28L52.60 109C52.60 121.42 61.90 129.63 75.96 129.63C90.02 129.63 99.40 121.42 99.40 109L99.40 72.28Z M163.59 72.28L151.95 72.28L151.95 108.22L151.41 108.22L126.72 72.28L116.41 72.28L116.41 128.84L128.13 128.84L128.13 92.91L128.59 92.91L153.44 128.84L163.59 128.84Z M183.45 128.84L224.55 128.84L224.55 119.16L195.17 119.16L195.17 72.28L183.45 72.28Z M291.59 72.28L279.95 72.28L279.95 108.22L279.41 108.22L254.72 72.28L244.41 72.28L244.41 128.84L256.13 128.84L256.13 92.91L256.59 92.91L281.44 128.84L291.59 128.84Z"/><rect x="309" y="118.34" width="10.5" height="10.5" fill="#f36458"/><path fill="#f3f1ec" d="M57.82 172.02L55.76 172.02L55.76 176.51L52.78 176.51C52.40 174.45 50.62 173.06 48.43 173.06C45.91 173.06 44 174.80 44 177.27C44 179.74 45.91 181.50 48.43 181.50C50.57 181.50 52.30 180.17 52.74 178.20L55.76 178.20L55.76 184.30L57.82 184.30ZM58.25 186.77L48.88 186.77L48.88 183.06L46.82 183.06L46.82 188.44L58.25 188.44ZM48.43 174.86C49.81 174.86 50.85 175.79 50.87 177.27C50.85 178.76 49.81 179.72 48.43 179.72C47.02 179.72 45.97 178.76 45.97 177.27C45.97 175.79 47.02 174.86 48.43 174.86Z M74.83 172.00L72.77 172.00L72.77 184.27L74.83 184.27ZM75.18 186.77L65.35 186.77L65.35 183.06L63.27 183.06L63.27 188.44L75.18 188.44ZM64.83 174.90L64.83 173.15L62.88 173.15L62.88 174.90C62.86 176.81 62.30 179.07 60.34 180.26L61.49 181.74C62.67 181.02 63.41 179.86 63.84 178.53C64.23 179.90 64.94 181.14 66.16 181.91C67.35 181.16 68.05 179.94 68.45 178.57C68.87 179.90 69.62 181.03 70.82 181.74L71.95 180.26C69.99 179.11 69.39 176.94 69.41 174.90L69.41 173.15L67.46 173.15L67.46 174.90C67.46 176.37 67.20 178.14 66.16 179.46C65.07 178.13 64.81 176.32 64.83 174.90Z M90.52 172.00L88.47 172.00L88.47 188.79L90.52 188.79L90.52 180.17L93.09 180.17L93.09 178.44L90.52 178.44ZM85.77 173.47L78.05 173.47L78.05 175.14L83.71 175.14L83.71 178.14L78.08 178.14L78.08 184.84L79.46 184.84C82.50 184.84 84.80 184.73 87.38 184.27L87.19 182.60C84.85 183.01 82.78 183.12 80.13 183.14L80.13 179.80L85.77 179.80Z M108.15 172.02L106.07 172.02L106.07 184.14L108.15 184.14ZM108.62 186.77L99.13 186.77L99.13 182.91L97.06 182.91L97.06 188.44L108.62 188.44ZM99.00 173.12C96.44 173.12 94.48 174.88 94.48 177.31C94.48 179.80 96.44 181.52 99.00 181.52C101.55 181.52 103.51 179.80 103.51 177.31C103.51 174.88 101.55 173.12 99.00 173.12ZM99.00 174.92C100.40 174.92 101.49 175.86 101.49 177.31C101.49 178.79 100.40 179.72 99.00 179.72C97.58 179.72 96.48 178.79 96.50 177.31C96.48 175.86 97.58 174.92 99.00 174.92Z"/><path fill="#f3f1ec" d="M115.62 183.08C115.63 185.85 116.38 188.15 117.72 190.11L118.84 190.11C117.84 188.66 116.92 185.69 116.92 183.08C116.92 180.47 117.84 177.52 118.84 176.07L117.72 176.07C116.38 178.01 115.63 180.31 115.62 183.08Z M127.66 176.52L127.66 183.43C127.66 184.97 126.61 186.08 124.85 186.08C123.10 186.08 122.04 184.97 122.04 183.43L122.04 176.52L120.72 176.52L120.72 183.54C120.72 185.72 122.34 187.32 124.85 187.32C127.35 187.32 128.98 185.72 128.98 183.54L128.98 176.52Z M132.57 182.35C132.57 180.97 133.42 180.20 134.58 180.20C135.71 180.20 136.38 180.93 136.38 182.16L136.38 187.13L137.64 187.13L137.64 182.07C137.64 180.05 136.57 179.07 134.96 179.07C133.74 179.07 133.01 179.61 132.63 180.42L132.53 180.42L132.53 179.17L131.31 179.17L131.31 187.13L132.57 187.13Z M144.23 181.24L145.47 181.24C145.30 179.95 144.26 179.07 142.62 179.07C140.87 179.07 139.68 180.05 139.68 181.41C139.68 182.47 140.41 183.23 141.80 183.55L143.00 183.83C143.91 184.03 144.31 184.42 144.31 184.97C144.31 185.72 143.59 186.19 142.46 186.19C141.47 186.19 140.89 185.82 140.75 185.04L139.43 185.04C139.63 186.50 140.70 187.29 142.49 187.29C144.48 187.29 145.61 186.28 145.61 184.90C145.61 183.79 144.91 183.08 143.49 182.75L142.30 182.45C141.36 182.23 140.94 181.87 140.94 181.34C140.94 180.67 141.64 180.14 142.62 180.14C143.56 180.14 144.06 180.58 144.23 181.24Z M150.74 187.29C152.38 187.29 153.55 186.47 153.94 185.26L152.59 185.26C152.29 185.76 151.69 186.17 150.74 186.17C149.32 186.17 148.34 185.25 148.28 183.57L154.05 183.57L154.05 183.04C154.05 180.09 152.29 179.07 150.62 179.07C148.46 179.07 147.02 180.77 147.02 183.21C147.02 185.66 148.44 187.29 150.74 187.29ZM148.30 182.50C148.37 181.27 149.25 180.18 150.62 180.18C151.93 180.18 152.78 181.16 152.78 182.50Z M159.18 187.29C160.82 187.29 162.00 186.47 162.38 185.26L161.03 185.26C160.74 185.76 160.14 186.17 159.18 186.17C157.76 186.17 156.78 185.25 156.72 183.57L162.49 183.57L162.49 183.04C162.49 180.09 160.74 179.07 159.07 179.07C156.90 179.07 155.46 180.77 155.46 183.21C155.46 185.66 156.88 187.29 159.18 187.29ZM156.74 182.50C156.81 181.27 157.69 180.18 159.07 180.18C160.37 180.18 161.22 181.16 161.22 182.50Z M165.54 182.35C165.54 180.97 166.39 180.20 167.55 180.20C168.68 180.20 169.35 180.93 169.35 182.16L169.35 187.13L170.61 187.13L170.61 182.07C170.61 180.05 169.54 179.07 167.93 179.07C166.72 179.07 165.98 179.61 165.60 180.42L165.50 180.42L165.50 179.17L164.28 179.17L164.28 187.13L165.54 187.13Z  M176.86 187.13L184.04 187.13L184.04 185.95L178.18 185.95L178.18 176.52L176.86 176.52Z M185.78 187.13L187.04 187.13L187.04 179.17L185.78 179.17ZM186.41 177.85C186.90 177.85 187.31 177.49 187.31 177.02C187.31 176.55 186.90 176.18 186.41 176.18C185.93 176.18 185.53 176.55 185.53 177.02C185.53 177.49 185.93 177.85 186.41 177.85Z M190.46 182.35C190.46 180.97 191.31 180.20 192.47 180.20C193.60 180.20 194.27 180.93 194.27 182.16L194.27 187.13L195.53 187.13L195.53 182.07C195.53 180.05 194.46 179.07 192.85 179.07C191.63 179.07 190.90 179.61 190.52 180.42L190.42 180.42L190.42 179.17L189.20 179.17L189.20 187.13L190.46 187.13Z M201.04 187.29C202.68 187.29 203.85 186.47 204.23 185.26L202.89 185.26C202.59 185.76 201.99 186.17 201.04 186.17C199.62 186.17 198.64 185.25 198.58 183.57L204.35 183.57L204.35 183.04C204.35 180.09 202.59 179.07 200.92 179.07C198.75 179.07 197.32 180.77 197.32 183.21C197.32 185.66 198.74 187.29 201.04 187.29ZM198.59 182.50C198.67 181.27 199.55 180.18 200.92 180.18C202.23 180.18 203.08 181.16 203.08 182.50Z M208.91 183.08C208.90 180.31 208.15 178.01 206.80 176.07L205.69 176.07C206.68 177.52 207.61 180.47 207.61 183.08C207.61 185.69 206.68 188.66 205.69 190.11L206.80 190.11C208.15 188.15 208.90 185.85 208.91 183.08Z"/></svg></div>
@@ -1182,7 +1334,7 @@ footer{padding:26px 0 30px;font-size:13px}
         <dd>사업자 등록 후 표기합니다. 자세한 내용은 <a href="guide.html#s6">이용안내</a>를 참고해 주세요.</dd>
         <dt>문의</dt>
         <!-- 바꿀 위치: 카카오톡 채널 주소 (href) -->
-        <dd><a href="https://pf.kakao.com/_teYvX/chat" data-link="kakao">카카오톡 채널로 문의하기</a></dd>
+        <dd><a href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의하기</a></dd>
         <dt>사주·자미두수 이야기</dt>
         <dd class="sns-l"><a href="https://blog.naver.com/unseenline" target="_blank" rel="noopener noreferrer">블로그</a><a href="https://www.instagram.com/unseenline.kr/" target="_blank" rel="noopener noreferrer">인스타그램</a><a href="https://www.threads.com/@unseenline.kr" target="_blank" rel="noopener noreferrer">스레드</a><a href="https://pf.kakao.com/_teYvX" target="_blank" rel="noopener noreferrer">카카오톡 채널</a></dd>
       </dl>
@@ -1190,8 +1342,6 @@ footer{padding:26px 0 30px;font-size:13px}
     </div>
   </div>
 </footer>
-</div>
-
 </main>
 </div>
 
@@ -1200,8 +1350,6 @@ footer{padding:26px 0 30px;font-size:13px}
 <!-- v3 모바일 탭 바 (PC·스크립트 없음에서는 숨김) -->
 <nav class="tabbar" role="tablist" aria-label="화면">
   <a role="tab" id="tab-home" href="#home" aria-controls="scr-home" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>홈</a>
-  <a role="tab" id="tab-star" href="#star" aria-controls="scr-star" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg>내 별</a>
-  <a class="tb-cal" href="calendar/"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>만세력</a>
   <a role="tab" id="tab-sample" href="#sample" aria-controls="scr-sample" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>샘플</a>
   <a role="tab" id="tab-products" href="#products" aria-controls="scr-products" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>상품</a>
   <a role="tab" id="tab-apply" href="#apply" aria-controls="scr-apply" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>신청·문의</a>
@@ -1396,7 +1544,7 @@ document.querySelectorAll("a[data-link]").forEach(a => {
   const $ = (s, c = d) => c.querySelector(s), $$ = (s, c = d) => [...c.querySelectorAll(s)];
   const mq = matchMedia("(max-width: 767px)");
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const deck = $("#deck"), track = $("#top"), scrs = $$(".scr", track), tabs = $$(".tabbar a[role=tab]");
+  const deck = $("#deck"), track = $("#top"), scrs = $$(".scr:not([hidden])", track), tabs = $$(".tabbar a[role=tab]");
   const topBar = $(".top"), pFill = $(".prog i"), pDot = $(".prog b");
   const KEYS = scrs.map(s => s.dataset.screen); /* home star sample products apply (화면 순서) */
   const ROUTE = { "": "home", top: "home", home: "home", about: "home", products: "products", sample: "sample", star: "star", apply: "apply", process: "apply", faq: "apply", "신청": "apply" };
@@ -1410,39 +1558,35 @@ document.querySelectorAll("a[data-link]").forEach(a => {
     const el = k ? d.getElementById(k) : null, s = el && el.closest(".scr");
     return s ? s.dataset.screen : null;
   };
-  const scrollIn = (scr, el) => { scr.scrollTop = Math.max(0, el.getBoundingClientRect().top - scr.getBoundingClientRect().top + scr.scrollTop - 8); };
-
-  /* 지금 화면의 스크롤 진행 = 상단 바 아래 운명의 선 */
+  /* 세로로 이어지는 한 페이지. 탭 바 = 그 화면으로 이동 + 지금 보는 화면 표시 */
+  const barH = () => topBar.getBoundingClientRect().bottom;
+  const yOf = el => Math.max(0, el.getBoundingClientRect().top + scrollY - barH() - 8);
   const prog = () => {
     tk = false;
     if (!on) return;
-    const s = scrs[cur], m = Math.max(1, s.scrollHeight - s.clientHeight), p = Math.min(1, Math.max(0, s.scrollTop / m));
+    const m = Math.max(1, root.scrollHeight - innerHeight), p = Math.min(1, Math.max(0, scrollY / m));
     pFill.style.transform = "scaleX(" + p.toFixed(4) + ")";
     pDot.style.transform = "translateX(" + (p * Math.max(0, topBar.clientWidth - 7)).toFixed(1) + "px)";
   };
-  scrs.forEach(s => s.addEventListener("scroll", () => { if (!tk) { tk = true; requestAnimationFrame(prog); } }, { passive: true }));
-
   const setActive = i => {
-    scrs.forEach((s, k) => { const a = k === i; s.inert = !a; if (a) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true"); });
     tabs.forEach((t, k) => { const a = k === i; t.classList.toggle("on", a); t.setAttribute("aria-selected", String(a)); t.tabIndex = a ? 0 : -1; });
   };
+  const spy = () => {
+    if (!on) return;
+    const line = barH() + innerHeight * 0.35; let i = 0;
+    scrs.forEach((sc, k) => { if (sc.getBoundingClientRect().top <= line) i = k; });
+    if (i !== cur) { cur = i; setActive(i); }
+    if (!tk) { tk = true; requestAnimationFrame(prog); }
+  };
+  addEventListener("scroll", spy, { passive: true });
 
-  /* 화면 보이기. anim=false면 즉시(처음 열 때·움직임 줄이기) */
   const show = (key, o = {}) => {
-    const i = Math.max(0, KEYS.indexOf(key)), same = i === cur, quick = o.anim === false || RM;
-    if (quick) track.classList.add("drag");
-    track.style.setProperty("--i", i);
-    if (quick) { void track.offsetWidth; track.classList.remove("drag"); }
+    const i = Math.max(0, KEYS.indexOf(key)), quick = o.anim === false || RM;
     cur = i; setActive(i);
-    const scr = scrs[i];
-    if (o.target) scrollIn(scr, o.target);
-    else if (o.toTop && same) scr.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" });
-    else if (o.resetTop) scr.scrollTop = 0;
-    /* 스크롤 등장: 넘어오는 화면의 첫 화면분은 미끄러지는 동안 함께 나타나게(세로 위치만 본다) */
-    const y0 = scr.getBoundingClientRect().top, hh = scr.clientHeight;
-    $$(".rv:not(.in)", scr).forEach(el => { const r = el.getBoundingClientRect(); if (r.top - y0 < hh && r.bottom - y0 > 0) el.classList.add("in"); });
+    const y = o.target ? yOf(o.target) : (i === 0 ? 0 : yOf(scrs[i]));
+    scrollTo({ top: y, behavior: quick ? "auto" : "smooth" });
     prog();
-    if (o.focus) { const h = $(HEAD[key]); if (h) setTimeout(() => h.focus({ preventScroll: true }), quick ? 0 : 320); }
+    if (o.focus) { const h = $(HEAD[key]); if (h) setTimeout(() => h.focus({ preventScroll: true }), quick ? 0 : 450); }
   };
   const go = (hashOut, key, o) => {
     if (keyOf(location.hash) !== hashOut) history.pushState(null, "", "#" + hashOut);
@@ -1490,7 +1634,7 @@ document.querySelectorAll("a[data-link]").forEach(a => {
   };
   deck.addEventListener("touchstart", e => {
     sx = null;
-    if (!on || e.touches.length !== 1) return;
+    return; /* 세로 이어보기: 좌우 화면 넘김 안 씀 */ if (e.touches.length !== 1) return;
     const t = e.touches[0];
     if (t.clientX < 16 || t.clientX > innerWidth - 16 || e.target.closest("input,select,textarea") || hScroll(e.target)) return;
     sx = t.clientX; sy = t.clientY; dx = 0; mode = 0; W = deck.clientWidth; t1 = e.timeStamp;
@@ -1652,7 +1796,197 @@ function draw(){
  document.getElementById('mg-n').onclick=function(){m++;if(m>12){m=1;y++}draw()};
 }
 draw();
+var ht=document.getElementById('hk-today');if(ht){var q=((jdn(ty,tm,td)+49)%60+60)%60;ht.textContent='오늘 '+SK[q%10]+BK[q%12]+'일('+S[q%10]+B[q%12]+') · 누르면 만세력에서 열립니다'}
 }catch(e){var s=document.getElementById('month');if(s)s.hidden=true}})();
+</script>
+<div class="sheet-bg" id="sheet-bg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" aria-hidden="true"><header><h3 id="sheet-t"></h3><button class="x" type="button" id="sheet-x" aria-label="닫기">×</button></header><div class="sb" id="sheet-b"></div></div>
+<script>
+/* 12-05: 예시 카드 슬라이드 탭, 포함 Step 시트(페이지가 길어지지 않게), FAQ 하나만 펼침 */
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var hc=$('#hc'),tabs=$$('.hc-tabs button');
+  if(hc){
+    tabs.forEach(function(b){b.addEventListener('click',function(){hc.scrollTo({left:+b.dataset.i*hc.clientWidth,behavior:'smooth'})})});
+    hc.addEventListener('scroll',function(){var i=Math.round(hc.scrollLeft/Math.max(1,hc.clientWidth));tabs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)})},{passive:true});
+  }
+  var sh=$('#sheet'),bg=$('#sheet-bg'),last=null;
+  function close(){sh.classList.remove('open');bg.classList.remove('open');sh.setAttribute('aria-hidden','true');if(last)last.focus()}
+  function open(t,html,from){$('#sheet-t').textContent=t;$('#sheet-b').innerHTML=html;sh.classList.add('open');bg.classList.add('open');sh.setAttribute('aria-hidden','false');last=from;$('#sheet-x').focus()}
+  $('#sheet-x').addEventListener('click',close);bg.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classList.contains('open'))close()});
+  $$('.prod details').forEach(function(d){var s=$('summary',d);s.addEventListener('click',function(e){e.preventDefault();var t=$('h3',d.closest('.prod')).childNodes[0].textContent.trim();open(t+' · 포함 Step',$('.ph-list,ol',d).outerHTML,s)})});
+  var sb=$('#series-btn');if(sb)sb.addEventListener('click',function(){open('사주·자미두수 이야기 연재 목차',"<p class=\"ph-n\" style=\"margin-top:0\">제목과 순서는 연재 준비 중 바뀔 수 있습니다.</p><h4>여덟 글자 읽는 법 · 13회</h4><ol><li><b>01 사주팔자란</b></li><li><b>02 천간과 지지</b></li><li><b>03 네 기둥은 언제 바뀌나요</b></li><li><b>04 일간, 나를 나타내는 한 글자</b></li><li><b>05 월지, 계절과 힘 읽기</b></li><li><b>06 다섯 기운의 관계와 개수</b></li><li><b>07 십성 ① 관계에 붙는 열 가지 이름</b></li><li><b>08 십성 ② 다섯 묶음으로 읽기</b></li><li><b>09 합·충·형·해·파</b></li><li><b>10 지장간, 지지 속에 든 글자</b></li><li><b>11 공망과 해공</b></li><li><b>12 대운과 세운</b></li><li><b>13 용신·기신</b></li></ol><h4>일주 읽는 법(가제) · 14회</h4><ol><li><b>01 일주란 무엇일까요</b></li><li><b>02 일지가 정하는 것</b></li><li><b>03 왜 60갑자일까요</b></li><li><b>04 갑 일간의 여섯 일주</b></li><li><b>05 을 일간의 여섯 일주</b></li><li><b>06 병 일간의 여섯 일주</b></li><li><b>07 정 일간의 여섯 일주</b></li><li><b>08 무 일간의 여섯 일주</b></li><li><b>09 기 일간의 여섯 일주</b></li><li><b>10 경 일간의 여섯 일주</b></li><li><b>11 신 일간의 여섯 일주</b></li><li><b>12 임 일간의 여섯 일주</b></li><li><b>13 계 일간의 여섯 일주</b></li><li><b>14 같은 일주인데 왜 다를까요</b></li></ol><h4>신살 읽는 법 · 9회</h4><ol><li><b>01 입문: 신살을 왜 해석할까요</b></li><li><b>02 귀인: 천을·천덕·월덕</b></li><li><b>03 강한 기운: 양인·비인·백호·괴강</b></li><li><b>04 12신살이란 무엇일까요</b></li><li><b>05 12신살 ① 도움 되는 쪽</b></li><li><b>06 12신살 ② 중간: 움직임</b></li><li><b>07 12신살 ③ 중간: 드러남과 갈무리</b></li><li><b>08 12신살 ④ 주의할 쪽</b></li><li><b>09 맺음: 신살로 읽는 순서</b></li></ol><h4>명궁의 큰 별 · 16회</h4><ol><li><b>01 입문: 내 명궁에는 어떤 별이 있을까요</b></li><li><b>02 자미 紫微</b></li><li><b>03 천기 天機</b></li><li><b>04 태양 太陽</b></li><li><b>05 무곡 武曲</b></li><li><b>06 천동 天同</b></li><li><b>07 염정 廉貞</b></li><li><b>08 천부 天府</b></li><li><b>09 태음 太陰</b></li><li><b>10 탐랑 貪狼</b></li><li><b>11 거문 巨門</b></li><li><b>12 천상 天相</b></li><li><b>13 천량 天梁</b></li><li><b>14 칠살 七殺</b></li><li><b>15 파군 破軍</b></li><li><b>16 맺음: 별이 둘이거나, 없을 때</b></li></ol><h4>명궁의 작은 별 · 9회</h4><ol><li><b>01 입문: 주성 곁에 앉는 작은 별</b></li><li><b>02 좌보·우필</b></li><li><b>03 문창·문곡</b></li><li><b>04 천괴·천월</b></li><li><b>05 녹존·천마</b></li><li><b>06 경양·타라</b></li><li><b>07 화성·영성</b></li><li><b>08 지공·지겁</b></li><li><b>09 맺음: 작은 별이 여러 개이거나 없을 때</b></li></ol>",sb)});
+  $$('#faq details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)$$('#faq details').forEach(function(o){if(o!==d)o.open=false})})});
+})();
+</script>
+<script>
+/* 12-06 v7 후보: 내 일주 찾기. 아래 @@CALC 블록과 맛보기 데이터는 시안_v2 내일주찾기.html에서 그대로 옮김(검증: 시안_v2 _빌드 verify_b.js 표본).
+   입력값은 저장(localStorage·쿠키)·전송(fetch·form 전송)·주소(URL) 어디에도 넣지 않는다. 저장 이미지는 이 브라우저에서 그려 내려받는다 */
+var JF_ILJU=[
+  {"no":1,"ko":"갑자","hz":"甲子","el":"木","type":["배운 것을 곧장 펼쳐 보는","물가의 큰 나무 같은 사람"],"kw":["흡수력","자신감","첫걸음"]},
+  {"no":2,"ko":"을축","hz":"乙丑","el":"木","type":["말없이 계획을 세워 버티는","언 땅의 풀 같은 사람"],"kw":["인내","신념","신중함"]},
+  {"no":3,"ko":"병인","hz":"丙寅","el":"火","type":["밝은 포부로 하루를 여는","새벽 해 같은 사람"],"kw":["포부","친화력","배움"]},
+  {"no":4,"ko":"정묘","hz":"丁卯","el":"火","type":["남다른 상상을 조용히 키우는","봄날 촛불 같은 사람"],"kw":["상상력","감수성","예의"]},
+  {"no":5,"ko":"무진","hz":"戊辰","el":"土","type":["품이 크고 배짱이 두둑한","늦봄의 큰 산 같은 사람"],"kw":["배포","의리","카리스마"]},
+  {"no":6,"ko":"기사","hz":"己巳","el":"土","type":["부드러운 겉에 영민함을 감춘","볕 드는 밭 같은 사람"],"kw":["기획력","눈치","실속"]},
+  {"no":7,"ko":"경오","hz":"庚午","el":"金","type":["명예를 걸고 정면으로 나서는","한낮에 달군 쇠 같은 사람"],"kw":["결단","체면","책임감"]},
+  {"no":8,"ko":"신미","hz":"辛未","el":"金","type":["한눈에 핵심을 꿰뚫어 보는","모래 속 보석 같은 사람"],"kw":["통찰력","차분함","자존심"]},
+  {"no":9,"ko":"임신","hz":"壬申","el":"水","type":["배움이 샘솟듯 끊이지 않는","가을 강 같은 사람"],"kw":["지식","총명함","실속"]},
+  {"no":10,"ko":"계유","hz":"癸酉","el":"水","type":["맑은 머리로 깊이 파고드는","가을 이슬 같은 사람"],"kw":["집중력","탐구심","기억력"]},
+  {"no":11,"ko":"갑술","hz":"甲戌","el":"木","type":["일을 넓게 벌여 알차게 거두는","언덕 위 큰 나무 같은 사람"],"kw":["활동력","처세","책임감"]},
+  {"no":12,"ko":"을해","hz":"乙亥","el":"木","type":["깊이 묻고 오래 곱씹는","물을 머금은 풀 같은 사람"],"kw":["탐구심","분별력","감수성"]},
+  {"no":13,"ko":"병자","hz":"丙子","el":"火","type":["어둠 속에서도 원칙을 지키는","밤하늘에 남은 빛 같은 사람"],"kw":["원칙","창의력","솔직함"]},
+  {"no":14,"ko":"정축","hz":"丁丑","el":"火","type":["고요하다가 승부처에서 불붙는","얼음 밑 불씨 같은 사람"],"kw":["기획력","집중력","침착함"]},
+  {"no":15,"ko":"무인","hz":"戊寅","el":"土","type":["두려움 없이 맨 앞에 서는","새싹 돋는 산 같은 사람"],"kw":["용기","명예","책임감"]},
+  {"no":16,"ko":"기묘","hz":"己卯","el":"土","type":["사이를 잇고 갈등을 고르는","봄 들판 같은 사람"],"kw":["조율","일머리","적응력"]},
+  {"no":17,"ko":"경진","hz":"庚辰","el":"金","type":["불의를 보면 참지 않는","봄비 맞은 바위 같은 사람"],"kw":["강단","재치","의협심"]},
+  {"no":18,"ko":"신사","hz":"辛巳","el":"金","type":["흐트러짐 없이 예를 갖추는","볕에 닦인 보석 같은 사람"],"kw":["예의","직관력","책임감"]},
+  {"no":19,"ko":"임오","hz":"壬午","el":"水","type":["흐름을 읽고 시원하게 올라타는","한여름 바다 같은 사람"],"kw":["순발력","감수성","기획력"]},
+  {"no":20,"ko":"계미","hz":"癸未","el":"水","type":["남의 짐까지 묵묵히 지는","늦여름 단비 같은 사람"],"kw":["책임감","헌신","근면함"]},
+  {"no":21,"ko":"갑신","hz":"甲申","el":"木","type":["시험 앞에서 더 단단해지는","가을바람 맞는 나무 같은 사람"],"kw":["결단력","독립심","강단"]},
+  {"no":22,"ko":"을유","hz":"乙酉","el":"木","type":["여려 보여도 속은 날이 선","가을 들꽃 같은 사람"],"kw":["외유내강","감각","책임감"]},
+  {"no":23,"ko":"병술","hz":"丙戌","el":"火","type":["속은 뜨겁고 겉은 순박한","늦가을 노을 같은 사람"],"kw":["열정","순수함","분투"]},
+  {"no":24,"ko":"정해","hz":"丁亥","el":"火","type":["드러내지 않아도 곁을 밝히는","겨울밤 등불 같은 사람"],"kw":["단정함","신의","섬세함"]},
+  {"no":25,"ko":"무자","hz":"戊子","el":"土","type":["느리지만 묵직하게 믿음을 주는","겨울 산 같은 사람"],"kw":["우직함","신중함","안정감"]},
+  {"no":26,"ko":"기축","hz":"己丑","el":"土","type":["한번 정하면 묵묵히 끝을 보는","겨울을 견디는 밭 같은 사람"],"kw":["끈기","솜씨","속정"]},
+  {"no":27,"ko":"경인","hz":"庚寅","el":"金","type":["새 땅을 대범하게 일구는","봄 들녘의 쟁기 같은 사람"],"kw":["대범함","활동력","눈치"]},
+  {"no":28,"ko":"신묘","hz":"辛卯","el":"金","type":["작은 아름다움을 놓치지 않는","봄꽃 위 서리 같은 사람"],"kw":["섬세함","알뜰함","미감"]},
+  {"no":29,"ko":"임진","hz":"壬辰","el":"水","type":["힘을 모았다 한 번에 쏟는","봄비 모인 호수 같은 사람"],"kw":["추진력","자신감","눈치"]},
+  {"no":30,"ko":"계사","hz":"癸巳","el":"水","type":["명석하게 실리를 가늠하는","햇살 속 안개 같은 사람"],"kw":["명석함","협상","당당함"]},
+  {"no":31,"ko":"갑오","hz":"甲午","el":"木","type":["재치 있는 말로 눈길을 끄는","한여름 숲 같은 사람"],"kw":["표현력","언변","창의"]},
+  {"no":32,"ko":"을미","hz":"乙未","el":"木","type":["웃으며 끝까지 해내는","마른 땅의 들풀 같은 사람"],"kw":["생활력","이해심","집념"]},
+  {"no":33,"ko":"병신","hz":"丙申","el":"火","type":["어디서든 금세 어울리는","가을 오후 해 같은 사람"],"kw":["사교성","임기응변","부지런함"]},
+  {"no":34,"ko":"정유","hz":"丁酉","el":"火","type":["고운 것을 알아보는 눈이 밝은","금을 비추는 불빛 같은 사람"],"kw":["미적 감각","현실감","매력"]},
+  {"no":35,"ko":"무술","hz":"戊戌","el":"土","type":["어떤 바람에도 물러서지 않는","가을 산마루 같은 사람"],"kw":["뚝심","자존심","주관"]},
+  {"no":36,"ko":"기해","hz":"己亥","el":"土","type":["작은 일까지 살뜰히 챙기는","촉촉한 텃밭 같은 사람"],"kw":["자상함","눈썰미","직감"]},
+  {"no":37,"ko":"경자","hz":"庚子","el":"金","type":["차갑게 따지고 맑게 말하는","담금질한 쇠 같은 사람"],"kw":["논리력","관찰력","말솜씨"]},
+  {"no":38,"ko":"신축","hz":"辛丑","el":"金","type":["조용히 지혜를 갈고닦는","언 땅 속 원석 같은 사람"],"kw":["기획력","끈기","섬세함"]},
+  {"no":39,"ko":"임인","hz":"壬寅","el":"水","type":["아낌없이 베풀어 사람을 키우는","새봄 강물 같은 사람"],"kw":["베풂","친화력","처세"]},
+  {"no":40,"ko":"계묘","hz":"癸卯","el":"水","type":["가는 곳마다 싹을 틔우는","봄비 같은 사람"],"kw":["다정함","손재주","낙천성"]},
+  {"no":41,"ko":"갑진","hz":"甲辰","el":"木","type":["조용히 있다가 크게 밀어붙이는","뿌리 깊은 나무 같은 사람"],"kw":["추진력","뒤끝 없음","인정"]},
+  {"no":42,"ko":"을사","hz":"乙巳","el":"木","type":["볕을 받아 재주를 활짝 펴는","초여름 꽃 같은 사람"],"kw":["표현력","다재다능","정성"]},
+  {"no":43,"ko":"병오","hz":"丙午","el":"火","type":["숨김없이 뜨겁게 타오르는","한낮의 해 같은 사람"],"kw":["화통함","추진력","자존감"]},
+  {"no":44,"ko":"정미","hz":"丁未","el":"火","type":["익힌 솜씨를 실전에서 살리는","식지 않는 숯불 같은 사람"],"kw":["끈기","현장감","인정"]},
+  {"no":45,"ko":"무신","hz":"戊申","el":"土","type":["묵직한 겉 안에 솜씨를 감춘","광맥 품은 산 같은 사람"],"kw":["재주","실리","중후함"]},
+  {"no":46,"ko":"기유","hz":"己酉","el":"土","type":["섬세한 손끝으로 결실을 빚는","가을걷이 밭 같은 사람"],"kw":["감수성","손재주","배움"]},
+  {"no":47,"ko":"경술","hz":"庚戌","el":"金","type":["노련한 지혜로 앞장서는","노을 앞 바위 같은 사람"],"kw":["리더십","용기","노련함"]},
+  {"no":48,"ko":"신해","hz":"辛亥","el":"金","type":["말과 글이 맑게 빛나는","물에 씻긴 구슬 같은 사람"],"kw":["언어 감각","이해력","완벽주의"]},
+  {"no":49,"ko":"임자","hz":"壬子","el":"水","type":["겉은 잔잔하고 속은 거센","겨울 바다 같은 사람"],"kw":["배포","승부욕","지구력"]},
+  {"no":50,"ko":"계축","hz":"癸丑","el":"水","type":["찬 바람에도 뜻을 꺾지 않는","언 땅 위 겨울비 같은 사람"],"kw":["집념","강인함","공정함"]},
+  {"no":51,"ko":"갑인","hz":"甲寅","el":"木","type":["누구에게도 기대지 않고 서는","봄 새벽 큰 나무 같은 사람"],"kw":["독립심","배짱","통솔력"]},
+  {"no":52,"ko":"을묘","hz":"乙卯","el":"木","type":["여린 듯 질기게 뻗어 가는","들을 덮는 봄풀 같은 사람"],"kw":["생명력","자립","성실"]},
+  {"no":53,"ko":"병진","hz":"丙辰","el":"火","type":["너그럽게 베풀며 오래 잇는","늦봄 햇살 같은 사람"],"kw":["친화력","베풂","끈기"]},
+  {"no":54,"ko":"정사","hz":"丁巳","el":"火","type":["스스로 빛을 지켜 내는","초여름 횃불 같은 사람"],"kw":["자존감","호탕함","직감"]},
+  {"no":55,"ko":"무오","hz":"戊午","el":"土","type":["뜨거운 뚝심으로 밀고 가는","한여름 큰 산 같은 사람"],"kw":["뱃심","정열","지구력"]},
+  {"no":56,"ko":"기미","hz":"己未","el":"土","type":["차곡차곡 다져 제 몫을 키우는","여름 논 같은 사람"],"kw":["착실함","인내","모범"]},
+  {"no":57,"ko":"경신","hz":"庚申","el":"金","type":["맺고 끊는 데 망설임 없는","초가을 바위 같은 사람"],"kw":["결단력","뚝심","주관"]},
+  {"no":58,"ko":"신유","hz":"辛酉","el":"金","type":["옳고 그름을 칼같이 가르는","가을 서리 같은 사람"],"kw":["정확함","원칙","자립"]},
+  {"no":59,"ko":"임술","hz":"壬戌","el":"水","type":["누구의 고삐도 받지 않는","산을 가르는 강 같은 사람"],"kw":["자유","카리스마","판단력"]},
+  {"no":60,"ko":"계해","hz":"癸亥","el":"水","type":["부드럽게 스미되 속이 깊은","겨울 밤비 같은 사람"],"kw":["지혜","독립심","변화"]}
+];
+// @@CALC-START 일진 계산: 양력 날짜 → 율리우스일(JDN, 그레고리력) → 60갑자 번호(0 = 甲子)
+// 한국 서머타임 날짜(벽시계 23시대가 서머타임인 날, 양 끝 포함). [시작 YYYYMMDD, 끝 YYYYMMDD, 시계 오프셋(분)]. 출처: 엔진 time.js resolveBirth(IANA Asia/Seoul) 스캔
+var DST=[[19480601,19480911,600],[19490403,19490909,600],[19500401,19500908,600],[19510506,19510907,600],[19550505,19550908,570],[19560520,19560929,570],[19570505,19570921,570],[19580504,19580920,570],[19590503,19590919,570],[19600501,19600917,570],[19870510,19871010,600],[19880508,19881008,600]];
+function inDst(y, m, d) {
+  var k = y * 10000 + m * 100 + d;
+  for (var i = 0; i < DST.length; i++) if (k >= DST[i][0] && k <= DST[i][1]) return true;
+  return false;
+}
+function jdnOf(y, m, d) {
+  var a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
+  return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+}
+function iljuIndex(y, m, d, late) {
+  // 23시 이후 = 다음 날 일주(야자시 미적용). 단 서머타임 기간이면 표준시로 22시대라 같은 날
+  var j = jdnOf(y, m, d) + (late && !inDst(y, m, d) ? 1 : 0);
+  return ((j + 49) % 60 + 60) % 60;
+}
+// @@CALC-END
+(function(){
+  var d=document,box=d.getElementById('jf');if(!box)return;box.hidden=false;
+  var f=d.getElementById('jf-f'),err=d.getElementById('jf-err'),out=d.getElementById('jf-out'),cur=null;
+  var EL={'木':'var(--wood-d)','火':'var(--fire-d)','土':'var(--earth-d)','金':'var(--metal-d)','水':'var(--water-d)'};
+  var ELC={'木':'#7fb08a','火':'#e08a52','土':'#c9ad62','金':'#b3b0a8','水':'#8fa9c6'};
+  function $(id){return d.getElementById(id);}
+  function num(id){var v=$(id).value.replace(/\s/g,'');return /^\d+$/.test(v)?parseInt(v,10):NaN;}
+  function fail(msg){err.textContent=msg;err.hidden=false;out.hidden=true;cur=null;}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var y=num('jf-y'),m=num('jf-m'),dd=num('jf-d'),late=$('jf-late').checked;
+    if(isNaN(y)||isNaN(m)||isNaN(dd)){fail('년·월·일을 숫자로 넣어 주세요.');return;}
+    if(y<1900||y>2100){fail('1900년부터 2100년 사이의 날짜를 넣어 주세요.');return;}
+    var dim=new Date(Date.UTC(y,m,0)).getUTCDate();
+    if(m<1||m>12||dd<1||dd>dim){fail(y+'년 '+m+'월에는 '+dd+'일이 없습니다. 날짜를 확인해 주세요.');return;}
+    var r=JF_ILJU[iljuIndex(y,m,dd,late)];cur=r;
+    err.hidden=true;
+    $('jf-k').textContent='나의 일주 · '+r.no+' / 60';
+    $('jf-h1').textContent=r.hz.charAt(0);$('jf-h2').textContent=r.hz.charAt(1);
+    var nm=$('jf-name');nm.textContent='';
+    var tg=d.createElement('span');tg.className='el-tag';tg.style.setProperty('--el',EL[r.el]);tg.textContent=r.el;tg.title='일간 오행';
+    nm.appendChild(tg);nm.appendChild(d.createTextNode(r.ko+'일주'));
+    var tn=$('jf-tn');tn.textContent='';tn.appendChild(d.createTextNode(r.type[0]));tn.appendChild(d.createElement('br'));tn.appendChild(d.createTextNode(r.type[1]));
+    var kw=$('jf-kw');kw.textContent='';r.kw.forEach(function(k){var li=d.createElement('li');li.textContent=k;kw.appendChild(li);});
+    var dst=late&&inDst(y,m,dd);$('jf-dst').hidden=!dst;$('jf-std').hidden=!(y>=1954&&y<=1961);
+    $('jf-day').textContent=dst?(y+'년 '+m+'월 '+dd+'일 23시 이후 출생입니다.'):late?(y+'년 '+m+'월 '+dd+'일 23시 이후 출생이라 다음 날 일주로 봤습니다.'):(y+'년 '+m+'월 '+dd+'일에 태어난 날의 일주입니다.');
+    out.hidden=false;
+  });
+  /* 저장 이미지(1080×1350): 일주·맛보기·워드마크·주소만. 생년월일·시각은 넣지 않는다 */
+  var SANS='Pretendard,"Pretendard Variable","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif',SERIF='"Noto Serif KR","Noto Serif CJK KR",Batang,serif';
+  function wordmark(){
+    return new Promise(function(ok){
+      var src=d.querySelector('.top .brand svg')||d.querySelector('.brand svg');if(!src||!window.XMLSerializer){ok(null);return;}
+      var c=src.cloneNode(true),vb=(c.getAttribute('viewBox')||'0 0 242 61').split(/[\s,]+/).map(Number);
+      c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',String(vb[2]*2));c.setAttribute('height',String(vb[3]*2));
+      var u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml'})),im=new Image();
+      im.onload=function(){ok(im);setTimeout(function(){URL.revokeObjectURL(u);},0);};im.onerror=function(){URL.revokeObjectURL(u);ok(null);};im.src=u;
+    });
+  }
+  function fonts(r){
+    if(!d.fonts||!d.fonts.load)return Promise.resolve();
+    var p=Promise.all([d.fonts.load('800 52px '+SANS,r.type.join('')+r.ko+'일주맛보기'),d.fonts.load('600 150px '+SERIF,r.hz+r.el)]).catch(function(){});
+    return Promise.race([p,new Promise(function(ok){setTimeout(ok,1500);})]);
+  }
+  function rr(x,c,y,w,h,rad){x.beginPath();x.moveTo(c+rad,y);x.arcTo(c+w,y,c+w,y+h,rad);x.arcTo(c+w,y+h,c,y+h,rad);x.arcTo(c,y+h,c,y,rad);x.arcTo(c,y,c+w,y,rad);x.closePath();}
+  function fit(x,t,font,px,max){var s=px;do{x.font=font.replace('#',s);if(x.measureText(t).width<=max)break;s-=2;}while(s>20);return s;}
+  function draw(r,wm){
+    var W=1080,H=1350,cv=d.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
+    x.fillStyle='#1c1b19';x.fillRect(0,0,W,H);
+    x.textBaseline='alphabetic';x.textAlign='left';
+    x.fillStyle='#c9c6be';x.font='700 34px '+SANS;x.fillText('나의 일주 · '+r.no+' / 60',80,140);
+    var C=210,X0=80,Y0=190;x.strokeStyle='#4a4842';x.lineWidth=2;x.strokeRect(X0,Y0,C*2,C);
+    x.beginPath();x.moveTo(X0+C,Y0);x.lineTo(X0+C,Y0+C);x.stroke();
+    x.fillStyle='#8a877d';x.fillRect(X0,Y0+C/2,C*2+60,2);x.fillStyle='#f36458';x.fillRect(X0+C*2+36,Y0+C-24,24,24);
+    x.fillStyle='#f3f1ec';x.font='600 156px '+SERIF;x.textAlign='center';x.textBaseline='middle';
+    x.fillText(r.hz.charAt(0),X0+C/2,Y0+C/2+8);x.fillText(r.hz.charAt(1),X0+C*1.5,Y0+C/2+8);
+    x.textAlign='left';x.textBaseline='alphabetic';
+    var ty=Y0+C+120;rr(x,80,ty-50,64,64,12);x.fillStyle=ELC[r.el]||'#b3b0a8';x.fill();
+    x.fillStyle='#1c1b19';x.font='700 40px '+SERIF;x.textAlign='center';x.fillText(r.el,112,ty-4);x.textAlign='left';
+    x.fillStyle='#f3f1ec';x.font='800 64px '+SANS;x.fillText(r.ko+'일주',164,ty);
+    var bx=80,by=ty+60,bw=W-160,bh=400;rr(x,bx,by,bw,bh,24);x.fillStyle='#33322d';x.fill();
+    x.fillStyle='#f36458';x.fillRect(bx,by+24,6,bh-48);
+    x.fillStyle='#c9c6be';x.font='700 30px '+SANS;x.fillText('일주 맛보기',bx+48,by+72);
+    x.fillStyle='#f3f1ec';var fs=Math.min(fit(x,r.type[0],'800 #px '+SANS,52,bw-96),fit(x,r.type[1],'800 #px '+SANS,52,bw-96));x.font='800 '+fs+'px '+SANS;
+    x.fillText(r.type[0],bx+48,by+150);x.fillText(r.type[1],bx+48,by+150+fs*1.35);
+    var cx=bx+48,cy=by+bh-112;x.font='700 34px '+SANS;
+    r.kw.forEach(function(k){var w=x.measureText(k).width+52;rr(x,cx,cy,w,62,31);x.strokeStyle='#6a685f';x.lineWidth=2;x.stroke();x.fillStyle='#f3f1ec';x.fillText(k,cx+26,cy+43);cx+=w+14;});
+    x.fillStyle='#c9c6be';x.font='500 26px '+SANS;
+    x.fillText('사주명리 이론에 따른 일주 풀이이며 미래를 단정하지 않습니다.',80,by+bh+70);
+    x.fillText('일주는 태어난 날 하나로 본 것이라 사람 전체를 뜻하지 않습니다.',80,by+bh+110);
+    x.fillStyle='#46443e';x.fillRect(80,H-150,W-160,2);
+    if(wm){var wh=56,ww=wm.width/wm.height*wh;x.drawImage(wm,80,H-110,ww,wh);}else{x.fillStyle='#f3f1ec';x.font='800 48px '+SANS;x.fillText('UNLN',80,H-62);}
+    x.fillStyle='#e4e1d9';x.font='700 32px '+SANS;x.textAlign='right';x.fillText('unseenline.kr',W-80,H-70);x.textAlign='left';
+    return cv;
+  }
+  $('jf-save').addEventListener('click',function(){
+    var r=cur;if(!r)return;var b=this;b.disabled=true;
+    Promise.all([wordmark(),fonts(r)]).then(function(v){
+      var cv=draw(r,v[0]),name='UNLN_일주_'+(r.no<10?'0':'')+r.no+'_'+r.ko+'.png';
+      function go(u,rev){var a=d.createElement('a');a.href=u;a.download=name;d.body.appendChild(a);a.click();a.remove();if(rev)setTimeout(function(){URL.revokeObjectURL(u);},4000);}
+      if(cv.toBlob)cv.toBlob(function(bl){if(bl)go(URL.createObjectURL(bl),true);b.disabled=false;},'image/png');else{go(cv.toDataURL('image/png'),false);b.disabled=false;}
+    }).catch(function(){b.disabled=false;});
+  });
+})();
 </script>
 </body>
 </html>
