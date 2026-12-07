@@ -10,3 +10,9 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# 12-07 v7e: 리포트 읽는 법 비공개 페이지(차12 다). 검색 노출 막음
+/rguide
+  X-Robots-Tag: noindex, nofollow
+/rguide/*
+  X-Robots-Tag: noindex, nofollow
