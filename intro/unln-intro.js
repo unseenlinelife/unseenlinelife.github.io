@@ -37,9 +37,9 @@
     'YEAR MONTH DAY HOUR': { labels: ['YEAR', 'MONTH', 'DAY', 'HOUR'], labelSize: 5.5, labelWeight: 600, labelTrack: 0.16 },
     '년 월 일 시': { labels: ['년', '월', '일', '시'], labelSize: 7.5, labelWeight: 500, labelTrack: 0 },
   };
-  // 마무리 문구 프리셋. '원래 문구'는 확정 잠금형(UNLN_기본_사주슬로건.svg)에서 역산한 값(언씬라인 SemiBold 19.2, (Unseen Line) Medium 15, 같은 기준선, 간격 7)
+  // 마무리 문구 프리셋. '원래 문구'는 확정 잠금형(UNLN_기본_사주슬로건.svg)에서 역산한 값(언씬라인 SemiBold 19.2, 영문 Medium 15. 12-07 v7e: 영문 표기 UNSEENLINE(타3·타5, 요15), 같은 기준선, 간격 7)
   const TEXT_PRESETS = {
-    '원래 문구': { textKo: '언씬라인', textEn: '(Unseen Line)', nameSize: 19.2, nameSizeEn: 15, nameWeightKo: 600, nameWeightEn: 500, nameTrackKo: 0, nameTrackEn: 0, nameAlign: 'left', nameGap: 0.365, textSlogan: '보이지 않는 운명의 선을 읽습니다.', sloganFit: true, sloganWeight: 400, sloganTrack: 0, sloganAlign: 'left', gapGrid: 14.87, gapLines: 9.3, textSloganEn: 'Reading the unseen lines of fate', sloganEnSize: 11.5, sloganEnFit: false, sloganEnWeight: 400, sloganEnTrack: 0.01, sloganEnAlign: 'left', gapSloganEn: 6 },
+    '원래 문구': { textKo: '언씬라인', textEn: 'UNSEENLINE', nameSize: 19.2, nameSizeEn: 15, nameWeightKo: 600, nameWeightEn: 500, nameTrackKo: 0, nameTrackEn: 0, nameAlign: 'left', nameGap: 0.365, textSlogan: '보이지 않는 운명의 선을 읽습니다.', sloganFit: true, sloganWeight: 400, sloganTrack: 0, sloganAlign: 'left', gapGrid: 14.87, gapLines: 9.3, textSloganEn: 'Reading the unseen lines of fate', sloganEnSize: 11.5, sloganEnFit: false, sloganEnWeight: 400, sloganEnTrack: 0.01, sloganEnAlign: 'left', gapSloganEn: 6 },
     'UNSEENLINE 양끝': { textKo: '언씬라인', textEn: 'UNSEENLINE', nameSize: 21, nameSizeEn: 21, nameWeightKo: 700, nameWeightEn: 700, nameTrackKo: -0.01, nameTrackEn: 0.04, nameAlign: 'justify', nameGap: 0.35, textSlogan: '보이지 않는 운명의 선을 읽습니다.', sloganFit: true, sloganWeight: 400, sloganTrack: -0.01, sloganAlign: 'left', gapGrid: 15, gapLines: 9, textSloganEn: 'Reading the unseen lines of fate', sloganEnSize: 11.5, sloganEnFit: false, sloganEnWeight: 400, sloganEnTrack: 0.01, sloganEnAlign: 'left', gapSloganEn: 6 },
   };
   const PRESETS = {
