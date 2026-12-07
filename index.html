@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>언씬라인 · 사주명리×자미두수 리포트</title>
-<meta name="description" content="사주명리와 자미두수를 교차해 읽고, 모든 해석에 근거를 적고, 사람이 검수한 리포트. 언씬라인.">
+<!-- 12-07 v7e: 다30 한 줄 소개로 통일 (전: 사주명리와 자미두수를 교차해 읽고, 모든 해석에 근거를 적고, 사람이 검수한 리포트. 언씬라인.) -->
+<meta name="description" content="사주명리와 자미두수를 근거와 해석으로 나눠 읽는 곳. 언씬라인.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="언씬라인">
 <meta property="og:title" content="언씬라인 · 사주명리×자미두수 리포트">
-<meta property="og:description" content="사주명리와 자미두수를 교차해 읽고, 모든 해석에 근거를 적고, 사람이 검수한 리포트. 언씬라인.">
+<meta property="og:description" content="사주명리와 자미두수를 근거와 해석으로 나눠 읽는 곳. 언씬라인."><!-- 12-07 v7e: 다30 -->
 <meta name="theme-color" content="#1c1b19">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="언씬라인">
@@ -119,7 +120,8 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .ms{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:var(--c);height:var(--c);margin:12px 26px 12px 0;border:1px solid var(--d-grid)}
 .ms>span{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;font-family:var(--font-hanja);font-weight:600;font-size:calc(var(--c) * .74);line-height:1;color:var(--d-text)}
 .ms>span+span{border-left:1px solid var(--d-grid)}
-.ms::after{content:"";position:absolute;z-index:0;left:0;right:-20px;top:50%;height:1px;background:var(--d-waist)}
+/* 12-07 v7e-2: 사용자 지시 「한자에 가로선 빼라」. 원고지 칸 가운데 허리선(.ms::after, top:50% 1px)을 사이트 전체에서 없앰. 칸 테두리·붉은 점은 그대로 */
+.ms::after{content:none;display:none}
 .ms::before{content:"";position:absolute;z-index:1;right:-21px;bottom:-1px;width:9px;height:9px;background:var(--red-dk)}
 .cf-mid .em{margin-bottom:12px}
 .cf-n{margin:0 0 4px;font-size:18px;font-weight:800;line-height:1.3;color:var(--d-text)}
@@ -140,6 +142,8 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .actions .btn{min-height:44px}
 .disc{margin:0;font-size:13px;color:var(--d-sub)}
+/* 12-07 v7e: 첫 화면 소개 줄·신뢰 1줄·기질카드 안내 한 줄 */
+.band .lead.lead-1{margin-bottom:6px}.band .trust{max-width:600px;margin:0 0 14px;font-size:13px;color:var(--d-sub)}.band .act-note{margin:-4px 0 0;font-size:13px;color:var(--d-sub)}
 .m-home[hidden]{display:none !important}
 .hc-wrap{display:grid;gap:18px;align-content:start;position:relative;z-index:1}
 .hero-card{margin:0;transform:rotate(-2.5deg)}
@@ -208,7 +212,8 @@ code.ev{display:inline-block;font-family:var(--font-sans);font-size:13px;font-we
 .feats code.ev[data-tip]{cursor:help}
 .feats code.ev[data-tip]:hover,.feats code.ev[data-tip]:focus{background:var(--ink);border-color:var(--ink);color:#fff;outline:none}
 .feats code.ev[data-tip]::after{content:"이 해석은 어디서 나왔나\A" attr(data-tip);white-space:pre-line;position:absolute;left:6px;right:6px;bottom:calc(2 * 50% + 6px);z-index:3;padding:9px 11px;background:var(--d-bg);color:var(--d-text);border-radius:var(--r-m);box-shadow:var(--sh-d);font-size:13px;font-weight:400;line-height:1.45;text-align:left;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}
-.feats code.ev[data-tip]:hover::after,.feats code.ev[data-tip]:focus::after{opacity:1;visibility:visible}
+/* 12-07 v7d1: 근거 칩 말풍선은 hover로 열지 않고 클릭·포커스로만 */
+.feats code.ev[data-tip]:focus::after{opacity:1;visibility:visible}
 
 /* 4. 상품·가격 (8: 포함 Step 펼침) — 위는 다크 띠, 카드는 샌드 면으로 걸쳐 내려온다 */
 .sec-top{padding:26px 0 70px;scroll-margin-top:44px}
@@ -363,15 +368,13 @@ footer{padding:26px 0 30px;font-size:13px}
 
 /* 3. 스크롤 등장 · 2. 글자 등장 · 원고지 (움직임 허용일 때만) */
 @media (prefers-reduced-motion:no-preference){
-  .js .rv{opacity:0;translate:0 14px;transition:opacity .5s ease var(--d,0ms),translate .5s ease var(--d,0ms),transform .25s ease}
-  .js .rv.in{opacity:1;translate:0 0}
+  .js .rv{transition:transform .25s ease} /* 12-07 v7d1: 스크롤 때 아래에서 올라오는 등장 효과 제거(사용자 지시) */
   .js .g8{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;position:absolute;top:-4px;bottom:-4px;left:-6px;right:-6px;z-index:-1;border:1px solid var(--d-grid);opacity:0;animation:g8 2.8s ease .1s forwards;pointer-events:none}
   .js .g8 i{border-right:1px solid var(--d-grid)}
   .js .g8 i:nth-child(4n){border-right:0}
   .js .g8 i:nth-child(-n+4){border-bottom:1px solid var(--d-waist)}
   .js .ch{display:inline-block;opacity:0;transform:translateY(.3em);animation:chIn .45s ease forwards;animation-delay:calc(var(--i) * 40ms + 150ms)}
   .js .hero-card{animation:cardIn .7s cubic-bezier(.2,.7,.2,1) .35s both}
-  .prod details[open] ol{animation:fadeIn .25s ease}
 }
 @keyframes g8{0%{opacity:0}25%{opacity:1}70%{opacity:1}to{opacity:0}}
 @keyframes chIn{to{opacity:1;transform:none}}
@@ -543,6 +546,7 @@ footer{padding:26px 0 30px;font-size:13px}
   .app .sp-go{width:var(--full);min-height:48px;margin-top:6px}
   .app .sp-skip{position:absolute;top:calc(6px + var(--st));right:10px;min-height:44px;padding:0 12px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--d-sub);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
   .app .splash .disc{margin:2px 0 0}
+  .app .sp-trust{font-size:13px;color:var(--d-sub)} /* 12-07 v7e */
 }
 @media (max-width:767px) and (prefers-reduced-motion:no-preference){
   .app .hero-card .cf{animation:cfIn .7s cubic-bezier(.2,.7,.2,1) .35s both}
@@ -574,18 +578,18 @@ footer{padding:26px 0 30px;font-size:13px}
 .ph-list li b{display:block}.ph-list li span{display:block;font-size:13px;color:var(--muted)}.feat .ph-list li span{color:var(--d-sub)}
 .ph-n{margin:10px 0 0;font-size:13px;color:var(--muted)}
 .more .story{margin:8px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}.more .story dt{font-weight:800;color:var(--ink);white-space:nowrap}.more .story dd{margin:0;color:var(--body)}
-.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(28,27,25,.5);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:78vh;display:flex;flex-direction:column;background:#fff;color:var(--body);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(28,27,25,.25);transform:translateY(100%);visibility:hidden;transition:transform .25s,visibility .25s}
-.sheet.open{transform:none;visibility:visible}.sheet-bg.open{opacity:1;visibility:visible}
+/* 12-07 v7d1: 아래에서 올라오는 시트 → 화면 가운데 창, 움직임 없음(사용자 지시) */
+.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(28,27,25,.5);display:none}
+.sheet{position:fixed;left:50%;top:50%;z-index:61;width:min(560px,calc(100% - 32px));max-height:78vh;display:none;flex-direction:column;background:#fff;color:var(--body);border-radius:18px;box-shadow:0 8px 30px rgba(28,27,25,.25);transform:translate(-50%,-50%)}
+.sheet.open{display:flex}.sheet-bg.open{display:block}
 .sheet header{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 4px 18px;border-bottom:1px solid var(--l-line)}
 .sheet h3{font-size:16px;color:var(--ink)}
 .sheet .x{min-width:44px;min-height:44px;border:0;background:none;font-size:24px;line-height:1;color:var(--ink);cursor:pointer}
 .sheet .sb{overflow:auto;overscroll-behavior:contain;padding:8px 18px 22px;font-size:14px}
 .sheet .sb h4{margin:14px 0 6px;font-size:14px;color:var(--red-press)}
 .sheet .sb ol{list-style:none;margin:0;padding:0}.sheet .sb li{margin:7px 0;padding-left:9px;border-left:2px solid var(--l-line)}
-.sheet .sb li b{display:block;color:var(--ink)}.sheet .sb li span{display:block;font-size:13px;color:var(--muted)}
-.sheet .sb li.lock{color:var(--muted)}
-@media (min-width:768px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:560px;border-radius:18px;transform:translate(-50%,-46%);opacity:0}.sheet.open{transform:translate(-50%,-50%);opacity:1}}
+.sheet .sb li b{display:inline;margin-right:6px;color:var(--ink)}.sheet .sb li span{display:block;font-size:13px;color:var(--muted)}
+.sheet .sb li.lock{color:var(--muted)}.sheet .sb li .ic{width:14px;height:14px;margin-left:4px;vertical-align:-2px}
 @media (max-width:719px){
 .sample-head{flex-wrap:nowrap;gap:6px 8px;padding:12px 14px}.sample-head p{font-size:12px;min-width:0}.tag-ex{font-size:11px;white-space:nowrap;flex:none}
 .lead-time{flex-wrap:nowrap !important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.lead-time::-webkit-scrollbar{display:none}.lead-time>*{flex:none;white-space:nowrap}
@@ -605,6 +609,13 @@ footer{padding:26px 0 30px;font-size:13px}
 .jf{max-width:600px;margin:0 0 14px;padding:14px 16px;border-radius:var(--r-l);background:var(--d-card);box-shadow:var(--sh-d)}
 .jf[hidden],.jf [hidden]{display:none !important}
 .jf-h{margin:0 0 4px;font-size:17px;font-weight:800;line-height:1.3;color:var(--d-text)}
+/* 12-07 v7e: 가입 구분 배지·가까운 사람 일주(기존 토큰만) */
+.jf-hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 4px}.jf-hd .jf-h{margin:0}
+.jf-badge{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:1px solid var(--d-waist);border-radius:var(--r-pill);font-size:12.5px;font-weight:700;color:var(--d-body)}
+.jf-p{margin:0 0 10px}.jf-lnk{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font-family:inherit;font-size:14px;font-weight:700;color:var(--d-text);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.jf-lnk:focus-visible{outline:2px solid var(--red-dk);outline-offset:2px;border-radius:4px}
+.jf-pb{margin:4px 0 0;padding:12px;border:1px solid var(--d-line);border-radius:var(--r-m)}
+.jf-pr{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--d-line)}.jf-pl{margin:0 0 6px;font-size:14px;line-height:1.45;color:var(--d-text)}.jf-pr .jf-acts{margin:10px 0 6px}
 .jf-s{margin:0 0 10px;font-size:13px;color:var(--d-body)}
 .jf-f{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:flex-end;margin:0}
 .jf-n{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--d-sub)}
@@ -639,6 +650,49 @@ footer{padding:26px 0 30px;font-size:13px}
 .jf-my{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--d-line);font-size:12.5px;color:var(--d-sub)}
 .jf-my .btn{min-height:44px}
 @media (max-width:420px){.jf{padding:12px}.jf-f .jf-y{width:80px}.jf-f .jf-md{width:54px}.jf-f .jf-tm{width:84px}.jf-f .btn{flex:1 1 auto}.jf-acts .btn{flex:1 1 100%}}
+</style>
+<style id="v7e2-css">
+/* 12-07 v7e-2: 사용자 직접 지시(라이브 v7d 캡처 4장) 홈 몫. 기존 토큰만 씀, 움직임 추가 없음 */
+/* 1·6. 첫 화면 혼잡 줄이기: 리드 2줄 + 신뢰 줄을 한 덩어리로, 일주 상자 설명은 배지 옆 작은 글씨 한 줄 */
+.band .lead.lead-1{margin-bottom:2px}.band .lead{margin-bottom:2px}.band .trust{margin:0 0 14px}
+.jf-hd{margin:0 0 10px}
+.jf-hd .jf-s{margin:0;font-size:12.5px;color:var(--d-sub)}
+/* 입구 버튼: 같은 크기 두 개 나란히, 공통 한 줄. 좁은 화면(≤420)에서는 같은 폭으로 쌓음 */
+.jf-my{display:block;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--d-line)}
+.jf-my-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:480px}
+.jf-my-b .btn{min-height:44px;white-space:normal;text-align:center}
+.jf-my-n{margin:6px 0 0;font-size:12.5px;color:var(--d-sub)}
+@media (max-width:420px){.jf-my-b{grid-template-columns:1fr}}
+/* 2·6. 모바일 첫 화면 예시 카드 뒤 원고지 판의 격자선(세로 3줄·가운데 가로 1줄)과 그 끝 붉은 점을 뺌. 판 테두리는 둠 */
+@media (max-width:767px){.app .hero-card{background:none}.app .hero-card::after{content:none}}
+/* 3. 「리포트는 이렇게 씁니다」 세 카드: 머리·본문·리포트 표기 칸을 같은 가로선에(subgrid) */
+@media (min-width:768px){@supports (grid-template-rows:subgrid){
+  .feats{row-gap:0}
+  .feats .card{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+  .feats .fbody{grid-row:span 2;display:grid;grid-template-rows:subgrid;row-gap:0}
+  .feats .fbody>p{margin:0 0 10px}
+  .feats .frag{margin-top:0}
+}}
+/* 4. 샘플: 왼쪽(명식 도표 + 교차검증)과 오른쪽(STEP 12) 아래 끝선을 맞춤. 남는 높이는 교차검증 상자가 받음 */
+@media (min-width:900px){
+  .sample-grid>div:first-child{display:flex;flex-direction:column}
+  .sample-grid .xc{flex:1 1 auto}
+  .sample-grid .step{display:flex;flex-direction:column}
+  .sample-grid .step .step-no{align-self:flex-start}
+  .sample-grid .step .note{margin-top:auto}
+}
+/* 5. 상품 카드 5장: 이름·부제·가격·기능 목록·포함 Step·버튼·버튼 아래 안내를 같은 가로선에(subgrid). 배지 자리는 위 padding-top 44px로 이미 같은 높이 */
+@media (min-width:768px){@supports (grid-template-rows:subgrid){
+  .prods .prod{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0;align-content:start}
+  .prods .prod>h3{grid-row:1}
+  .prods .prod>.kind{grid-row:2}
+  .prods .prod>.price{grid-row:3}
+  .prods .prod>ul{grid-row:4}
+  .prods .prod>details{grid-row:5}
+  .prods .prod>.btn{grid-row:6;margin-top:0;align-self:stretch}
+  .prods .prod>.wl-n{grid-row:7}
+}}
+.prods .prod>.wl-n{margin:6px 0 0} /* 12-07 v7e-2: .card p 여백 규칙에 눌려 버튼에 붙어 있던 안내 줄 띄움 */
 </style>
 </head>
 <body>
@@ -709,6 +763,8 @@ footer{padding:26px 0 30px;font-size:13px}
       <a href="#sample">샘플</a>
       <a href="#products">상품</a>
       <a href="#process">신청·문의</a>
+      <a href="myeong/index.html?v=saju">사주 명식</a><!-- 12-07 v7e-2: nav.js와 같게 두 입구 추가 -->
+      <a href="myeong/index.html?v=ziwei">자미 명반</a>
       <a href="calendar/index.html">만세력</a>
     </nav>
     <!-- 바꿀 위치: 무료 기질카드 폼 주소 (href) -->
@@ -725,25 +781,31 @@ footer{padding:26px 0 30px;font-size:13px}
 <!-- 2. 첫 화면 띠 (잉크 다크) -->
 <section class="band dk" aria-labelledby="slogan">
   <div class="wrap band-in">
-    <svg class="band-grid" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#302f2b" stroke-width="1" vector-effect="non-scaling-stroke"><rect x="0.5" y="0.5" width="399" height="99" vector-effect="non-scaling-stroke"/><path d="M100 0v100M200 0v100M300 0v100" vector-effect="non-scaling-stroke"/></g><path d="M0 50h400" stroke="#3f3d38" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+    <!-- 12-07 v7e-2: 첫 화면 혼잡 줄이기. 히어로 배경 원고지 격자선(svg.band-grid: 세로 3줄·가운데 가로 1줄) 삭제 -->
     <div class="band-t">
-      <p class="eyebrow">사주명리 × 자미두수 리포트</p>
-      <h1 id="slogan"><span class="s-in"><span class="g8" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="s-t">보이지 않는 운명의 선을 읽습니다.</span></span></h1>
-      <p class="lead">사주명리와 자미두수를 함께 놓고 교차해 읽습니다.<br>모든 해석에 근거가 된 글자·궁·별을 적고, 사람이 검수한 리포트를 PDF로 보내 드립니다.</p>
+      <!-- 12-07 v7e: 차9 가 안 1. eyebrow = 슬로건, h1 = 내 사주, 3분이면 한 장 (전: eyebrow 「사주명리 × 자미두수 리포트」, h1 「보이지 않는 운명의 선을 읽습니다.」) -->
+      <p class="eyebrow">보이지 않는 운명의 선을 읽습니다.</p>
+      <!-- 12-07 v7e-2: h1 뒤 원고지 8칸 격자 등장(span.g8, 가운데 가로선 포함) 삭제 -->
+      <h1 id="slogan"><span class="s-in"><span class="s-t">내 사주, 3분이면 한 장</span></span></h1>
+      <p class="lead lead-1">생년월일을 넣으면 태어난 날의 일주가 바로 나옵니다.</p>
+      <p class="lead">사주명리와 자미두수를 근거와 해석으로 나눠 읽는 곳, 언씬라인입니다.</p>
+      <p class="trust">해석마다 근거를 적고, 보내기 전에 사람이 확인합니다.</p>
+      <!-- 12-07 v7e: lead 2줄·신뢰 1줄 교체 (전 lead: 사주명리와 자미두수를 함께 놓고 교차해 읽습니다. / 모든 해석에 근거가 된 글자·궁·별을 적고, 사람이 검수한 리포트를 PDF로 보내 드립니다.). 「3분은 결과를 읽는 시간까지 쳤습니다.」는 넣지 않음 -->
       <!-- 12-06 v7 후보: 내 일주 찾기. 맛보기 문구는 40_카드\무료카드\시안_v2\내일주찾기.html 그대로. 그림 없음. 입력값은 이 브라우저 안에서만 계산하고 저장·전송하지 않는다(스크립트가 없으면 숨김)
            12-07 v7b: 23시 규칙을 엔진과 통일. 「23시 이후 출생」 체크칸을 없애고 태어난 시각(선택)을 받는다. 시각을 넣으면 그때만 myeong/myeong.bundle.js를 불러와 /myeong과 같은 계산(진태양시, 야자시 미적용)으로 일주를 낸다. 시각이 없거나 번들을 못 불러오면 날짜만으로 낸다 -->
       <div class="jf" id="jf" hidden>
-        <h2 class="jf-h" id="jf-h">내 일주 찾기</h2>
-        <p class="jf-s">생년월일(양력)을 넣으면 태어난 날의 일주를 바로 보여 드립니다. 계산은 이 브라우저 안에서만 하고, 입력한 날짜와 시각은 저장하거나 보내지 않습니다.</p>
+        <!-- 12-07 v7e: 차10 가·아1 가. 제목 옆 배지(이 상자의 일주 결과에만 해당), jf-s는 「계산은 이 브라우저 안에서만 합니다.」로 줄임 (전: …계산은 이 브라우저 안에서만 하고, 입력한 날짜와 시각은 저장하거나 보내지 않습니다.) -->
+        <!-- 12-07 v7e-2: 첫 화면 혼잡 줄이기. jf-s 첫 문장(생년월일(양력)을 넣으면 태어난 날의 일주를 바로 보여 드립니다.)은 바로 위 리드와 겹쳐 뺌. 「양력」은 년 칸 이름(년(양력))으로 옮김. 남은 「계산은 이 브라우저 안에서만 합니다.」는 배지 옆 작은 글씨로 -->
+        <div class="jf-hd"><h2 class="jf-h" id="jf-h">내 일주 찾기</h2><span class="jf-badge">무료 · 가입 없이 바로</span><span class="jf-s">계산은 이 브라우저 안에서만 합니다.</span></div>
         <form class="jf-f" id="jf-f" novalidate aria-labelledby="jf-h">
-          <label class="jf-n">년<input type="text" class="jf-y" id="jf-y" inputmode="numeric" maxlength="4" placeholder="1990" autocomplete="off"></label>
+          <label class="jf-n">년(양력)<input type="text" class="jf-y" id="jf-y" inputmode="numeric" maxlength="4" placeholder="1990" autocomplete="off"></label>
           <label class="jf-n">월<input type="text" class="jf-md" id="jf-m" inputmode="numeric" maxlength="2" placeholder="7" autocomplete="off"></label>
           <label class="jf-n">일<input type="text" class="jf-md" id="jf-d" inputmode="numeric" maxlength="2" placeholder="23" autocomplete="off"></label>
           <label class="jf-n">태어난 시각(선택)<input type="text" class="jf-tm" id="jf-t" inputmode="numeric" maxlength="8" placeholder="23:10" autocomplete="off" aria-describedby="jf-help"></label>
           <label class="jf-chk"><input type="checkbox" id="jf-unk">시각 모름</label>
           <button type="submit" class="btn btn-primary" id="jf-go">찾기<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </form>
-        <p class="jf-help" id="jf-help">태어난 시각을 넣으면 서울 경도 기준 진태양시로 고쳐 밤 11시 이후인지 보고 일주를 정합니다(서머타임 기간은 서머타임을 빼고 봅니다). 시각을 몰라도 날짜만으로 일주를 찾을 수 있습니다.</p>
+        <!-- 12-07 v7e-2: 진태양시 설명 문단(#jf-help)은 첫 화면에서 빼고 결과 아래 「계산 기준」(#jf-basis) 바로 앞으로 옮김(문장·id 그대로) -->
         <p class="jf-help" id="jf-wait" role="status" hidden>계산 파일을 불러오는 중입니다…</p>
         <p class="jf-err" id="jf-err" role="alert" hidden></p>
         <div class="jf-out" id="jf-out" aria-live="polite" hidden>
@@ -759,21 +821,53 @@ footer{padding:26px 0 30px;font-size:13px}
           </section>
           <p class="jf-disc">사주명리 이론에 따른 일주 풀이이며 미래를 단정하지 않습니다. 일주는 태어난 날 하나로 본 것이라 사람 전체를 뜻하지 않습니다.</p>
           <div class="jf-acts">
-            <button type="button" class="btn btn-paper" id="jf-save">카드 이미지 저장</button>
+            <!-- 12-07 v7e: 차8 가. 「카드 이미지 저장」(#jf-save)과 캔버스 그리기 코드를 없애고 문장 복사로 바꿈 -->
+            <button type="button" class="btn btn-paper" id="jf-copy">문장 복사</button>
             <a class="btn btn-primary" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">무료 기질카드 신청</a>
             <a class="btn btn-line" href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의</a>
           </div>
-          <p class="jf-sm">저장 이미지에는 생년월일과 태어난 시각이 들어가지 않습니다. 무료 기질카드는 태어난 시각까지 받아 만드는 카드입니다.</p>
+          <p class="jf-sm" id="jf-cp" role="status"></p>
+          <!-- 12-07 v7e: 아5 가. 가까운 사람 일주 같이 보기. 저장 없음, 입력을 지우면 사라짐 -->
+          <div class="jf-p">
+            <button type="button" class="jf-lnk" id="jf2-open" aria-expanded="false" aria-controls="jf2">가까운 사람 일주도 같이 보기</button>
+            <div class="jf-pb" id="jf2" hidden>
+              <p class="jf-help">가까운 사람의 생년월일(양력)을 넣어 보세요. 이 기기 안에서만 계산하고 저장하거나 보내지 않습니다.</p>
+              <form class="jf-f" id="jf2-f" novalidate aria-label="가까운 사람 일주 찾기">
+                <label class="jf-n">년<input type="text" class="jf-y" id="jf2-y" inputmode="numeric" maxlength="4" placeholder="1990" autocomplete="off"></label>
+                <label class="jf-n">월<input type="text" class="jf-md" id="jf2-m" inputmode="numeric" maxlength="2" placeholder="7" autocomplete="off"></label>
+                <label class="jf-n">일<input type="text" class="jf-md" id="jf2-d" inputmode="numeric" maxlength="2" placeholder="23" autocomplete="off"></label>
+                <label class="jf-n">태어난 시각(선택)<input type="text" class="jf-tm" id="jf2-t" inputmode="numeric" maxlength="8" placeholder="23:10" autocomplete="off"></label>
+                <label class="jf-chk"><input type="checkbox" id="jf2-unk">시각 모름</label>
+                <button type="submit" class="btn btn-primary" id="jf2-go">같이 보기</button>
+                <button type="button" class="btn btn-line" id="jf2-clr">지우기</button>
+              </form>
+              <p class="jf-help" id="jf2-wait" role="status" hidden>계산 파일을 불러오는 중입니다…</p>
+              <p class="jf-err" id="jf2-err" role="alert" hidden></p>
+              <div class="jf-pr" id="jf2-out" aria-live="polite" hidden>
+                <p class="jf-pl" id="jf2-l1"></p>
+                <p class="jf-pl" id="jf2-l2"></p>
+                <p class="jf-pl" id="jf2-l3"></p>
+                <p class="jf-sm" id="jf2-n" hidden></p>
+                <div class="jf-acts"><button type="button" class="btn btn-paper" id="jf2-copy">문장 복사</button></div>
+                <p class="jf-sm" id="jf2-cp" role="status"></p>
+              </div>
+            </div>
+          </div>
+          <p class="jf-sm">무료 기질카드는 태어난 시각까지 받아 만드는 카드입니다.</p>
+          <p class="jf-sm" id="jf-help">태어난 시각을 넣으면 서울 경도 기준 진태양시로 고쳐 밤 11시 이후인지 보고 일주를 정합니다(서머타임 기간은 서머타임을 빼고 봅니다). 시각을 몰라도 날짜만으로 일주를 찾을 수 있습니다.</p><!-- 12-07 v7e-2: 첫 화면 폼 아래에서 옮겨 옴 -->
           <p class="jf-sm" id="jf-basis">계산 기준: 태어난 시각에서 서머타임을 빼고 진태양시(서울 경도·균시차 보정)로 고친 시각이 밤 11시 이후면 다음 날 일주로 봅니다(야자시 미적용). 시각을 넣지 않으면 날짜만으로 봅니다. 리포트에서는 만세력 앱 값과 다시 대조합니다.</p>
         </div>
-        <p class="jf-my"><a class="btn btn-line" href="myeong/index.html">내 사주 명식 보기</a><span>생년월일시로 네 기둥과 대운을 봅니다. 입력값은 기기 밖으로 나가지 않습니다.</span></p>
+        <!-- 12-07 v7e-2: 입구 버튼(사용자 지시 「내 사주팔자 명식보기, 내 자미두수 명반보기 따로 보이게」). 전: 「내 사주 명식 보기」(myeong/index.html) 1개 + 「생년월일시로 네 기둥과 대운을 봅니다.」 → 같은 크기 두 버튼 + 공통 한 줄 -->
+        <div class="jf-my"><div class="jf-my-b"><a class="btn btn-line" href="myeong/index.html?v=saju">내 사주팔자 명식 보기</a><a class="btn btn-line" href="myeong/index.html?v=ziwei">내 자미두수 명반 보기</a></div><p class="jf-my-n">생년월일시를 넣으면 바로 나옵니다.</p></div>
       </div>
       <div class="actions">
         <!-- 바꿀 위치: 무료 기질카드 폼 주소 (href) -->
 <a class="btn btn-primary" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">무료 기질카드 신청<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-line" href="#products">상품 보기</a>
       </div>
-      <p class="disc">본 리포트는 사주명리·자미두수 이론에 따른 해석이며 미래를 단정하지 않습니다. 의료·법률·재무 판단은 해당 전문가와 상의하십시오.</p>
+      <p class="act-note">무료 기질카드는 신청서로 받습니다.</p>
+      <!-- 12-07 v7e: 차10 가. 가입이 열린 뒤 쓸 문장: 「무료 기질카드는 가입 뒤 받습니다(일주 카드·명궁 카드 각 1회).」 -->
+      <!-- 12-07 v7e: 차9 가. 첫 화면 면책 p.disc(본 리포트는 …상의하십시오.) 뺌. 같은 문장은 일주 결과(jf-disc 앞부분)와 푸터 r-disc에 남아 있음 -->
     </div>
     <div class="hc-box">
     <div class="hc-tabs" role="tablist" aria-label="예시 카드"><button type="button" role="tab" class="on" data-i="0" aria-selected="true">명궁 카드</button><button type="button" role="tab" data-i="1" aria-selected="false">일주 카드</button></div>
@@ -829,7 +923,8 @@ footer{padding:26px 0 30px;font-size:13px}
       <a class="hk" href="calendar/index.html?install=1"><b>내 폰에 만세력 저장하기</b><span>홈 화면에 추가하면 앱처럼 바로 열립니다</span><i aria-hidden="true">→</i></a>
     </div>
     <div class="mg" id="mg"></div>
-    <p style="margin:12px 0 0"><a class="btn btn-line" href="myeong/index.html">내 명식 보기 (생년월일시 입력)</a></p>
+    <!-- 12-07 v7e-2: 입구 버튼 두 개로 (전: 「내 명식 보기 (생년월일시 입력)」 myeong/index.html 1개). 이 구역은 hidden -->
+    <p class="jf-my-b" style="margin:12px 0 0"><a class="btn btn-line" href="myeong/index.html?v=saju">내 사주팔자 명식 보기</a><a class="btn btn-line" href="myeong/index.html?v=ziwei">내 자미두수 명반 보기</a></p>
     <p class="sub" style="margin:6px 0 0">입력값은 기기 밖으로 나가지 않습니다.</p>
   </div>
 </section>
@@ -843,7 +938,7 @@ footer{padding:26px 0 30px;font-size:13px}
       <article class="card">
         <div class="fhead"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>          <h3>해석마다 근거를 적습니다</h3></div>
         <div class="fbody">
-          <p>각 해석 끝에 그 해석이 나온 글자(사주)와 궁·별(자미두수)을 칩으로 표기합니다. 근거를 지목할 수 없는 문장은 쓰지 않습니다.</p>
+          <p>모든 문장 아래에 근거를 적습니다. 근거를 못 대는 문장은 쓰지 않습니다.</p><!-- 12-07 v7e-2: 새기획안 압축 문안(2문장). 전: 각 해석 끝에 그 해석이 나온 글자(사주)와 궁·별(자미두수)을 칩으로 표기합니다. 근거를 지목할 수 없는 문장은 쓰지 않습니다. -->
           <div class="frag">
             <span class="lab">리포트 표기 · 근거 칩</span>
             <p>근거 <code class="ev" tabindex="0" data-tip="사주 시지(태어난 시각의 땅 글자) 巳 속에 들어 있는 丙(상관)과 戊(정재)가 재물로 이어지는 길이고, 이 巳가 년지 亥와 부딪히는(충) 구조에서 나왔습니다.">시지 巳 지장간 丙·戊 · 巳亥 충</code> <code class="ev" tabindex="0" data-tip="자미두수 명반의 재물 자리(재백궁)에 자미가 있고, 태어난 해의 천간으로 이 별에 화과가 붙은 데서 나왔습니다.">재백궁 자미 화과</code></p>
@@ -854,7 +949,7 @@ footer{padding:26px 0 30px;font-size:13px}
       <article class="card">
         <div class="fhead"><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg>          <h3>두 체계가 겹칠 때 강하게 말합니다</h3></div>
         <div class="fbody">
-          <p>사주명리와 자미두수를 따로 읽은 뒤 서로 대조합니다. 같은 방향이면 강한 신호, 다른 방향이면 엇갈림, 한쪽에서만 보이면 참고 신호로 나눕니다.</p>
+          <p>두 체계를 따로 읽은 뒤 서로 대조합니다. 같은 말을 할 때만 강하게 말합니다.</p><!-- 12-07 v7e-2: 새기획안 압축 문안(2문장). 전: 사주명리와 자미두수를 따로 읽은 뒤 서로 대조합니다. 같은 방향이면 강한 신호, 다른 방향이면 엇갈림, 한쪽에서만 보이면 참고 신호로 나눕니다. -->
           <div class="frag">
             <span class="lab">리포트 표기 · 교차검증 신호</span>
             <div class="sig">
@@ -868,7 +963,7 @@ footer{padding:26px 0 30px;font-size:13px}
       <article class="card">
         <div class="fhead"><svg class="ic" aria-hidden="true"><use href="#i-range"/></svg>          <h3>단정하지 않고 가능성으로 말합니다</h3></div>
         <div class="fbody">
-          <p>날짜를 약속하거나 결과를 장담하지 않습니다. 경향과 구간으로 설명하고, 판단은 읽는 분께 남깁니다.</p>
+          <p>날짜를 약속하지 않습니다. 구간과 경향으로 말하고, 판단은 읽는 분께 남깁니다.</p><!-- 12-07 v7e-2: 새기획안 압축 문안(2문장). 전: 날짜를 약속하거나 결과를 장담하지 않습니다. 경향과 구간으로 설명하고, 판단은 읽는 분께 남깁니다. -->
           <div class="frag">
             <span class="lab">리포트 문장 · 쓰지 않는 말과 쓰는 말</span>
             <p><del>올해 이직하게 됩니다.</del></p>
@@ -975,41 +1070,34 @@ footer{padding:26px 0 30px;font-size:13px}
         <p class="kind">처음 보시는 분께</p>
         <p class="price">무료</p>
         <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>자미두수 명궁 주성으로 본 기질</li>
+          <!-- 12-07 v7e-2: 다섯 카드 기능 목록을 3줄·한 줄씩으로 통일. 전: 자미두수 명궁 주성으로 본 기질 / 앞뒤 한 장 · 2일 (태어난 시각 필요) -->
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>자미두수 명궁 주성 기질</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>근거 칩과 신호 배지 1개</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>올해 키워드</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>앞뒤 한 장 · 2일 (태어난 시각 필요)</li>
+          <!-- 12-07 v7e: 다12 가. 「올해 키워드」 뺌 -->
+          <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>앞뒤 한 장 · 2일 · 시각 필요</li>
         </ul>
         <details>
           <summary>포함 Step 보기</summary>
           <ol>
-            <li><b>앞면</b> 명궁 주성 엠블럼·이름·2줄 요약</li>
-            <li><b>뒷면</b> 주성 기질 풀이</li>
-            <li><b>Step 1</b> 본질·환경 한 줄</li>
-            <li><b>Step 2</b> 무기·에너지 한 줄</li>
-            <li class="lock"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span><b>Step 5</b> 살리는 기운과 피할 기운 <span class="vh">(잠김)</span><small>제목만 보입니다. 내용은 리포트 기본부터 열립니다.</small></span></li>
-            <li><b>올해 키워드</b> 올해 흐름과 원국의 관계 1~2줄</li>
-          </ol>
+            <!-- 12-07 v7d1: 다섯 카드 같은 양식(이름 + 제목 한 줄), 설명 없음 --><li><b>앞면</b> 명궁 주성</li><li><b>뒷면</b> 주성 기질 풀이</li><li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li class="lock"><b>Step 5</b> 살리는 기운과 피할 기운<svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span class="vh">(잠김)</span><!-- 다2: 입문 상품 카드가 홈에 생기는 판에서 '입문 리포트부터' 작은 표시 --></li><!-- 12-07 v7e: 다12 가. 「올해 키워드」 줄 뺌 --></ol>
         </details>
         <!-- 바꿀 위치: 무료 기질카드 폼 주소 (href) -->
 <a class="btn btn-ink" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">신청하기</a>
       </article>
       <article class="card prod">
-        <h3>리포트 기본</h3>
+        <h3>사주 흐름 리포트</h3><!-- 12-07 v7e: 아2 나 (전: 리포트 기본) -->
         <p class="kind">사주명리 리포트</p>
         <p class="price">오픈 시 안내</p>
         <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>사주 명식 도표</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>기질과 흐름</li>
+          <!-- 12-07 v7e-2: 4줄 → 3줄. 전: 사주 명식 도표 / 기질과 흐름 (두 줄을 한 줄로 합침) -->
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>명식 도표 · 기질과 흐름</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>커리어·재물을 다루는 방식</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>8~10쪽 · 5일</li>
         </ul>
         <details>
           <summary>포함 Step 보기</summary>
           <ol>
-            <li><b>Step 1~5</b> 본질·환경 / 무기·에너지 / 결핍과 보완 / 지지의 변화 / 살리는 기운과 피할 기운</li>
-            <li><b>Step 11</b> 커리어 흐름(사주 단독)</li>
-            <li><b>Step 12</b> 재물 구조(사주 단독)</li>
+            <li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li><b>Step 3</b> 결핍과 보완</li><li><b>Step 4</b> 지지의 변화</li><li><b>Step 5</b> 살리는 기운과 피할 기운</li><li><b>Step 11</b> 커리어 흐름</li><li><b>Step 12</b> 재물 구조</li>
           </ol>
         </details>
         <!-- 12-07 v7c: 예약 대기 자리(나1·나2·나6). 주소는 아래 스크립트의 WAITLIST_FORM_URL 한 곳 -->
@@ -1027,7 +1115,8 @@ footer{padding:26px 0 30px;font-size:13px}
         </ul>
         <details>
           <summary>포함 Step 보기</summary>
-          <div class="ph-list"><h4>사주로 본 큰 틀 · Step 1~5</h4><ol><li><b>Step 1 본질과 환경</b><span>어떤 기질로, 어떤 계절과 온도에서 태어났나</span></li><li><b>Step 2 무기와 에너지</b><span>어떤 무기를 가졌고, 힘은 얼마나 센가</span></li><li><b>Step 3 수호와 특수 조건</b><span>무엇이 비어 있고, 어려울 때 어떤 도움이 오나</span></li><li><b>Step 4 지지의 변화</b><span>숨은 자원은 무엇이고, 언제 흔들리고 바뀌나</span></li><li><b>Step 5 살리는 기운과 피할 기운</b><span>어떤 기운이 나를 살리고, 어떤 기운을 피해야 하나</span></li></ol><h4>자미두수로 본 세부 · Step 6~10</h4><ol><li><b>Step 6 선천 본질</b><span>평생의 주제는 무엇이고, 강점과 약점은 어디에 있나</span></li><li><b>Step 7 핵심궁</b><span>겉모습과 본성, 속마음, 후반생은 어떻게 다른가</span></li><li><b>Step 8 12궁 스캔</b><span>재물·직업·집·부모·관계는 어떻게 놓여 있나</span></li><li><b>Step 9 인과 구조</b><span>어느 궁이 어느 궁을 움직이나</span></li><li><b>Step 10 미시 타이밍</b><span>10년, 1년 단위로 록과 기가 어디에 떨어지나</span></li></ol><h4>사주·자미두수로 본 흐름 · Step 11~14</h4><ol><li><b>Step 11 커리어 흐름</b><span>어떤 방식으로 일할 때 힘이 나고, 지금과 다음 10년의 일 과제는 무엇인가</span></li><li><b>Step 12 재물 구조</b><span>돈은 어떻게 벌고, 모으고, 어디서 새기 쉬운가</span></li><li><b>Step 13 대운·대한 흐름</b><span>10년마다 어떤 주제가 오나(사주 대운과 자미 대한 함께)</span></li><li><b>Step 14 업상·물상대체와 생활처방</b><span>넘치고 모자란 기운을 무엇으로 쓰나</span></li></ol><p class="ph-n">각 Step 끝에 근거 글자·궁·별을 칩으로 적고, 두 체계가 겹치는지(강한 신호·엇갈림·참고 신호)를 표기합니다.</p></div>
+          <!-- 12-07 v7d1: Step 이름만, 묶음 제목·설명 문장 제거 -->
+          <ol><li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li><b>Step 3</b> 수호와 특수 조건</li><li><b>Step 4</b> 지지의 변화</li><li><b>Step 5</b> 살리는 기운과 피할 기운</li><li><b>Step 6</b> 선천 본질</li><li><b>Step 7</b> 핵심궁</li><li><b>Step 8</b> 12궁 스캔</li><li><b>Step 9</b> 인과 구조</li><li><b>Step 10</b> 미시 타이밍</li><li><b>Step 11</b> 커리어 흐름</li><li><b>Step 12</b> 재물 구조</li><li><b>Step 13</b> 대운·대한 흐름</li><li><b>Step 14</b> 업상·물상대체와 생활처방</li></ol>
         </details>
         <!-- 12-07 v7c: 예약 대기 자리. 주소는 WAITLIST_FORM_URL -->
 <a class="btn btn-wait wl-b" data-wl="btn-paper" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다.">오픈 준비 중 · 예약 대기 신청</a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
@@ -1045,7 +1134,7 @@ footer{padding:26px 0 30px;font-size:13px}
           <summary>포함 Step 보기</summary>
           <ol>
             <li><b>Step 1~14</b> 리포트 통합과 같음</li>
-            <li><b>상담 30분</b> 받으신 리포트를 바탕으로 한 채팅 상담</li>
+            <li><b>상담 30분</b> 채팅 상담</li>
           </ol>
         </details>
         <!-- 12-07 v7c: 예약 대기 자리. 주소는 WAITLIST_FORM_URL -->
@@ -1057,17 +1146,16 @@ footer{padding:26px 0 30px;font-size:13px}
         <p class="kind">전체 Step 리포트와 상담</p>
         <p class="price">오픈 시 안내</p>
         <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>20 Step, 25쪽 이상</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>치트시트</li>
+          <!-- 12-07 v7e-2: 4줄 → 3줄(통합 카드와 같은 「쪽수 · 기간」 꼴). 전: 20 Step, 25쪽 이상 / 치트시트 / 채팅 실시간 상담 60분 / 10일 -->
+          <li><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>20 Step · 치트시트</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>채팅 실시간 상담 60분</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>10일</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>25쪽 이상 · 10일</li>
         </ul>
         <details>
           <summary>포함 Step 보기</summary>
           <ol>
             <li><b>Step 1~14</b> 리포트 통합과 같음</li>
-            <li><b>Step 15~20</b> 평생 원칙 / 건강 관리 성향 / 직업·금전 흐름 점검 / 관계·조직 / 배우자·가정 / 자녀</li>
-            <li><b>치트시트</b> 강한 신호 3개 + 평생 원칙 3개 + 올해·내년 키워드</li>
+            <li><b>Step 15</b> 평생 원칙</li><li><b>Step 16</b> 건강 관리 성향</li><li><b>Step 17</b> 직업·금전 흐름 점검</li><li><b>Step 18</b> 관계·조직</li><li><b>Step 19</b> 배우자·가정</li><li><b>Step 20</b> 자녀</li><li><b>치트시트</b> 한 장 요약</li>
           </ol>
         </details>
         <span class="btn btn-wait" aria-disabled="true">준비 중</span>
@@ -1095,7 +1183,7 @@ footer{padding:26px 0 30px;font-size:13px}
     </ol>
     <ul class="lead-time" aria-label="상품별 전달 기간">
       <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>무료 기질카드<b>2일</b></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>리포트 기본<b>5일</b></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>사주 흐름 리포트<b>5일</b><!-- 12-07 v7e: 아2 나 --></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>리포트 통합<b>7일</b></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>통합 + 상담 30분<b>7일 + 상담 예약</b></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>VVIP + 상담 60분<b>10일</b></li>
@@ -1127,8 +1215,8 @@ footer{padding:26px 0 30px;font-size:13px}
     <div class="card more" aria-labelledby="h-more">
       <p class="mh"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg><strong id="h-more">사주·자미두수 이야기 더 보기</strong></p>
       <p>리포트를 신청하기 전에 읽어 볼 수 있는 연재입니다. 어려운 용어를 카드 한 장씩으로 풀어 쓰고, 리포트에 쓰는 표기와 같은 방식(근거 글자·별을 함께 적기)으로 설명합니다.</p>
-      <dl class="story"><dt>여덟글자</dt><dd>사주 여덟 글자(년·월·일·시의 천간과 지지)를 한 글자씩 읽습니다.</dd><dt>명궁의 큰 별</dt><dd>자미두수 14주성이 명궁에 앉았을 때의 기질을 한 별씩 다룹니다.</dd><dt>길신·흉신, 길성·흉성</dt><dd>명식과 명반에 붙는 길한 별·살을 이어서 올립니다.</dd></dl>
-      <p style="margin:6px 0 10px"><button class="btn btn-ink" type="button" id="series-btn">연재 목차 전체 보기 (5개 연재 · 61회)</button></p>
+      <!-- 12-07 v7d1: 옛 연재 이름 소개 목록 제거, 연재 이름은 「연재 목차 보기」 창 하나로(50 SNS 발행 순서 v19 기준) -->
+      <p style="margin:6px 0 10px"><button class="btn btn-ink" type="button" id="series-btn">연재 목차 보기 (9개 연재 · 104회)</button></p>
       <p class="small">연재는 풀이의 예시이며 개인 명식에 대한 판단이 아닙니다. 블로그·인스타그램·스레드에서 보실 수 있습니다.</p>
       <div class="actions sns"><a class="btn btn-line" href="https://blog.naver.com/unseenline" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-blog"/></svg>블로그</a><a class="btn btn-line" href="https://www.instagram.com/unseenline.kr/" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg>인스타그램</a><a class="btn btn-line" href="https://www.threads.com/@unseenline.kr" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-at"/></svg>스레드</a><a class="btn btn-line" href="https://pf.kakao.com/_teYvX" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널</a></div>
     </div>
@@ -1220,11 +1308,14 @@ footer{padding:26px 0 30px;font-size:13px}
 <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="sp-t" hidden>
   <button class="sp-skip" type="button" id="sp-skip">건너뛰기</button>
   <div class="sp-vis"><svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 284 122" aria-hidden="true" focusable="false"><rect x="44" y="44" width="256" height="113.13" fill="none" stroke="#3d3b36"/><line x1="108" y1="44" x2="108" y2="157.13" stroke="#3d3b36" stroke-width="1"/><line x1="172" y1="44" x2="172" y2="157.13" stroke="#3d3b36" stroke-width="1"/><line x1="236" y1="44" x2="236" y2="157.13" stroke="#3d3b36" stroke-width="1"/><line x1="44" y1="100.56" x2="300" y2="100.56" stroke="#8a877d" stroke-width="1"/><clipPath id="sp2t"><rect x="-9999" y="-9999" width="99999" height="10096.79"/></clipPath><clipPath id="sp2b"><rect x="-9999" y="103.34" width="99999" height="99999"/></clipPath><path clip-path="url(#sp2t)" fill="#f3f1ec" d="M87.60 72.28L87.60 108.06C87.60 114.55 83.07 119.31 75.96 119.31C68.93 119.31 64.32 114.55 64.32 108.06L64.32 72.28L52.60 72.28L52.60 109C52.60 121.42 61.90 129.63 75.96 129.63C90.02 129.63 99.40 121.42 99.40 109L99.40 72.28Z M163.59 72.28L151.95 72.28L151.95 108.22L151.41 108.22L126.72 72.28L116.41 72.28L116.41 128.84L128.13 128.84L128.13 92.91L128.59 92.91L153.44 128.84L163.59 128.84Z M183.45 128.84L224.55 128.84L224.55 119.16L195.17 119.16L195.17 72.28L183.45 72.28Z M291.59 72.28L279.95 72.28L279.95 108.22L279.41 108.22L254.72 72.28L244.41 72.28L244.41 128.84L256.13 128.84L256.13 92.91L256.59 92.91L281.44 128.84L291.59 128.84Z"/><path clip-path="url(#sp2b)" fill="#f3f1ec" d="M87.60 72.28L87.60 108.06C87.60 114.55 83.07 119.31 75.96 119.31C68.93 119.31 64.32 114.55 64.32 108.06L64.32 72.28L52.60 72.28L52.60 109C52.60 121.42 61.90 129.63 75.96 129.63C90.02 129.63 99.40 121.42 99.40 109L99.40 72.28Z M163.59 72.28L151.95 72.28L151.95 108.22L151.41 108.22L126.72 72.28L116.41 72.28L116.41 128.84L128.13 128.84L128.13 92.91L128.59 92.91L153.44 128.84L163.59 128.84Z M183.45 128.84L224.55 128.84L224.55 119.16L195.17 119.16L195.17 72.28L183.45 72.28Z M291.59 72.28L279.95 72.28L279.95 108.22L279.41 108.22L254.72 72.28L244.41 72.28L244.41 128.84L256.13 128.84L256.13 92.91L256.59 92.91L281.44 128.84L291.59 128.84Z"/><rect x="309" y="118.34" width="10.5" height="10.5" fill="#f36458"/><path fill="#f3f1ec" d="M57.82 172.02L55.76 172.02L55.76 176.51L52.78 176.51C52.40 174.45 50.62 173.06 48.43 173.06C45.91 173.06 44 174.80 44 177.27C44 179.74 45.91 181.50 48.43 181.50C50.57 181.50 52.30 180.17 52.74 178.20L55.76 178.20L55.76 184.30L57.82 184.30ZM58.25 186.77L48.88 186.77L48.88 183.06L46.82 183.06L46.82 188.44L58.25 188.44ZM48.43 174.86C49.81 174.86 50.85 175.79 50.87 177.27C50.85 178.76 49.81 179.72 48.43 179.72C47.02 179.72 45.97 178.76 45.97 177.27C45.97 175.79 47.02 174.86 48.43 174.86Z M74.83 172.00L72.77 172.00L72.77 184.27L74.83 184.27ZM75.18 186.77L65.35 186.77L65.35 183.06L63.27 183.06L63.27 188.44L75.18 188.44ZM64.83 174.90L64.83 173.15L62.88 173.15L62.88 174.90C62.86 176.81 62.30 179.07 60.34 180.26L61.49 181.74C62.67 181.02 63.41 179.86 63.84 178.53C64.23 179.90 64.94 181.14 66.16 181.91C67.35 181.16 68.05 179.94 68.45 178.57C68.87 179.90 69.62 181.03 70.82 181.74L71.95 180.26C69.99 179.11 69.39 176.94 69.41 174.90L69.41 173.15L67.46 173.15L67.46 174.90C67.46 176.37 67.20 178.14 66.16 179.46C65.07 178.13 64.81 176.32 64.83 174.90Z M90.52 172.00L88.47 172.00L88.47 188.79L90.52 188.79L90.52 180.17L93.09 180.17L93.09 178.44L90.52 178.44ZM85.77 173.47L78.05 173.47L78.05 175.14L83.71 175.14L83.71 178.14L78.08 178.14L78.08 184.84L79.46 184.84C82.50 184.84 84.80 184.73 87.38 184.27L87.19 182.60C84.85 183.01 82.78 183.12 80.13 183.14L80.13 179.80L85.77 179.80Z M108.15 172.02L106.07 172.02L106.07 184.14L108.15 184.14ZM108.62 186.77L99.13 186.77L99.13 182.91L97.06 182.91L97.06 188.44L108.62 188.44ZM99.00 173.12C96.44 173.12 94.48 174.88 94.48 177.31C94.48 179.80 96.44 181.52 99.00 181.52C101.55 181.52 103.51 179.80 103.51 177.31C103.51 174.88 101.55 173.12 99.00 173.12ZM99.00 174.92C100.40 174.92 101.49 175.86 101.49 177.31C101.49 178.79 100.40 179.72 99.00 179.72C97.58 179.72 96.48 178.79 96.50 177.31C96.48 175.86 97.58 174.92 99.00 174.92Z"/><path fill="#f3f1ec" d="M115.62 183.08C115.63 185.85 116.38 188.15 117.72 190.11L118.84 190.11C117.84 188.66 116.92 185.69 116.92 183.08C116.92 180.47 117.84 177.52 118.84 176.07L117.72 176.07C116.38 178.01 115.63 180.31 115.62 183.08Z M127.66 176.52L127.66 183.43C127.66 184.97 126.61 186.08 124.85 186.08C123.10 186.08 122.04 184.97 122.04 183.43L122.04 176.52L120.72 176.52L120.72 183.54C120.72 185.72 122.34 187.32 124.85 187.32C127.35 187.32 128.98 185.72 128.98 183.54L128.98 176.52Z M132.57 182.35C132.57 180.97 133.42 180.20 134.58 180.20C135.71 180.20 136.38 180.93 136.38 182.16L136.38 187.13L137.64 187.13L137.64 182.07C137.64 180.05 136.57 179.07 134.96 179.07C133.74 179.07 133.01 179.61 132.63 180.42L132.53 180.42L132.53 179.17L131.31 179.17L131.31 187.13L132.57 187.13Z M144.23 181.24L145.47 181.24C145.30 179.95 144.26 179.07 142.62 179.07C140.87 179.07 139.68 180.05 139.68 181.41C139.68 182.47 140.41 183.23 141.80 183.55L143.00 183.83C143.91 184.03 144.31 184.42 144.31 184.97C144.31 185.72 143.59 186.19 142.46 186.19C141.47 186.19 140.89 185.82 140.75 185.04L139.43 185.04C139.63 186.50 140.70 187.29 142.49 187.29C144.48 187.29 145.61 186.28 145.61 184.90C145.61 183.79 144.91 183.08 143.49 182.75L142.30 182.45C141.36 182.23 140.94 181.87 140.94 181.34C140.94 180.67 141.64 180.14 142.62 180.14C143.56 180.14 144.06 180.58 144.23 181.24Z M150.74 187.29C152.38 187.29 153.55 186.47 153.94 185.26L152.59 185.26C152.29 185.76 151.69 186.17 150.74 186.17C149.32 186.17 148.34 185.25 148.28 183.57L154.05 183.57L154.05 183.04C154.05 180.09 152.29 179.07 150.62 179.07C148.46 179.07 147.02 180.77 147.02 183.21C147.02 185.66 148.44 187.29 150.74 187.29ZM148.30 182.50C148.37 181.27 149.25 180.18 150.62 180.18C151.93 180.18 152.78 181.16 152.78 182.50Z M159.18 187.29C160.82 187.29 162.00 186.47 162.38 185.26L161.03 185.26C160.74 185.76 160.14 186.17 159.18 186.17C157.76 186.17 156.78 185.25 156.72 183.57L162.49 183.57L162.49 183.04C162.49 180.09 160.74 179.07 159.07 179.07C156.90 179.07 155.46 180.77 155.46 183.21C155.46 185.66 156.88 187.29 159.18 187.29ZM156.74 182.50C156.81 181.27 157.69 180.18 159.07 180.18C160.37 180.18 161.22 181.16 161.22 182.50Z M165.54 182.35C165.54 180.97 166.39 180.20 167.55 180.20C168.68 180.20 169.35 180.93 169.35 182.16L169.35 187.13L170.61 187.13L170.61 182.07C170.61 180.05 169.54 179.07 167.93 179.07C166.72 179.07 165.98 179.61 165.60 180.42L165.50 180.42L165.50 179.17L164.28 179.17L164.28 187.13L165.54 187.13Z  M176.86 187.13L184.04 187.13L184.04 185.95L178.18 185.95L178.18 176.52L176.86 176.52Z M185.78 187.13L187.04 187.13L187.04 179.17L185.78 179.17ZM186.41 177.85C186.90 177.85 187.31 177.49 187.31 177.02C187.31 176.55 186.90 176.18 186.41 176.18C185.93 176.18 185.53 176.55 185.53 177.02C185.53 177.49 185.93 177.85 186.41 177.85Z M190.46 182.35C190.46 180.97 191.31 180.20 192.47 180.20C193.60 180.20 194.27 180.93 194.27 182.16L194.27 187.13L195.53 187.13L195.53 182.07C195.53 180.05 194.46 179.07 192.85 179.07C191.63 179.07 190.90 179.61 190.52 180.42L190.42 180.42L190.42 179.17L189.20 179.17L189.20 187.13L190.46 187.13Z M201.04 187.29C202.68 187.29 203.85 186.47 204.23 185.26L202.89 185.26C202.59 185.76 201.99 186.17 201.04 186.17C199.62 186.17 198.64 185.25 198.58 183.57L204.35 183.57L204.35 183.04C204.35 180.09 202.59 179.07 200.92 179.07C198.75 179.07 197.32 180.77 197.32 183.21C197.32 185.66 198.74 187.29 201.04 187.29ZM198.59 182.50C198.67 181.27 199.55 180.18 200.92 180.18C202.23 180.18 203.08 181.16 203.08 182.50Z M208.91 183.08C208.90 180.31 208.15 178.01 206.80 176.07L205.69 176.07C206.68 177.52 207.61 180.47 207.61 183.08C207.61 185.69 206.68 188.66 205.69 190.11L206.80 190.11C208.15 188.15 208.90 185.85 208.91 183.08Z"/></svg></div>
-  <p class="eyebrow">사주명리 × 자미두수 리포트</p>
-  <p class="sp-t" id="sp-t"><span class="s-t">보이지 않는 운명의 선을 읽습니다.</span></p>
-  <p class="sp-l">사주명리와 자미두수를 함께 놓고 교차해 읽습니다.</p>
+  <!-- 12-07 v7e: 차9 가 안 1 (히어로와 같게) -->
+  <p class="eyebrow">보이지 않는 운명의 선을 읽습니다.</p>
+  <p class="sp-t" id="sp-t"><span class="s-t">내 사주, 3분이면 한 장</span></p>
+  <p class="sp-l">생년월일을 넣으면 태어난 날의 일주가 바로 나옵니다.</p>
+  <p class="sp-l">사주명리와 자미두수를 근거와 해석으로 나눠 읽는 곳, 언씬라인입니다.</p>
+  <p class="sp-l sp-trust">해석마다 근거를 적고, 보내기 전에 사람이 확인합니다.</p>
   <button class="btn btn-primary sp-go" type="button" id="sp-go">시작하기<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-  <p class="disc">본 리포트는 사주명리·자미두수 이론에 따른 해석이며 미래를 단정하지 않습니다. 의료·법률·재무 판단은 해당 전문가와 상의하십시오.</p>
+  <!-- 12-07 v7e: 시작 화면 disc 뺌(차9 가) -->
 </div>
 
 <script>
@@ -1369,13 +1460,7 @@ document.querySelectorAll("a[data-link]").forEach(a => {
     });
   });
 
-  /* 8. 상품 카드: 마우스를 올리면 포함 Step 펼침 (터치는 details 탭) */
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches) $$(".prod details").forEach(dt => {
-    const card = dt.closest(".prod");
-    card.addEventListener("pointerenter", () => { if (!dt.open) { dt.open = true; dt.dataset.auto = "1"; } });
-    card.addEventListener("pointerleave", () => { if (dt.dataset.auto) { dt.open = false; delete dt.dataset.auto; } });
-    $("summary", dt).addEventListener("click", e => { if (dt.dataset.auto) { e.preventDefault(); delete dt.dataset.auto; } });
-  });
+  /* 12-07 v7d1: 상품 카드 hover 자동 펼침 제거 - 「포함 Step 보기」를 눌렀을 때만 펼침 */
 })();
 </script>
 <script>
@@ -1621,13 +1706,13 @@ var ht=document.getElementById('hk-today');if(ht){var q=((jdn(ty,tm,td)+49)%60+6
   $('#sheet-x').addEventListener('click',close);bg.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classList.contains('open'))close()});
   $$('.prod details').forEach(function(d){var s=$('summary',d);s.addEventListener('click',function(e){e.preventDefault();var t=$('h3',d.closest('.prod')).childNodes[0].textContent.trim();open(t+' · 포함 Step',$('.ph-list,ol',d).outerHTML,s)})});
-  var sb=$('#series-btn');if(sb)sb.addEventListener('click',function(){open('사주·자미두수 이야기 연재 목차',"<p class=\"ph-n\" style=\"margin-top:0\">제목과 순서는 연재 준비 중 바뀔 수 있습니다.</p><h4>여덟 글자 읽는 법 · 13회</h4><ol><li><b>01 사주팔자란</b></li><li><b>02 천간과 지지</b></li><li><b>03 네 기둥은 언제 바뀌나요</b></li><li><b>04 일간, 나를 나타내는 한 글자</b></li><li><b>05 월지, 계절과 힘 읽기</b></li><li><b>06 다섯 기운의 관계와 개수</b></li><li><b>07 십성 ① 관계에 붙는 열 가지 이름</b></li><li><b>08 십성 ② 다섯 묶음으로 읽기</b></li><li><b>09 합·충·형·해·파</b></li><li><b>10 지장간, 지지 속에 든 글자</b></li><li><b>11 공망과 해공</b></li><li><b>12 대운과 세운</b></li><li><b>13 용신·기신</b></li></ol><h4>일주 읽는 법(가제) · 14회</h4><ol><li><b>01 일주란 무엇일까요</b></li><li><b>02 일지가 정하는 것</b></li><li><b>03 왜 60갑자일까요</b></li><li><b>04 갑 일간의 여섯 일주</b></li><li><b>05 을 일간의 여섯 일주</b></li><li><b>06 병 일간의 여섯 일주</b></li><li><b>07 정 일간의 여섯 일주</b></li><li><b>08 무 일간의 여섯 일주</b></li><li><b>09 기 일간의 여섯 일주</b></li><li><b>10 경 일간의 여섯 일주</b></li><li><b>11 신 일간의 여섯 일주</b></li><li><b>12 임 일간의 여섯 일주</b></li><li><b>13 계 일간의 여섯 일주</b></li><li><b>14 같은 일주인데 왜 다를까요</b></li></ol><h4>신살 읽는 법 · 9회</h4><ol><li><b>01 입문: 신살을 왜 해석할까요</b></li><li><b>02 귀인: 천을·천덕·월덕</b></li><li><b>03 강한 기운: 양인·비인·백호·괴강</b></li><li><b>04 12신살이란 무엇일까요</b></li><li><b>05 12신살 ① 도움 되는 쪽</b></li><li><b>06 12신살 ② 중간: 움직임</b></li><li><b>07 12신살 ③ 중간: 드러남과 갈무리</b></li><li><b>08 12신살 ④ 주의할 쪽</b></li><li><b>09 맺음: 신살로 읽는 순서</b></li></ol><h4>명궁의 큰 별 · 16회</h4><ol><li><b>01 입문: 내 명궁에는 어떤 별이 있을까요</b></li><li><b>02 자미 紫微</b></li><li><b>03 천기 天機</b></li><li><b>04 태양 太陽</b></li><li><b>05 무곡 武曲</b></li><li><b>06 천동 天同</b></li><li><b>07 염정 廉貞</b></li><li><b>08 천부 天府</b></li><li><b>09 태음 太陰</b></li><li><b>10 탐랑 貪狼</b></li><li><b>11 거문 巨門</b></li><li><b>12 천상 天相</b></li><li><b>13 천량 天梁</b></li><li><b>14 칠살 七殺</b></li><li><b>15 파군 破軍</b></li><li><b>16 맺음: 별이 둘이거나, 없을 때</b></li></ol><h4>명궁의 작은 별 · 9회</h4><ol><li><b>01 입문: 주성 곁에 앉는 작은 별</b></li><li><b>02 좌보·우필</b></li><li><b>03 문창·문곡</b></li><li><b>04 천괴·천월</b></li><li><b>05 녹존·천마</b></li><li><b>06 경양·타라</b></li><li><b>07 화성·영성</b></li><li><b>08 지공·지겁</b></li><li><b>09 맺음: 작은 별이 여러 개이거나 없을 때</b></li></ol>",sb)});
+  var sb=$('#series-btn');if(sb)sb.addEventListener('click',function(){open('사주·자미두수 이야기 연재 목차',"<p class=\"ph-n\" style=\"margin-top:0\">제목과 순서는 연재 준비 중 바뀔 수 있습니다.</p><ol><li><b>여덟 글자 읽는 법</b> 13회</li><li><b>열두 궁 읽는 법</b> 15회</li><li><b>일주 읽는 법</b> 15회</li><li><b>명궁의 큰 별</b> 16회</li><li><b>신살 읽는 법</b> 9회</li><li><b>명궁의 작은 별</b> 9회</li><li><b>자미의 시간 읽기</b> 4회</li><li><b>리포트 읽는 법</b> 3회</li><li><b>용어 한 줄 사전</b> 20회</li></ol>",sb)});
   $$('#faq details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)$$('#faq details').forEach(function(o){if(o!==d)o.open=false})})});
 })();
 </script>
 <script>
 /* 12-06 v7 후보: 내 일주 찾기. 아래 @@CALC 블록과 맛보기 데이터는 시안_v2 내일주찾기.html에서 그대로 옮김(검증: 시안_v2 _빌드 verify_b.js 표본).
-   입력값은 저장(localStorage·쿠키)·전송(fetch·form 전송)·주소(URL) 어디에도 넣지 않는다. 저장 이미지는 이 브라우저에서 그려 내려받는다 */
+   입력값은 저장(localStorage·쿠키)·전송(fetch·form 전송)·주소(URL) 어디에도 넣지 않는다. (12-07 v7e: 저장 이미지는 없앰, 문장 복사만) */
 var JF_ILJU=[
   {"no":1,"ko":"갑자","hz":"甲子","el":"木","type":["배운 것을 곧장 펼쳐 보는","물가의 큰 나무 같은 사람"],"kw":["흡수력","자신감","첫걸음"]},
   {"no":2,"ko":"을축","hz":"乙丑","el":"木","type":["말없이 계획을 세워 버티는","언 땅의 풀 같은 사람"],"kw":["인내","신념","신중함"]},
@@ -1755,6 +1840,7 @@ function iljuByTime(M, y, m, d, h, mi) {
     $('jf-day').textContent=dayText;
     var un=$('jf-unk-n');un.textContent=note||'';un.hidden=!note;
     $('jf-std').hidden=!(y>=1954&&y<=1961);
+    jf2Out(false);$('jf-cp').textContent='';
     out.hidden=false;
   }
   f.addEventListener('submit',function(e){
@@ -1783,61 +1869,86 @@ function iljuByTime(M, y, m, d, h, mi) {
       clearTimeout(wt);if(my!==seq)return;$('jf-wait').hidden=true;go.disabled=false;fallback();
     });
   });
-  /* 저장 이미지(1080×1350): 일주·맛보기·워드마크·주소만. 생년월일·시각은 넣지 않는다 */
-  var SANS='Pretendard,"Pretendard Variable","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif',SERIF='"Noto Serif KR","Noto Serif CJK KR",Batang,serif';
-  function wordmark(){
-    return new Promise(function(ok){
-      var src=d.querySelector('.top .brand svg')||d.querySelector('.brand svg');if(!src||!window.XMLSerializer){ok(null);return;}
-      var c=src.cloneNode(true),vb=(c.getAttribute('viewBox')||'0 0 242 61').split(/[\s,]+/).map(Number);
-      c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',String(vb[2]*2));c.setAttribute('height',String(vb[3]*2));
-      var u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml'})),im=new Image();
-      im.onload=function(){ok(im);setTimeout(function(){URL.revokeObjectURL(u);},0);};im.onerror=function(){URL.revokeObjectURL(u);ok(null);};im.src=u;
+  /* 12-07 v7e: 문장 복사·공유(차8 가). 문장에는 일주 이름과 주소만 넣는다. 생년월일·시각은 넣지 않는다. 휴대폰에서 navigator.share가 있으면 공유창, 아니면 클립보드. 아무 곳에도 저장하지 않는다 */
+  var HOME_URL='https://unseenline.kr';
+  function copyOld(t){
+    return new Promise(function(ok,no){
+      try{var ta=d.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';d.body.appendChild(ta);ta.select();var r=d.execCommand('copy');ta.remove();r?ok():no();}catch(x){no();}
     });
   }
-  function fonts(r){
-    if(!d.fonts||!d.fonts.load)return Promise.resolve();
-    var p=Promise.all([d.fonts.load('800 52px '+SANS,r.type.join('')+r.ko+'일주맛보기'),d.fonts.load('600 150px '+SERIF,r.hz+r.el)]).catch(function(){});
-    return Promise.race([p,new Promise(function(ok){setTimeout(ok,1500);})]);
+  function copyText(t){
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(function(){return copyOld(t);});
+    return copyOld(t);
   }
-  function rr(x,c,y,w,h,rad){x.beginPath();x.moveTo(c+rad,y);x.arcTo(c+w,y,c+w,y+h,rad);x.arcTo(c+w,y+h,c,y+h,rad);x.arcTo(c,y+h,c,y,rad);x.arcTo(c,y,c+w,y,rad);x.closePath();}
-  function fit(x,t,font,px,max){var s=px;do{x.font=font.replace('#',s);if(x.measureText(t).width<=max)break;s-=2;}while(s>20);return s;}
-  function draw(r,wm){
-    var W=1080,H=1350,cv=d.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
-    x.fillStyle='#1c1b19';x.fillRect(0,0,W,H);
-    x.textBaseline='alphabetic';x.textAlign='left';
-    x.fillStyle='#c9c6be';x.font='700 34px '+SANS;x.fillText('나의 일주 · '+r.no+' / 60',80,140);
-    var C=210,X0=80,Y0=190;x.strokeStyle='#4a4842';x.lineWidth=2;x.strokeRect(X0,Y0,C*2,C);
-    x.beginPath();x.moveTo(X0+C,Y0);x.lineTo(X0+C,Y0+C);x.stroke();
-    x.fillStyle='#f36458';x.fillRect(X0+C*2+36,Y0+C-24,24,24);
-    x.fillStyle='#f3f1ec';x.font='600 156px '+SERIF;x.textAlign='center';x.textBaseline='middle';
-    x.fillText(r.hz.charAt(0),X0+C/2,Y0+C/2+8);x.fillText(r.hz.charAt(1),X0+C*1.5,Y0+C/2+8);
-    x.textAlign='left';x.textBaseline='alphabetic';
-    var ty=Y0+C+120;rr(x,80,ty-50,64,64,12);x.fillStyle=ELC[r.el]||'#b3b0a8';x.fill();
-    x.fillStyle='#1c1b19';x.font='700 40px '+SERIF;x.textAlign='center';x.fillText(r.el,112,ty-4);x.textAlign='left';
-    x.fillStyle='#f3f1ec';x.font='800 64px '+SANS;x.fillText(r.ko+'일주',164,ty);
-    var bx=80,by=ty+60,bw=W-160,bh=400;rr(x,bx,by,bw,bh,24);x.fillStyle='#33322d';x.fill();
-    x.fillStyle='#f36458';x.fillRect(bx,by+24,6,bh-48);
-    x.fillStyle='#c9c6be';x.font='700 30px '+SANS;x.fillText('일주 맛보기',bx+48,by+72);
-    x.fillStyle='#f3f1ec';var fs=Math.min(fit(x,r.type[0],'800 #px '+SANS,52,bw-96),fit(x,r.type[1],'800 #px '+SANS,52,bw-96));x.font='800 '+fs+'px '+SANS;
-    x.fillText(r.type[0],bx+48,by+150);x.fillText(r.type[1],bx+48,by+150+fs*1.35);
-    var cx=bx+48,cy=by+bh-112;x.font='700 34px '+SANS;
-    r.kw.forEach(function(k){var w=x.measureText(k).width+52;rr(x,cx,cy,w,62,31);x.strokeStyle='#6a685f';x.lineWidth=2;x.stroke();x.fillStyle='#f3f1ec';x.fillText(k,cx+26,cy+43);cx+=w+14;});
-    x.fillStyle='#c9c6be';x.font='500 26px '+SANS;
-    x.fillText('사주명리 이론에 따른 일주 풀이이며 미래를 단정하지 않습니다.',80,by+bh+70);
-    x.fillText('일주는 태어난 날 하나로 본 것이라 사람 전체를 뜻하지 않습니다.',80,by+bh+110);
-    x.fillStyle='#46443e';x.fillRect(80,H-150,W-160,2);
-    if(wm){var wh=56,ww=wm.width/wm.height*wh;x.drawImage(wm,80,H-110,ww,wh);}else{x.fillStyle='#f3f1ec';x.font='800 48px '+SANS;x.fillText('UNLN',80,H-62);}
-    x.fillStyle='#e4e1d9';x.font='700 32px '+SANS;x.textAlign='right';x.fillText('unseenline.kr',W-80,H-70);x.textAlign='left';
-    return cv;
+  function shareOrCopy(t,st){
+    function say(m){st.textContent='';setTimeout(function(){st.textContent=m;},30);}
+    function cp(){copyText(t).then(function(){say('복사했습니다');},function(){say('복사하지 못했습니다. 문장을 직접 선택해 복사해 주세요.');});}
+    if(navigator.share&&window.matchMedia&&matchMedia('(pointer:coarse)').matches){navigator.share({text:t}).then(function(){},function(e){if(!e||e.name!=='AbortError')cp();});}
+    else cp();
   }
-  $('jf-save').addEventListener('click',function(){
-    var r=cur;if(!r)return;var b=this;b.disabled=true;
-    Promise.all([wordmark(),fonts(r)]).then(function(v){
-      var cv=draw(r,v[0]),name='UNLN_일주_'+(r.no<10?'0':'')+r.no+'_'+r.ko+'.png';
-      function go(u,rev){var a=d.createElement('a');a.href=u;a.download=name;d.body.appendChild(a);a.click();a.remove();if(rev)setTimeout(function(){URL.revokeObjectURL(u);},4000);}
-      if(cv.toBlob)cv.toBlob(function(bl){if(bl)go(URL.createObjectURL(bl),true);b.disabled=false;},'image/png');else{go(cv.toDataURL('image/png'),false);b.disabled=false;}
-    }).catch(function(){b.disabled=false;});
+  $('jf-copy').addEventListener('click',function(){
+    var r=cur;if(!r)return;
+    shareOrCopy('나의 일주는 '+r.ko+'일주('+r.hz+')입니다.\n'+HOME_URL,$('jf-cp'));
   });
+
+  /* 12-07 v7e: 가까운 사람 일주 같이 보기(아5 가). 계산은 위 일주 계산 함수와 번들을 그대로 쓴다. 저장 없음 */
+  var GEN={'木':'火','火':'土','土':'金','金':'水','水':'木'},CTL={'木':'土','土':'水','水':'火','火':'金','金':'木'};
+  function jong(c,a,b){return '木金'.indexOf(c)>=0?a:b;}
+  function relLine(a,b){
+    if(a===b)return '두 일간은 같은 '+a+'입니다.';
+    var x,y,v;
+    if(GEN[a]===b){x=a;y=b;v='생';}else if(GEN[b]===a){x=b;y=a;v='생';}else if(CTL[a]===b){x=a;y=b;v='극';}else{x=b;y=a;v='극';}
+    return '두 일간은 '+a+jong(a,'과','와')+' '+b+jong(b,'으로','로')+', '+x+jong(x,'이','가')+' '+y+jong(y,'을','를')+' '+v+'하는 관계입니다.';
+  }
+  var p2={out:$('jf2-out'),err:$('jf2-err'),wait:$('jf2-wait'),n:$('jf2-n'),cp:$('jf2-cp')},seq2=0,pText='';
+  function jf2Out(on){p2.out.hidden=!on;if(!on){pText='';p2.cp.textContent='';p2.n.hidden=true;}}
+  function jf2Reset(){
+    seq2++;['jf2-y','jf2-m','jf2-d','jf2-t'].forEach(function(id){$(id).value='';});
+    $('jf2-unk').checked=false;$('jf2-t').disabled=false;$('jf2-go').disabled=false;
+    p2.err.hidden=true;p2.wait.hidden=true;jf2Out(false);
+  }
+  $('jf2-open').addEventListener('click',function(){
+    var box=$('jf2'),open=box.hidden;
+    box.hidden=!open;this.setAttribute('aria-expanded',open?'true':'false');
+    if(open)$('jf2-y').focus();else jf2Reset();
+  });
+  $('jf2-clr').addEventListener('click',function(){jf2Reset();$('jf2-y').focus();});
+  $('jf2-unk').addEventListener('change',function(){$('jf2-t').disabled=this.checked;});
+  function jf2Fail(msg){p2.err.textContent=msg;p2.err.hidden=false;jf2Out(false);}
+  function jf2Show(idx,note){
+    var me=cur,he=JF_ILJU[idx];if(!me)return;
+    p2.err.hidden=true;
+    var l1='나는 '+me.ko+'일, 가까운 사람은 '+he.ko+'일입니다.',l2=relLine(me.el,he.el),l3='일주는 태어난 날 하나로 본 것이라 사람 전체를 뜻하지 않습니다.';
+    $('jf2-l1').textContent=l1;$('jf2-l2').textContent=l2;$('jf2-l3').textContent=l3;
+    p2.n.textContent=note||'';p2.n.hidden=!note;
+    pText=l1+'\n'+l2+'\n'+l3+'\n'+HOME_URL;
+    p2.cp.textContent='';p2.out.hidden=false;
+  }
+  $('jf2-f').addEventListener('submit',function(e){
+    e.preventDefault();
+    var my=++seq2;
+    var y=num('jf2-y'),m=num('jf2-m'),dd=num('jf2-d'),unk=$('jf2-unk').checked,ts=unk?'':$('jf2-t').value.replace(/\s/g,''),tm=null;
+    p2.wait.hidden=true;
+    if(isNaN(y)||isNaN(m)||isNaN(dd)){jf2Fail('년·월·일을 숫자로 넣어 주세요.');return;}
+    if(y<1900||y>2100){jf2Fail('1900년부터 2100년 사이의 날짜를 넣어 주세요.');return;}
+    var dim=new Date(Date.UTC(y,m,0)).getUTCDate();
+    if(m<1||m>12||dd<1||dd>dim){jf2Fail(y+'년 '+m+'월에는 '+dd+'일이 없습니다. 날짜를 확인해 주세요.');return;}
+    if(ts){tm=jfTime(ts);if(!tm){jf2Fail('태어난 시각은 23:10처럼 넣어 주세요(0:00~23:59). 모르면 「시각 모름」을 체크하세요.');return;}}
+    var base=iljuIndex(y,m,dd);
+    if(!tm){jf2Show(base,'태어난 시각 없이 날짜만으로 봤습니다. 밤 11시 이후 출생이면 다음 날 일주일 수 있습니다.');return;}
+    var go=$('jf2-go');
+    var wt=setTimeout(function(){if(my===seq2)p2.wait.hidden=false;},150);
+    go.disabled=true;
+    loadBundle().then(function(M){
+      clearTimeout(wt);if(my!==seq2)return;p2.wait.hidden=true;go.disabled=false;
+      var q;try{q=iljuByTime(M,y,m,dd,tm[0],tm[1]);}catch(x){jf2Show(base,'계산 파일을 불러오지 못해 날짜만으로 봤습니다.');return;}
+      jf2Show(q.idx,'');
+    },function(){
+      clearTimeout(wt);if(my!==seq2)return;p2.wait.hidden=true;go.disabled=false;
+      jf2Show(base,'계산 파일을 불러오지 못해 날짜만으로 봤습니다. 밤 11시 이후 출생이면 다음 날 일주일 수 있습니다.');
+    });
+  });
+  $('jf2-copy').addEventListener('click',function(){if(pText)shareOrCopy(pText,p2.cp);});
 })();
 </script>
 </body>
