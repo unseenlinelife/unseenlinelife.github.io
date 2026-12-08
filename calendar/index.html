@@ -86,12 +86,18 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
 .btn:hover { background: var(--ctl-hover); }
 .btn:active { background: var(--ctl-press); }
 .btn[disabled] { opacity: .45; cursor: default; }
-.seg { display: flex; max-width: 480px; margin: 0 auto 12px; border: 1px solid var(--ui-line); border-radius: 999px; padding: 3px; background: var(--ctl-bg); }
+/* 12-08 요45(사용자 지시): BLACK·WHITE 전환은 작은 알약. 값 = 브랜드디자인 v2 「홈페이지 조작 요소」. 보이는 높이 32px, 누르는 영역 44px */
+:root { --seg-bg: #efede6; --seg-ink: #62625b; --seg-on: #211922; --seg-on-ink: #fbfaf7; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --seg-bg: #3a3934; --seg-ink: #c9c6be; --seg-on: #f3f1ec; --seg-on-ink: #2a2925; } }
+:root[data-theme="dark"] { --seg-bg: #3a3934; --seg-ink: #c9c6be; --seg-on: #f3f1ec; --seg-on-ink: #2a2925; }
+.seg { display: flex; justify-content: center; align-items: center; height: 44px; max-width: 480px; margin: 0 auto 12px; }
+.seg span { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--seg-bg); }
 .seg button {
-  appearance: none; -webkit-appearance: none; flex: 1 1 0; height: 44px; border: 0; border-radius: 999px;   /* v11(Aside 8번): 바깥 테두리 포함 48px */
-  background: transparent; color: var(--ui-ink); font: 600 14px/1 var(--f-sans); cursor: pointer; touch-action: manipulation;
+  appearance: none; -webkit-appearance: none; position: relative; min-width: 112px; height: 32px; padding: 0 12px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--seg-ink); font: 400 13px/1 var(--f-sans); cursor: pointer; touch-action: manipulation;
 }
-.seg button[aria-pressed="true"] { background: var(--ui-ink); color: var(--desk); }
+.seg button::before { content: ""; position: absolute; left: 0; right: 0; top: -6px; bottom: -6px; }
+.seg button[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-ink); font-weight: 700; }
 .cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 460px)); justify-content: center; gap: 32px; }
 .col { margin: 0; min-width: 0; }
 .col h2 { margin: 0 0 10px; font: 600 15px/1.3 var(--f-sans); }
@@ -776,8 +782,7 @@ body { margin: 0; background: var(--desk); color: var(--ui-ink); font: 400 14px/
   </div>
   <div class="birth"><label for="bcal">내 생일</label><select id="bcal" aria-label="양력 음력"><option value="S">양력</option><option value="L">음력</option></select><input type="date" id="birth" aria-label="양력 생일"><span class="blun" id="blun" hidden><input type="number" id="ly" inputmode="numeric" placeholder="년" aria-label="음력 생년"><select id="lm" aria-label="음력 월"></select><select id="ld" aria-label="음력 일"></select><label class="lp"><input type="checkbox" id="leap">윤달</label></span><span class="btm"><input type="time" id="btime" aria-label="태어난 시각" disabled><label class="lp"><input type="checkbox" id="btu" checked>시각을 몰라요</label></span><button type="button" class="btn" id="birth-x" aria-label="저장한 생일 지우기" hidden>생일 지우기</button><span class="bhint" id="bhint" aria-live="polite" hidden>밤 11시 무렵에 태어났다면 시각을 넣어 주세요. 일주가 바뀔 수 있습니다.</span><span class="bmsg" id="bmsg" role="status"></span></div>
   <div class="seg" role="group" aria-label="볼 스타일">
-    <button type="button" data-v="a" aria-pressed="false">BLACK</button>
-    <button type="button" data-v="b" aria-pressed="true">WHITE</button>
+    <span><button type="button" data-v="a" aria-pressed="false">BLACK</button><button type="button" data-v="b" aria-pressed="true">WHITE</button></span>
   </div>
 
   <svg class="defs" aria-hidden="true" focusable="false">
