@@ -11,6 +11,11 @@
 <meta property="og:site_name" content="언씬라인">
 <meta property="og:title" content="언씬라인 · 사주명리×자미두수 리포트">
 <meta property="og:description" content="사주명리와 자미두수를 근거와 해석으로 나눠 읽는 곳. 언씬라인."><!-- 12-07 v7e: 다30 -->
+<meta property="og:image" content="https://unseenline.kr/og-1200x630.png"><!-- 12-08 v7f: 요27(30 브랜딩 파일, 다29 가) -->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="언씬라인 워드마크">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1c1b19">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="언씬라인">
@@ -301,6 +306,7 @@ table.pc{width:var(--full);border-collapse:separate;border-spacing:4px;margin:0 
 .step ul{padding-left:18px}
 .step li{margin:6px 0;padding:4px 8px;border-radius:var(--r-s);transition:background-color .2s}
 .step li.hl{background:var(--red-tint)}
+.step .use-k{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--muted)}.step ul.use-l{margin:2px 0 0}/* 12-08 v7f: 요31 활용 줄 */
 .step .ev-line{margin:10px 0 6px;line-height:1.9;font-size:13px}
 .ev-line .k{font-weight:700;color:var(--muted);margin-right:2px}
 .js .ev-line code.ev[data-cells]{cursor:pointer}
@@ -694,6 +700,30 @@ footer{padding:26px 0 30px;font-size:13px}
 }}
 .prods .prod>.wl-n{margin:6px 0 0} /* 12-07 v7e-2: .card p 여백 규칙에 눌려 버튼에 붙어 있던 안내 줄 띄움 */
 </style>
+<style id="v7f-css">
+/* 12-08 v7f: 요24 공유 카드 화면 표시(내 일주 찾기 결과 안, 결과가 나온 뒤에만). 기존 토큰만, 움직임 없음. card/index.html과 같은 규칙 */
+@font-face{font-family:"UNLN Serif";src:url(card/a/serif600.woff2) format("woff2");font-weight:600;font-display:block}
+.jf-card{width:min(320px,100%);margin:0 0 10px}
+/* 12-08 v7f-2: [문장 복사 | 공유 카드 보기] 두 버튼은 좁은 화면(≤420)에서도 같은 폭으로 나란히. 펼친 상태는 눌린 색(움직임 없음) */
+.jf-share{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:320px}
+.jf-share .btn{min-width:0;padding:0 10px}
+.jf .jf-share #jf-card-open[aria-expanded="true"]{background:var(--d-text);border-color:var(--d-text);color:var(--ink)}
+.jf-card:not([hidden])+.jf-acts{margin-top:2px}
+#jf{scroll-margin-top:64px} /* 카드 보기 주소의 「내 일주 찾기」(index.html#jf)로 왔을 때 PC 상단바(52px)에 제목이 가리지 않게 */
+.sc-tg{display:grid;gap:8px;margin:0 0 10px}
+.sc-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1.5px solid var(--d-waist);border-radius:var(--r-m);overflow:hidden}
+.sc-seg[hidden]{display:none}
+.sc-seg button{min-height:44px;margin:0;padding:0 8px;border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:700;color:var(--d-body);cursor:pointer}
+.sc-seg button+button{border-left:1.5px solid var(--d-waist)}
+.sc-seg button[aria-pressed="true"]{background:var(--d-text);color:var(--ink)}
+.sc-seg button:focus-visible{outline:2px solid var(--red-dk);outline-offset:-4px;border-radius:var(--r-s)}
+.sc-cv{border:1px solid var(--d-line);border-radius:var(--r-s);overflow:hidden;background:var(--d-card)}
+.sc-cv canvas{display:block;width:100%;height:auto}
+.sc-what{margin:8px 0 0;font-size:12.5px;color:var(--d-sub)}
+/* 12-08 v7f: 요22 신호 배지 알약 폭 통일(글자는 그대로). 전: min-width:72px(Pretendard에서는 셋 다 72, 대체 글꼴이면 강한·참고 신호가 76.6으로 늘어 엇갈림 72와 달라짐).
+   가장 긴 배지(강한 신호·참고 신호) 실측: Pretendard 67.9, Noto Sans KR 71.5, 맑은 고딕 76.6 → 고정 폭 80px. 높이는 기존 line-height·padding 그대로 */
+.bdg{width:80px;min-width:0}
+</style>
 </head>
 <body>
 <script>(function(){try{if(!matchMedia('(max-width: 767px)').matches||location.hash.length>1||sessionStorage.getItem('unln-intro')==='1'||sessionStorage.getItem('unln-start-seen')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('unln-start-seen','1')}catch(e){return}document.documentElement.classList.add('unln-intro-on');var d=document.createElement('div');d.id='unln-intro';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','언씬라인 소개 화면. 누르면 건너뜁니다');d.innerHTML='<div class="unln-intro-stage" aria-hidden="true"></div><button type="button" class="unln-skip">건너뛰기</button>';document.body.insertBefore(d,document.body.firstChild);try{d.querySelector('button').focus({preventScroll:true})}catch(e){}setTimeout(function(){var x=document.getElementById('unln-intro');if(x){x.parentNode.removeChild(x);document.documentElement.classList.remove('unln-intro-on')}},12000)})();</script>
@@ -820,13 +850,21 @@ footer{padding:26px 0 30px;font-size:13px}
             <ul class="jf-kw" id="jf-kw" aria-label="키워드"></ul>
           </section>
           <p class="jf-disc">사주명리 이론에 따른 일주 풀이이며 미래를 단정하지 않습니다. 일주는 태어난 날 하나로 본 것이라 사람 전체를 뜻하지 않습니다.</p>
-          <div class="jf-acts">
+          <!-- 12-08 v7f-2: 혼잡 정리 1안. 공유 카드는 기본으로 접어 두고 「문장 복사」 옆 「공유 카드 보기」를 눌렀을 때만 이 줄 바로 아래에 펼침(다시 누르면 접힘, aria-expanded, 움직임 없음).
+               카드가 버튼 바로 아래에 오도록 버튼 줄을 둘로 나눔: [문장 복사 | 공유 카드 보기] → 복사 알림 → (카드) → [무료 기질카드 신청 | 카카오톡 채널로 문의]. 네 버튼 순서는 그대로.
+               전(v7f): 면책 아래에 카드가 늘 펼쳐져 있고 그 아래 버튼 세 개 한 줄 -->
+          <div class="jf-acts jf-share">
             <!-- 12-07 v7e: 차8 가. 「카드 이미지 저장」(#jf-save)과 캔버스 그리기 코드를 없애고 문장 복사로 바꿈 -->
             <button type="button" class="btn btn-paper" id="jf-copy">문장 복사</button>
+            <button type="button" class="btn btn-line" id="jf-card-open" aria-expanded="false" aria-controls="jf-card">공유 카드 보기</button>
+          </div>
+          <p class="jf-sm" id="jf-cp" role="status"></p>
+          <!-- 12-08 v7f: 요24 공유 카드 C1(내 일주)·C2(한 줄) 화면 표시. 캔버스에만 그림. 이미지 저장 버튼 없음(차8 가), 공유는 위 「문장 복사」의 카드 보기 주소로. v7f-2: 처음 펼칠 때 card/share.js를 불러옴 -->
+          <div class="jf-card" id="jf-card" hidden></div>
+          <div class="jf-acts">
             <a class="btn btn-primary" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">무료 기질카드 신청</a>
             <a class="btn btn-line" href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의</a>
           </div>
-          <p class="jf-sm" id="jf-cp" role="status"></p>
           <!-- 12-07 v7e: 아5 가. 가까운 사람 일주 같이 보기. 저장 없음, 입력을 지우면 사라짐 -->
           <div class="jf-p">
             <button type="button" class="jf-lnk" id="jf2-open" aria-expanded="false" aria-controls="jf2">가까운 사람 일주도 같이 보기</button>
@@ -1035,13 +1073,16 @@ footer{padding:26px 0 30px;font-size:13px}
         <div class="step">
           <p class="step-no">STEP 12 · 사주명리 × 자미두수</p>
           <h4 class="step-title">재물 구조</h4>
-          <p class="step-q">돈을 버는 방식, 모으는 방식, 새기 쉬운 지점은 어떤 경향인가</p>
+          <p class="step-q">돈을 버는 방식, 모으는 방식, 새기 쉬운 지점은 어떤 경향인가 <span class="bdg strong">강한 신호</span></p><!-- 12-08 v7f: 요31(10·50). Step 전체 판정 1개를 질문 줄 끝에(04 템플릿 54행), 풀이 줄 끝 배지 3개는 뺌 -->
           <p class="concl"><strong>재물로 가는 길이 시지 巳 한 곳에 모여 있고, 같은 기운(비견)이 많아 얻은 몫을 나눠 쓰기 쉬운 구조입니다.</strong></p>
           <ul>
-            <li data-li="1">버는 방식: 시지 巳 속에 기술과 활동의 기운(상관 丙)과 재물의 기운(정재 戊)이 함께 있어, 활동을 거쳐 재물로 이어지는 식상생재의 길이 열려 있습니다. 자미두수 재백궁의 자미(묘)·화과도 재물을 격과 평판을 갖춰 다루려는 같은 방향입니다. <span class="bdg strong">강한 신호</span></li>
-            <li data-li="2">모으는 방식: 재물을 담아 두는 창고 글자(辰戌丑未)가 사주에 없어, 쌓아 두는 일은 의식적으로 구조를 만들 때 안정되는 편입니다. 명궁의 천부(묘)는 모아 두고 지키는 쪽을 받쳐 주지만, 창고를 보는 기준은 유파마다 달라 참고로 둡니다. <span class="bdg ref">참고 신호</span></li>
-            <li data-li="3">새기 쉬운 지점: 년간 乙과 월지·일지 卯가 일간과 같은 木(비견)이라 월간 己 편재 한 글자를 여럿이 나눠 갖는 몫 나누기 구조이고, 재물의 길인 시지 巳도 년지 亥와 부딪힙니다(巳亥충). 자미두수 재백궁의 지공도 소모와 비움을 가리켜 같은 방향입니다. 공동 비용과 정산 기준을 글로 정해 두시기를 권합니다. <span class="bdg strong">강한 신호</span></li>
+            <li data-li="1">버는 방식: 시지 巳 속에 기술과 활동의 기운(상관 丙)과 재물의 기운(정재 戊)이 함께 있어, 활동을 거쳐 재물로 이어지는 식상생재의 길이 열려 있습니다. 자미두수 재백궁의 자미(묘)·화과도 재물을 격과 평판을 갖춰 다루려는 같은 방향입니다.</li>
+            <li data-li="2">모으는 방식: 재물을 담아 두는 창고 글자(辰戌丑未)가 사주에 없어, 쌓아 두는 일은 의식적으로 구조를 만들 때 안정되는 편입니다. 명궁의 천부(묘)는 모아 두고 지키는 쪽을 받쳐 주지만, 창고를 보는 기준은 유파마다 달라 참고로 둡니다.</li>
+            <li data-li="3">새기 쉬운 지점: 년간 乙과 월지·일지 卯가 일간과 같은 木(비견)이라 월간 己 편재 한 글자를 여럿이 나눠 갖는 몫 나누기 구조이고, 재물의 길인 시지 巳도 년지 亥와 부딪힙니다(巳亥충). 자미두수 재백궁의 지공도 소모와 비움을 가리켜 같은 방향입니다.</li>
           </ul>
+          <!-- 12-08 v7f: 요31 「활용」 2줄(10 `홈샘플_활용2줄_요31_261208.md`, 50 확인). li 3 끝 문장 「공동 비용과 정산 기준을 글로 정해 두시기를 권합니다.」는 활용 1줄과 겹쳐 뺌(50 권고, 10 이견 없음, 60 결정) -->
+          <p class="use-k">활용</p>
+          <ul class="use-l"><li>들어온 몫을 쓸 돈과 따로 둘 돈으로 나누는 날을 달마다 하루 잡아 두십시오.</li><li>지출이 늘어난 달은 이유를 한 줄 적어 두고 다음 달에 다시 비교해 보십시오.</li></ul>
           <p class="ev-line"><span class="k">근거</span> <code class="ev" data-cells="h-z h-sz" data-li="1">시지 巳 지장간 丙 상관</code> → <code class="ev" data-cells="m-g m-sg h-z" data-li="1 3">월간 己 편재·巳 지장간 戊 정재</code> · <code class="ev" data-cells="h-z d-z m-z y-z" data-li="2">지지 巳卯卯亥 · 창고 글자 없음</code> · <code class="ev" data-cells="" data-li="2">명궁 戌 천부(묘)</code> · <code class="ev" data-cells="y-g d-g m-z d-z" data-li="3">木 4 · 비견</code> · <code class="ev" data-cells="h-z y-z" data-li="3">巳亥 충</code> · <code class="ev" data-cells="" data-li="1 3">재백궁 午 자미(묘) 화과, 지공</code></p>
           <p class="note">재물을 다루는 방식의 경향이며, 특정 투자·계약·매매에 대한 판단이 아닙니다.</p>
         </div>
@@ -1115,8 +1156,8 @@ footer{padding:26px 0 30px;font-size:13px}
         </ul>
         <details>
           <summary>포함 Step 보기</summary>
-          <!-- 12-07 v7d1: Step 이름만, 묶음 제목·설명 문장 제거 -->
-          <ol><li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li><b>Step 3</b> 수호와 특수 조건</li><li><b>Step 4</b> 지지의 변화</li><li><b>Step 5</b> 살리는 기운과 피할 기운</li><li><b>Step 6</b> 선천 본질</li><li><b>Step 7</b> 핵심궁</li><li><b>Step 8</b> 12궁 스캔</li><li><b>Step 9</b> 인과 구조</li><li><b>Step 10</b> 미시 타이밍</li><li><b>Step 11</b> 커리어 흐름</li><li><b>Step 12</b> 재물 구조</li><li><b>Step 13</b> 대운·대한 흐름</li><li><b>Step 14</b> 업상·물상대체와 생활처방</li></ol>
+          <!-- 12-07 v7d1: Step 이름만, 묶음 제목·설명 문장 제거 / 12-08 v7f: 너1 나(사용자 답 12-08 08:19)로 묶음 제목 되살림. 첫째만 새 이름 「사주 원국 읽기」, 둘째·셋째는 v7d 이름 그대로. 설명 문장은 v7d1대로 넣지 않음 -->
+          <div class="ph-list"><h4>사주 원국 읽기 · Step 1~5</h4><ol><li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li><b>Step 3</b> 수호와 특수 조건</li><li><b>Step 4</b> 지지의 변화</li><li><b>Step 5</b> 살리는 기운과 피할 기운</li></ol><h4>자미두수로 본 세부 · Step 6~10</h4><ol><li><b>Step 6</b> 선천 본질</li><li><b>Step 7</b> 핵심궁</li><li><b>Step 8</b> 12궁 스캔</li><li><b>Step 9</b> 인과 구조</li><li><b>Step 10</b> 미시 타이밍</li></ol><h4>사주·자미두수로 본 흐름 · Step 11~14</h4><ol><li><b>Step 11</b> 커리어 흐름</li><li><b>Step 12</b> 재물 구조</li><li><b>Step 13</b> 대운·대한 흐름</li><li><b>Step 14</b> 업상·물상대체와 생활처방</li></ol></div>
         </details>
         <!-- 12-07 v7c: 예약 대기 자리. 주소는 WAITLIST_FORM_URL -->
 <a class="btn btn-wait wl-b" data-wl="btn-paper" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다.">오픈 준비 중 · 예약 대기 신청</a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
@@ -1215,8 +1256,8 @@ footer{padding:26px 0 30px;font-size:13px}
     <div class="card more" aria-labelledby="h-more">
       <p class="mh"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg><strong id="h-more">사주·자미두수 이야기 더 보기</strong></p>
       <p>리포트를 신청하기 전에 읽어 볼 수 있는 연재입니다. 어려운 용어를 카드 한 장씩으로 풀어 쓰고, 리포트에 쓰는 표기와 같은 방식(근거 글자·별을 함께 적기)으로 설명합니다.</p>
-      <!-- 12-07 v7d1: 옛 연재 이름 소개 목록 제거, 연재 이름은 「연재 목차 보기」 창 하나로(50 SNS 발행 순서 v19 기준) -->
-      <p style="margin:6px 0 10px"><button class="btn btn-ink" type="button" id="series-btn">연재 목차 보기 (9개 연재 · 104회)</button></p>
+      <!-- 12-07 v7d1: 옛 연재 이름 소개 목록 제거, 연재 이름은 「연재 목차 보기」 창 하나로. 12-08 요33: 50 연재_이름_순서_확정_261208 1·2절 기준(기본편 1~4·공통·심화편 5~9. 용어 한 줄 사전은 확정 문서에 없어 v19대로 둠(50 확인 중)), 회 수는 50 발행순서 v20 기준(12-08 결정표 더10 가 자미 심화 5·4·4·4, 더11 가 「신궁과 공궁 읽는 법」) -->
+      <p style="margin:6px 0 10px"><button class="btn btn-ink" type="button" id="series-btn">연재 목차 보기</button></p>
       <p class="small">연재는 풀이의 예시이며 개인 명식에 대한 판단이 아닙니다. 블로그·인스타그램·스레드에서 보실 수 있습니다.</p>
       <div class="actions sns"><a class="btn btn-line" href="https://blog.naver.com/unseenline" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-blog"/></svg>블로그</a><a class="btn btn-line" href="https://www.instagram.com/unseenline.kr/" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg>인스타그램</a><a class="btn btn-line" href="https://www.threads.com/@unseenline.kr" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-at"/></svg>스레드</a><a class="btn btn-line" href="https://pf.kakao.com/_teYvX" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널</a></div>
     </div>
@@ -1279,8 +1320,8 @@ footer{padding:26px 0 30px;font-size:13px}
         <dt>이용안내</dt>
         <dd><a href="guide.html">환불, AI 활용 고지, 개인정보 처리 안내</a></dd>
         <dt>사업자 정보</dt>
-        <!-- 바꿀 위치: 사업자 정보 (상호, 대표자, 사업자등록번호, 통신판매업 신고번호, 주소, 연락처) -->
-        <dd>사업자 등록 후 표기합니다. 자세한 내용은 <a href="guide.html#s6">이용안내</a>를 참고해 주세요.</dd>
+        <!-- 12-08 v7f 요38: 값 4개는 사업자정보_채우기.js로 넣음. 전화·전자우편은 사용자가 만든 뒤 더함(그 전 연락처는 카카오톡 채널) -->
+        <dd>상호 언씬라인 · 대표자 이승현<br>사업자등록번호 207-58-01052<br>통신판매업 신고 면제(간이과세자)<br>사업장 주소 서울특별시 송파구 오금로11길 55, 214-60호(방이동, 현대주상복합빌딩)<br>전화 <a href="tel:07045717236">070-4571-7236</a> · 전자우편 <a href="mailto:contact@unseenline.kr">contact@unseenline.kr</a><br>문의 카카오톡 채널 '언씬라인'<!-- 12-08 사용자 확정 카2·카3, 20이 더함 --><br>호스팅 제공 Cloudflare, Inc.<!-- 12-08 요38 20: 전자상거래법 시행령 제11조의4 호스팅 제공자 상호 [20 요약] --><br>자세한 내용은 <a href="guide.html#s6">이용안내</a>에 있습니다.</dd>
         <dt>문의</dt>
         <!-- 바꿀 위치: 카카오톡 채널 주소 (href) -->
         <dd><a href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의하기</a></dd>
@@ -1706,7 +1747,7 @@ var ht=document.getElementById('hk-today');if(ht){var q=((jdn(ty,tm,td)+49)%60+6
   $('#sheet-x').addEventListener('click',close);bg.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classList.contains('open'))close()});
   $$('.prod details').forEach(function(d){var s=$('summary',d);s.addEventListener('click',function(e){e.preventDefault();var t=$('h3',d.closest('.prod')).childNodes[0].textContent.trim();open(t+' · 포함 Step',$('.ph-list,ol',d).outerHTML,s)})});
-  var sb=$('#series-btn');if(sb)sb.addEventListener('click',function(){open('사주·자미두수 이야기 연재 목차',"<p class=\"ph-n\" style=\"margin-top:0\">제목과 순서는 연재 준비 중 바뀔 수 있습니다.</p><ol><li><b>여덟 글자 읽는 법</b> 13회</li><li><b>열두 궁 읽는 법</b> 15회</li><li><b>일주 읽는 법</b> 15회</li><li><b>명궁의 큰 별</b> 16회</li><li><b>신살 읽는 법</b> 9회</li><li><b>명궁의 작은 별</b> 9회</li><li><b>자미의 시간 읽기</b> 4회</li><li><b>리포트 읽는 법</b> 3회</li><li><b>용어 한 줄 사전</b> 20회</li></ol>",sb)});
+  var sb=$('#series-btn');if(sb)sb.addEventListener('click',function(){open('사주·자미두수 이야기 연재 목차',"<p class=\"ph-n\" style=\"margin-top:0\">제목과 순서, 회 수는 연재 준비 중 바뀔 수 있습니다.</p><h4>기본편 · 1~4단계</h4><ol><li><b>여덟 글자 읽는 법</b>사주팔자론<span>1단계 입문·틀 · 사주 · 13회</span></li><li><b>열두 궁 읽는 법</b>자미두수론<span>1단계 입문·틀 · 자미 · 15회(입문 9 + 사화 6)</span></li><li><b>일주 읽는 법</b>일주론<span>2단계 핵심 성격 · 사주 · 15회</span></li><li><b>명궁의 큰 별 읽는 법</b>주성론<span>2단계 핵심 성격 · 자미 · 16회</span></li><li><b>신살 읽는 법</b>신살론<span>3단계 보조·디테일 · 사주 · 9회</span></li><li><b>명궁의 작은 별 읽는 법</b>보조성론<span>3단계 보조·디테일 · 자미 · 9회</span></li><li><b>운의 흐름 읽는 법</b>대운·세운<span>4단계 시간·운세 · 사주 · 6회</span></li><li><b>자미의 시간 읽는 법</b>대한·유년<span>4단계 시간·운세 · 자미 · 4회</span></li></ol><h4>공통</h4><ol><li><b>리포트 읽는 법</b>종합 해석편<span>실전 적용 · 사주·자미 · 축약본 1회</span></li><li><b>용어 한 줄 사전</b><span>20회 · 신살 읽는 법이 끝난 뒤 토·일</span></li></ol><h4>심화편 · 5~9단계</h4><ol><li><b>십성 읽는 법</b>십성론<span>5단계 관계·구조 · 사주 · 8회</span></li><li><b>삼방사정 읽는 법</b>삼방사정론<span>5단계 관계·구조 · 자미 · 5회</span></li><li><b>합과 충 읽는 법</b>형충회합론<span>6단계 상호작용 · 사주 · 8회</span></li><li><b>사화의 흐름 읽는 법</b>비성사화론<span>6단계 상호작용 · 자미 · 4회</span></li><li><b>지장간 읽는 법</b>지장간론<span>7단계 숨은 이면 · 사주 · 6회</span></li><li><b>신궁과 공궁 읽는 법</b>신궁·공궁론<span>7단계 숨은 이면 · 자미 · 4회</span></li><li><b>12운성 읽는 법</b>12운성론<span>8단계 에너지 강약 · 사주 · 7회</span></li><li><b>별의 밝기 읽는 법</b>묘왕리함론<span>8단계 에너지 강약 · 자미 · 4회</span></li><li><b>격국 읽는 법</b>격국론<span>9단계 원국 완성 · 사주 · 7회</span></li><li><b>명반의 짝 읽는 법</b>자미 격국론<span>9단계 원국 완성 · 자미 · 6회</span></li></ol>",sb)});
   $$('#faq details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)$$('#faq details').forEach(function(o){if(o!==d)o.open=false})})});
 })();
 </script>
@@ -1842,7 +1883,34 @@ function iljuByTime(M, y, m, d, h, mi) {
     $('jf-std').hidden=!(y>=1954&&y<=1961);
     jf2Out(false);$('jf-cp').textContent='';
     out.hidden=false;
+    jfCard();
   }
+  /* 12-08 v7f: 요24 공유 카드. 넘기는 값은 일주 번호 하나. card/share.js는 같은 사이트 파일, 외부 호출 없음.
+     12-08 v7f-2: 기본은 접힘. 「공유 카드 보기」를 눌렀을 때만 share.js를 (처음 한 번) 불러와 펼치고, 다시 누르면 접는다.
+     접힌 채 새 결과가 나오면 다음에 펼칠 때 새 번호로 그리고, 펼친 채면 바로 새 번호로 다시 그린다. 전: 결과가 나올 때마다 늘 펼쳐 그림 */
+  var cardP=null,cardV=null,cardOpen=false,cardBtn=$('jf-card-open');
+  function cardSet(on){cardOpen=on;cardBtn.setAttribute('aria-expanded',on?'true':'false');}
+  function jfCard(){
+    var host=$('jf-card');
+    if(!cardOpen||!cur){host.hidden=true;return;}
+    var no=cur.no;
+    if(!cardP)cardP=new Promise(function(ok,no2){
+      if(window.UNLN_CARDVIEW)return ok();
+      var sc=d.createElement('script');sc.src='card/share.js';sc.async=true;
+      sc.onload=function(){window.UNLN_CARDVIEW?ok():no2();};sc.onerror=function(){cardP=null;no2();};
+      d.head.appendChild(sc);
+    });
+    cardP.then(function(){
+      if(!cardOpen||!cur||cur.no!==no)return;
+      if(!cardV)cardV=window.UNLN_CARDVIEW.create(host);
+      host.hidden=false;
+      return cardV.set(no);
+    }).catch(function(){
+      host.hidden=true;cardSet(false);
+      var st=$('jf-cp');st.textContent='';setTimeout(function(){st.textContent='카드를 불러오지 못했습니다. 잠시 뒤 다시 눌러 보세요.';},30);
+    });
+  }
+  cardBtn.addEventListener('click',function(){cardSet(!cardOpen);jfCard();});
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var my=++seq;
@@ -1871,6 +1939,7 @@ function iljuByTime(M, y, m, d, h, mi) {
   });
   /* 12-07 v7e: 문장 복사·공유(차8 가). 문장에는 일주 이름과 주소만 넣는다. 생년월일·시각은 넣지 않는다. 휴대폰에서 navigator.share가 있으면 공유창, 아니면 클립보드. 아무 곳에도 저장하지 않는다 */
   var HOME_URL='https://unseenline.kr';
+  var CARD_URL='https://unseenline.kr/card/?il='; /* 12-08 v7f: 카드 보기 주소. 뒤에 일주 번호(1~60)만 붙인다. 해시(#)는 홈 라우터가 써서 쓰지 않음 */
   function copyOld(t){
     return new Promise(function(ok,no){
       try{var ta=d.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';d.body.appendChild(ta);ta.select();var r=d.execCommand('copy');ta.remove();r?ok():no();}catch(x){no();}
@@ -1888,7 +1957,7 @@ function iljuByTime(M, y, m, d, h, mi) {
   }
   $('jf-copy').addEventListener('click',function(){
     var r=cur;if(!r)return;
-    shareOrCopy('나의 일주는 '+r.ko+'일주('+r.hz+')입니다.\n'+HOME_URL,$('jf-cp'));
+    shareOrCopy('나의 일주는 '+r.ko+'일주('+r.hz+')입니다.\n'+CARD_URL+r.no,$('jf-cp')); /* 12-08 v7f: 홈 주소 → 카드 보기 주소(일주 번호만). 전: …입니다.\n'+HOME_URL */
   });
 
   /* 12-07 v7e: 가까운 사람 일주 같이 보기(아5 가). 계산은 위 일주 계산 함수와 번들을 그대로 쓴다. 저장 없음 */
