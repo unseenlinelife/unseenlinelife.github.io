@@ -1,15 +1,18 @@
-/* 언씬라인 명식·명반 계산 번들 — 엔진(saju-ziwei-local-engine 0.1.0) + tyme4ts 1.5.6 + iztro 2.6.5(MIT) 등. 생성: 명식빌드/build2.js. 외부 호출 없음. */
+/* 언씬라인 명식·명반 계산 번들 — 엔진(saju-ziwei-local-engine 0.1.0) + tyme4ts 1.5.6 + iztro 2.6.5(MIT) 등. 생성: 자4 판 _빌드/build2_자4.js(한국 음력 켬, app-match-2026-12-08-v3-kl). 외부 호출 없음. */
 (function(root){
 "use strict";
 var M={},C={},process=root.process||{env:{},platform:"browser",versions:{},argv:[],cwd:function(){return"/"},nextTick:function(f){setTimeout(f,0)}};
-M["src/__entry2.js"]=function(module,exports,require){var __map={"tyme4ts":"node_modules/tyme4ts/dist/lib/index.cjs","./time":"src/time.js","./saju":"src/saju.js","./ziwei":"src/ziwei.js"};var __rq=require;require=function(s){return __rq(__map[s]);};
+M["src/__entry2.js"]=function(module,exports,require){var __map={"tyme4ts":"node_modules/tyme4ts/dist/lib/index.cjs","./koreanLunar":"src/koreanLunar.js","./time":"src/time.js","./saju":"src/saju.js","./ziwei":"src/ziwei.js"};var __rq=require;require=function(s){return __rq(__map[s]);};
 'use strict';
-/** 브라우저용 명식·명반 엔트리. 엔진 src(time·saju·ziwei·names)와 설정(app_settings.json 복사)을 그대로 씀. 외부 호출 없음. */
+/** 브라우저용 명식·명반 엔트리(자4 판 사본). 엔진 src(time·saju·ziwei·koreanLunar)와 설정을 그대로 씀. 외부 호출 없음.
+ *  원본 명식빌드\entry2.js와 다른 점: prep()의 음력 입력 변환. 설정이 korean이면 한국 음력표(koreanLunar.lunarInputToSolar),
+ *  표 밖(음력 1900 이전·2100 이후)이면 원래대로 중국 농력(tyme4ts), 표 안인데 한국 음력에 없는 날짜면 오류. (70 자4_코드준비 5절 4) */
 const T = require('tyme4ts');
+const K = require('./koreanLunar');
 const { resolveBirth } = require('./time');
 const { computeSaju } = require('./saju');
 const { computeZiwei } = require('./ziwei');
-const SETTINGS = {"settings_id":"app-match-2026-12-02-v2","time":{"timezone":"Asia/Seoul","default_longitude":126.98,"_comment_default_longitude":"서울(종로) 경도. --lon 으로 바꾼다.","dst_handling":"auto","_comment_dst_handling":"auto = IANA tzdata(Asia/Seoul)로 서머타임·1954~1961 UTC+8:30 표준시를 반영해 실제 시각(UTC)을 구한다 | ignore = 입력 시각을 무조건 UTC+9로 본다. 해당 기간 출생이면 경고를 낸다.","saju_time_mode":"true_solar","ziwei_time_mode":"true_solar","_comment_modes":"clock = 입력 시계 시각 그대로 | standard = UTC+9(동경 135°) 표준시(서머타임 제거) | longitude = 지방평균태양시(UTC + 경도/15) | true_solar = 평균태양시 + 균시차(NOAA 근사식). 케이스 A: 서울 진태양시는 14:54(未시)인데 만세력 앱 시주는 壬申, 문묵천기 명반도 申시 명반 → 두 앱 모두 이 케이스에서 서울 진태양시(未)를 쓰지 않았다. 12-02 캡처 재분석: 만세력 앱=경도 -30분 고정+서머타임 차감, 문묵천기 2.5.29=진태양시(1958 15:01 등 = 엔진 true_solar). 총괄 확정(12-02): 사주·자미두수 모두 true_solar 사용(앱 고정 -30분 모드는 새로 만들지 않음). 이전 기본값은 standard(settings v1). 케이스 B는 모든 방식이 寅시. 보정 방식에 따라 시지가 바뀌면 경고(warnings)를 낸다.","jieqi_basis":"instant","_comment_jieqi_basis":"절입(년·월주, 대운수) 비교는 출생 순간(UTC)과 절기 순간(tyme4ts, 북경시 → UTC 환산)으로 한다. 시간 보정 방식과 무관."},"saju":{"zi_hour_rule":"unified_zi","_comment_zi_hour_rule":"만세력 앱: 야자시 미적용 = 23:00 이후는 다음 날 일주의 子시. source: 사용자 앱 설정(지시문).","age_basis":"korean_age","daewoon_count":8,"daewoon_rounding":"round","_comment_daewoon_rounding":"대운수 = 절입까지 일수 ÷ 3 반올림. 케이스 A(15.5일→5), B(3.8일→1)는 반올림·버림 모두 같아 규칙 확정 못 함(unverified).","daewoon_start_year_rule":"birth_year_plus_number","_comment_daewoon_start_year_rule":"대운 시작 연도 = 출생 연도 + 대운수. 케이스 A(1995·2005·…·2025), B(2002·2012·2022)와 일치.","sinsal12_bases":["year","day","day_stem_jangsaeng"],"_comment_sinsal12_bases":"12신살 기준 지지(기둥마다 3줄). 1줄 년지, 2줄 일지, 3줄 일간 장생지(day_stem_jangsaeng; 甲亥 乙午 丙寅 丁酉 戊寅 己酉 庚巳 辛子 壬申 癸卯). 12-02 캡처 4개 케이스(A·B·1958·1988) 일치, 사용자 3줄 확정(12-03). 월지·시지 기준은 반증됨(케이스 B 시지 일치는 시지=장생지=寅인 우연).","gongmang_bases":["year","day"],"hidden_stems_table":"korean_yeogi_junggi_jeonggi","seun_years":10},"ziwei":{"preset":"삼합(三合)","algorithm":"default","_comment_algorithm":"iztro algorithm=default(통행 삼합파). zhongzhou(중주파) 아님.","yearDivide":"normal","horoscopeDivide":"normal","ageDivide":"normal","dayDivide":"forward","_comment_dayDivide":"야자시 = 차일(다음 날). iztro dayDivide=forward.","fixLeap":true,"_comment_fixLeap":"윤달 = 월 중(15일) 경계. iztro fixLeap=true: 15일(포함)까지 당월, 16일부터 다음 달.","tianma":"year_branch","kuiyue":"quanshu_reading_1","_comment_kuiyue":"안괴월 = 두수전서 구결 이해 1. 구결 '甲戊庚牛羊, 乙己鼠猴鄕, 丙丁猪鷄位, 壬癸兔蛇藏, 六辛逢虎馬'를 순서대로 괴·월로 읽음. iztro 기본은 辛년 괴=午·월=寅이라 辛년만 맞바꾼다. 케이스 B(辛년 괴 寅, 월 午)로 확인.","jiekong_xunkong":"zheng_fu_pair","_comment_jiekong_xunkong":"안절공순공 = 정부쌍성법. 정(正)절공=생년간 음양과 같은 음양 궁, 부(副)절=다른 궁. 정순공=생년지 음양과 같은 궁, 부순=다른 궁.","tianshi_tianshang":"default","tiankong":"default","soul_star":"quanshu","changsheng12":"yinyang_direction_water_earth_share","liunian_sihua":"liunian_stem","extra_stars":["劫杀","大耗","龙德"],"_comment_extra_stars":"앱 화면에 나오는 겁살·대모(연지 기준, iztro getJieshaAdjIndex/getDahaoIndex)와 용덕(세전12신 위치)을 잡성 목록에 더한다.","_comment_hidden_display":"케이스 A 캡처에는 年解가 없고 B 캡처에는 있다. 대조는 하되 출력에는 남긴다(앱 버전 차이 추정).","mutagens":{"甲":["廉贞","破军","武曲","太阳"],"乙":["天机","天梁","紫微","太阴"],"丙":["天同","天机","文昌","廉贞"],"丁":["太阴","天同","天机","巨门"],"戊":["贪狼","太阴","右弼","天机"],"己":["武曲","贪狼","天梁","文曲"],"庚":["太阳","武曲","太阴","天同"],"辛":["巨门","太阳","文曲","文昌"],"壬":["天梁","紫微","左辅","武曲"],"癸":["破军","巨门","太阴","贪狼"]},"mutagens_source":{"甲":"사용자 캡처(지시문)","乙":"통설값 — 확인 필요","丙":"케이스 A·B 2026 유년(丙午) 캡처로 확인","丁":"통설값 — 확인 필요","戊":"케이스 A 대한(戊寅) 캡처로 확인(지시문 표에는 없음)","己":"통설값 — 확인 필요","庚":"사용자 캡처 + 케이스 A 생년","辛":"사용자 캡처 + 케이스 B 생년","壬":"사용자 캡처(지시문)","癸":"사용자 캡처 + 케이스 B 대한(癸巳)"},"brightness_patch":{"_comment":"성요 밝기 = 두수전서. iztro 기본표와 앱 캡처가 다른 칸만 관측값으로 고친다. 배열 순서는 寅卯辰巳午未申酉戌亥子丑(iztro 규약). 빈 문자열 = 모름(출력 안 함). 관측값 출처는 _source.","enabled":true,"table":{"天梁":["庙","庙","庙","得","庙","旺","陷","得","庙","陷","庙","旺"],"左辅":["","","","","","庙","","陷","","","",""],"右弼":["","","","平","","庙","","","","","",""],"禄存":["","","","","","","庙","庙","","","",""],"天马":["","","","","","","旺","","","平","",""],"地空":["","平","","","","","","庙","","","",""],"地劫":["","","","","","平","","","","","","陷"],"天魁":["","","","","","","","","","","","旺"],"天钺":["","","","","","旺","","","","","",""]},"_source":{"天梁":"iztro 기본표에서 巳 陷→得 한 칸만 수정(케이스 B 캡처 천량 巳 득)","左辅":"未 묘(B), 酉 함(A)","右弼":"巳 평(A), 未 묘(B)","禄存":"申 묘(A), 酉 묘(B)","天马":"申 왕(A), 亥 평(B)","地空":"卯 평(A), 酉 묘(B)","地劫":"未 평(A), 丑 함(B)","天魁":"丑 왕(A)","天钺":"未 왕(A)"}},"_comment_display":"年解(연해)는 케이스 A 캡처(2.5.27)에는 없고 B 캡처(2.5.12)에는 있다. 副截·副旬은 A에만 있다. 엔진은 모두 출력한다(앱 버전·표시 설정 차이 추정)."}};
+const SETTINGS = {"settings_id":"app-match-2026-12-08-v3-kl","time":{"timezone":"Asia/Seoul","default_longitude":126.98,"_comment_default_longitude":"서울(종로) 경도. --lon 으로 바꾼다.","dst_handling":"auto","_comment_dst_handling":"auto = IANA tzdata(Asia/Seoul)로 서머타임·1954~1961 UTC+8:30 표준시를 반영해 실제 시각(UTC)을 구한다 | ignore = 입력 시각을 무조건 UTC+9로 본다. 해당 기간 출생이면 경고를 낸다.","saju_time_mode":"true_solar","ziwei_time_mode":"true_solar","_comment_modes":"clock = 입력 시계 시각 그대로 | standard = UTC+9(동경 135°) 표준시(서머타임 제거) | longitude = 지방평균태양시(UTC + 경도/15) | true_solar = 평균태양시 + 균시차(NOAA 근사식). 케이스 A: 서울 진태양시는 14:54(未시)인데 만세력 앱 시주는 壬申, 문묵천기 명반도 申시 명반 → 두 앱 모두 이 케이스에서 서울 진태양시(未)를 쓰지 않았다. 12-02 캡처 재분석: 만세력 앱=경도 -30분 고정+서머타임 차감, 문묵천기 2.5.29=진태양시(1958 15:01 등 = 엔진 true_solar). 총괄 확정(12-02): 사주·자미두수 모두 true_solar 사용(앱 고정 -30분 모드는 새로 만들지 않음). 이전 기본값은 standard(settings v1). 케이스 B는 모든 방식이 寅시. 보정 방식에 따라 시지가 바뀌면 경고(warnings)를 낸다.","jieqi_basis":"instant","_comment_jieqi_basis":"절입(년·월주, 대운수) 비교는 출생 순간(UTC)과 절기 순간(tyme4ts, 북경시 → UTC 환산)으로 한다. 시간 보정 방식과 무관.","lunar_calendar":"korean","_comment_lunar_calendar":"음력 기준(사주·자미 공통). chinese = 중국 농력(tyme4ts·iztro 기본, 지금 값) | korean = 한국 음력표(src/koreanLunar.js): 음력 생일의 양력 변환, 사주 표시 음력, 자미 명반의 음력 연·월·일과 연·월 간지에 적용. 사주 네 기둥·대운(절기 기준)은 무관. 근거: 사용자 결정 자4 가(자미 명반은 한국 음력 기준), 설계 결과물/10_리포트/자구역_반영_261207/자미_한국음력_설계.md, 표 검증 결과물/70_만세력일력/음력대조/KASI_대조_261208.md(1912-01-19~2050 일치, 1903~1911 7개 달 불일치, 2051~2100 미대조). korean 으로 바꾸는 시점은 홈페이지 번들 교체와 함께 총괄이 정한다."},"saju":{"zi_hour_rule":"unified_zi","_comment_zi_hour_rule":"만세력 앱: 야자시 미적용 = 23:00 이후는 다음 날 일주의 子시. source: 사용자 앱 설정(지시문).","age_basis":"korean_age","daewoon_count":8,"daewoon_rounding":"round","_comment_daewoon_rounding":"대운수 = 절입까지 일수 ÷ 3 반올림. 케이스 A(15.5일→5), B(3.8일→1)는 반올림·버림 모두 같아 규칙 확정 못 함(unverified).","daewoon_start_year_rule":"birth_year_plus_number","_comment_daewoon_start_year_rule":"대운 시작 연도 = 출생 연도 + 대운수. 케이스 A(1995·2005·…·2025), B(2002·2012·2022)와 일치.","sinsal12_bases":["year","day","day_stem_jangsaeng"],"_comment_sinsal12_bases":"12신살 기준 지지(기둥마다 3줄). 1줄 년지, 2줄 일지, 3줄 일간 장생지(day_stem_jangsaeng; 甲亥 乙午 丙寅 丁酉 戊寅 己酉 庚巳 辛子 壬申 癸卯). 12-02 캡처 4개 케이스(A·B·1958·1988) 일치, 사용자 3줄 확정(12-03). 월지·시지 기준은 반증됨(케이스 B 시지 일치는 시지=장생지=寅인 우연).","gongmang_bases":["year","day"],"hidden_stems_table":"korean_yeogi_junggi_jeonggi","seun_years":10},"ziwei":{"preset":"삼합(三合)","algorithm":"default","_comment_algorithm":"iztro algorithm=default(통행 삼합파). zhongzhou(중주파) 아님.","yearDivide":"normal","horoscopeDivide":"normal","ageDivide":"normal","dayDivide":"forward","_comment_dayDivide":"야자시 = 차일(다음 날). iztro dayDivide=forward.","fixLeap":true,"_comment_fixLeap":"윤달 = 월 중(15일) 경계. iztro fixLeap=true: 15일(포함)까지 당월, 16일부터 다음 달.","tianma":"year_branch","kuiyue":"quanshu_reading_1","_comment_kuiyue":"안괴월 = 두수전서 구결 이해 1. 구결 '甲戊庚牛羊, 乙己鼠猴鄕, 丙丁猪鷄位, 壬癸兔蛇藏, 六辛逢虎馬'를 순서대로 괴·월로 읽음. iztro 기본은 辛년 괴=午·월=寅이라 辛년만 맞바꾼다. 케이스 B(辛년 괴 寅, 월 午)로 확인.","jiekong_xunkong":"zheng_fu_pair","_comment_jiekong_xunkong":"안절공순공 = 정부쌍성법. 정(正)절공=생년간 음양과 같은 음양 궁, 부(副)절=다른 궁. 정순공=생년지 음양과 같은 궁, 부순=다른 궁.","tianshi_tianshang":"default","tiankong":"default","soul_star":"quanshu","changsheng12":"yinyang_direction_water_earth_share","liunian_sihua":"liunian_stem","extra_stars":["劫杀","大耗","龙德"],"_comment_extra_stars":"앱 화면에 나오는 겁살·대모(연지 기준, iztro getJieshaAdjIndex/getDahaoIndex)와 용덕(세전12신 위치)을 잡성 목록에 더한다.","_comment_hidden_display":"케이스 A 캡처에는 年解가 없고 B 캡처에는 있다. 대조는 하되 출력에는 남긴다(앱 버전 차이 추정).","mutagens":{"甲":["廉贞","破军","武曲","太阳"],"乙":["天机","天梁","紫微","太阴"],"丙":["天同","天机","文昌","廉贞"],"丁":["太阴","天同","天机","巨门"],"戊":["贪狼","太阴","右弼","天机"],"己":["武曲","贪狼","天梁","文曲"],"庚":["太阳","武曲","太阴","天同"],"辛":["巨门","太阳","文曲","文昌"],"壬":["天梁","紫微","左辅","武曲"],"癸":["破军","巨门","太阴","贪狼"]},"mutagens_source":{"甲":"사용자 캡처(지시문)","乙":"통설값 — 확인 필요","丙":"케이스 A·B 2026 유년(丙午) 캡처로 확인","丁":"통설값 — 확인 필요","戊":"케이스 A 대한(戊寅) 캡처로 확인(지시문 표에는 없음)","己":"통설값 — 확인 필요","庚":"사용자 캡처 + 케이스 A 생년","辛":"사용자 캡처 + 케이스 B 생년","壬":"사용자 캡처(지시문)","癸":"사용자 캡처 + 케이스 B 대한(癸巳)"},"brightness_patch":{"_comment":"성요 밝기 = 두수전서. iztro 기본표와 앱 캡처가 다른 칸만 관측값으로 고친다. 배열 순서는 寅卯辰巳午未申酉戌亥子丑(iztro 규약). 빈 문자열 = 모름(출력 안 함). 관측값 출처는 _source.","enabled":true,"table":{"天梁":["庙","庙","庙","得","庙","旺","陷","得","庙","陷","庙","旺"],"左辅":["","","","","","庙","","陷","","","",""],"右弼":["","","","平","","庙","","","","","",""],"禄存":["","","","","","","庙","庙","","","",""],"天马":["","","","","","","旺","","","平","",""],"地空":["","平","","","","","","庙","","","",""],"地劫":["","","","","","平","","","","","","陷"],"天魁":["","","","","","","","","","","","旺"],"天钺":["","","","","","旺","","","","","",""]},"_source":{"天梁":"iztro 기본표에서 巳 陷→得 한 칸만 수정(케이스 B 캡처 천량 巳 득)","左辅":"未 묘(B), 酉 함(A)","右弼":"巳 평(A), 未 묘(B)","禄存":"申 묘(A), 酉 묘(B)","天马":"申 왕(A), 亥 평(B)","地空":"卯 평(A), 酉 묘(B)","地劫":"未 평(A), 丑 함(B)","天魁":"丑 왕(A)","天钺":"未 왕(A)"}},"_comment_display":"年解(연해)는 케이스 A 캡처(2.5.27)에는 없고 B 캡처(2.5.12)에는 있다. 副截·副旬은 A에만 있다. 엔진은 모두 출력한다(앱 버전·표시 설정 차이 추정)."}};
 function prep(input) {
   const [y0, m0, d0] = input.date.split('-').map(Number);
   const known = !!input.time;
@@ -17,8 +20,12 @@ function prep(input) {
   const lon = input.lon != null ? Number(input.lon) : SETTINGS.time.default_longitude;
   let y = y0, m = m0, d = d0;
   if (input.calendar === 'lunar') {
-    const sd = T.LunarDay.fromYmd(y0, input.leap ? -m0 : m0, d0).getSolarDay();
-    y = sd.getYear(); m = sd.getMonth(); d = sd.getDay();
+    const s = K.lunarCalendarOf(SETTINGS.time.lunar_calendar) === 'korean' ? K.lunarInputToSolar(y0, m0, d0, !!input.leap) : null;
+    if (s) { y = s.y; m = s.m; d = s.d; }
+    else {
+      const sd = T.LunarDay.fromYmd(y0, input.leap ? -m0 : m0, d0).getSolarDay();
+      y = sd.getYear(); m = sd.getMonth(); d = sd.getDay();
+    }
   }
   const birth = resolveBirth({ y, m, d, h: hh, mi: mm, lon, timeZone: SETTINGS.time.timezone, dstHandling: SETTINGS.time.dst_handling });
   return { y, m, d, known, birth, targetYear: Number(input.targetYear || new Date().getFullYear()) };
@@ -30,13 +37,39 @@ function calcSaju(input) {
   const b = p.birth;
   return { solar: { y: p.y, m: p.m, d: p.d }, timeKnown: p.known, birth: { utc: b.utcText, trueSolar: b.walls.true_solar.text, standard: b.walls.standard.text, eot: b.equationOfTimeMinutes, dst: b.dstMinutes }, saju, warnings };
 }
-/** 자미두수 명반(시각을 알 때만). 반환 = 엔진 computeZiwei 결과 그대로 */
+/** 자미두수 명반(시각을 알 때만). 반환 = 엔진 computeZiwei 결과 그대로(설정 korean → 한국 음력 명반) */
 function calcZiwei(input) {
   const p = prep(input);
   if (!p.known) return null;
   return computeZiwei({ wall: p.birth.walls[SETTINGS.time.ziwei_time_mode], gender: input.gender, settings: SETTINGS, targetYear: p.targetYear, options: {} });
 }
-module.exports = { calcSaju, calcZiwei, settingsId: SETTINGS.settings_id };
+/** 자4 안내 코드. 시각을 알면 명반에 쓰는 날(23시대는 다음 날) 기준.
+ *  시각 모름이면 명반이 없으므로 음력 입력일 때만, 변환한 양력 날 기준으로 kasi_mismatch·unverified만 낸다(12-08 70 지적).
+ *  'lunar_split' = 한국 음력 ≠ 중국 농력(요40 안내 문장 대상) | 'kasi_mismatch' = 1903~1911 KASI 하루 차 구간 | 'unverified' = 2051년 이후 KASI 미대조.
+ *  엔진 index.js koreanLunarNotes와 같은 판정(번들은 index.js를 쓰지 않아 여기서 따로 낸다). */
+function lunarNotes(input) {
+  if (K.lunarCalendarOf(SETTINGS.time.lunar_calendar) !== 'korean') return [];
+  const p = prep(input);
+  if (!p.known) {
+    // 화면(myeong)은 음력을 먼저 양력으로 바꿔 calendar 'solar'로 넘기므로 fromLunar 표시로도 음력 입력을 안다
+    if ((input.calendar !== 'lunar' && !input.fromLunar) || !K.solarToLunar(p.y, p.m, p.d)) return [];
+    const v0 = K.verification(p.y, p.m, p.d);
+    return v0 !== 'ok' ? [v0] : [];
+  }
+  const w = p.birth.walls[SETTINGS.time.ziwei_time_mode];
+  const next = w.h === 23 && SETTINGS.ziwei.dayDivide !== 'current' ? 1 : 0;
+  const u = new Date(Date.UTC(w.y, w.m - 1, w.d + next));
+  const y = u.getUTCFullYear(), m = u.getUTCMonth() + 1, d = u.getUTCDate();
+  const k = K.solarToLunar(y, m, d);
+  if (!k) return [];
+  const out = [];
+  const cd = T.SolarDay.fromYmd(y, m, d).getLunarDay(), cm = cd.getLunarMonth();
+  if (cm.getYear() !== k.year || cm.getMonth() !== k.month || cd.getDay() !== k.day || cm.isLeap() !== k.leap) out.push('lunar_split');
+  const v = K.verification(y, m, d);
+  if (v !== 'ok') out.push(v);
+  return out;
+}
+module.exports = { calcSaju, calcZiwei, lunarNotes, settingsId: SETTINGS.settings_id };
 
 };
 M["node_modules/tyme4ts/dist/lib/index.cjs"]=function(module,exports,require){var __map={};var __rq=require;require=function(s){return __rq(__map[s]);};
@@ -7932,6 +7965,123 @@ exports.Zodiac = Zodiac;
 exports.Zone = Zone;
 
 };
+M["src/koreanLunar.js"]=function(module,exports,require){var __map={};var __rq=require;require=function(s){return __rq(__map[s]);};
+'use strict';
+/**
+ * 한국 음력표(1900~2100)와 양력↔음력 변환. 파일을 읽지 않고 표를 코드에 넣었다(브라우저 번들용).
+ * 출처: 홈페이지 /myeong 의 KL 표(배포_v7e, @@KL-START~@@KL-END) = 만세력 ManseEngine.lunarYearMonths 에서 뽑은 값.
+ * 검증(2026-12-08, 70 KASI 대조): 1912-01-19~2050-12-31 은 한국천문연구원 값과 일치.
+ *   1903~1911 의 7개 달(210일)은 KASI 와 하루 어긋나고, 2051~2100 은 대조하지 못했다.
+ * 표 형식: 해마다 36진수 4자 = 윤달 월 × 8192 + 달 길이 비트(아래 비트부터 그 해 달 차례, 1 = 30일, 윤달은 같은 월 바로 뒤).
+ * 범위 밖이거나 없는 날짜면 null. 범위 밖과 없는 날짜의 구분은 hasLunarYear 로 한다.
+ */
+const BASE_JDN = 2415051; // 1900년 음력 1월 1일 = 양력 1900-01-31
+const Y0 = 1900;
+const KL = [
+  '1j2q01g202w50y8a011n023b0thy0122028l0h8y01g216hx027902170za3023x012i0ew902ax1dn6',
+  '02oi02lh10st01ue00j90tkd01ck02p50ihe02vm14iu010n021j0zau025601ck0lux01ft1cpf0237',
+  '010r13yz01v102960uok02as02890hw302391cff010t023x0zu202pe02p00oqx02mi1jth023a011y',
+  '141h025101ci0s6d02w502tm0lg6023f1cgm012i028p107m01g201et0tor02171i9700j1012j146h',
+  '02p502oi0un902lh1wel021i00ja167h01ck02p511g202vm02li0l06021j1i9i028q01ck0yix01ft',
+  '01ar0tgn010r021n0guy00oa1dn902as028910ur0239010t0l0d023x1p62015e02p111e202mi0239',
+  '0tgt011y02450gx601ci14th02w502tm0y3a02hn01220l3p0295224y01g2027916bv021700x70wnv',
+  '012l02950i1e02oi1e0502lh02190zot00ja014l0lnt02w91keq02vm02li13yu021j00ye0qlx01cl',
+  '02x50lua01ar1cff010r021n0ztm012i028l0tvt02891jtf0239010t14190245014a0rl102p102mi',
+  '0o7p02hh1cfi011y02450zw201ci02w50v9m018q1h1z02i30122142d029501g20tr90279018r0n13',
+  '00x7',
+].join('');
+const Y1 = Y0 + KL.length / 4 - 1; // 2100
+const UNIX_JDN = 2440588; // 1970-01-01
+
+let cache = null;
+/** 달 목록 {y, m, leap, start(JDN), len} 과 해마다 첫 달 위치 */
+function table() {
+  if (cache) return cache;
+  const months = [], yearAt = [];
+  let j = BASE_JDN;
+  for (let y = Y0; y <= Y1; y++) {
+    const v = parseInt(KL.substr((y - Y0) * 4, 4), 36), lp = Math.floor(v / 8192);
+    yearAt[y - Y0] = months.length;
+    for (let i = 0; i < (lp ? 13 : 12); i++) {
+      const m = lp && i >= lp ? (i === lp ? lp : i) : i + 1;
+      const len = (v >> i) & 1 ? 30 : 29;
+      months.push({ y, m, leap: lp > 0 && i === lp, start: j, len });
+      j += len;
+    }
+  }
+  cache = { months, yearAt, end: j }; // end = 표 다음 날
+  return cache;
+}
+
+function jdnOf(y, m, d) {
+  const t = new Date(Date.UTC(2000, 0, 1));
+  t.setUTCFullYear(y, m - 1, d);
+  return Math.round(t.getTime() / 86400000) + UNIX_JDN;
+}
+
+/** 양력 → 한국 음력 {year, month, day, leap, monthDays}. 표 범위(1900-01-31~음력 2100년 말) 밖이면 null */
+function solarToLunar(y, m, d) {
+  const t = table(), j = jdnOf(y, m, d);
+  if (!(j >= BASE_JDN && j < t.end)) return null;
+  let lo = 0, hi = t.months.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (t.months[mid].start <= j) lo = mid; else hi = mid - 1;
+  }
+  const mo = t.months[lo];
+  return { year: mo.y, month: mo.m, day: j - mo.start + 1, leap: mo.leap, monthDays: mo.len };
+}
+
+/** 음력 연이 표 안인가 */
+function hasLunarYear(ly) { return Number.isInteger(ly) && ly >= Y0 && ly <= Y1; }
+
+/** 한국 음력 → 양력 {y, m, d}. 표 범위 밖이거나 없는 날짜(29일 달의 30일, 없는 윤달)면 null */
+function lunarToSolar(ly, lm, ld, leap) {
+  if (!hasLunarYear(ly) || !Number.isInteger(ld) || ld < 1) return null;
+  const t = table();
+  for (let i = t.yearAt[ly - Y0]; i < t.months.length && t.months[i].y === ly; i++) {
+    const mo = t.months[i];
+    if (mo.m !== lm || mo.leap !== !!leap) continue;
+    if (ld > mo.len) return null;
+    const u = new Date((mo.start + ld - 1 - UNIX_JDN) * 86400000);
+    return { y: u.getUTCFullYear(), m: u.getUTCMonth() + 1, d: u.getUTCDate() };
+  }
+  return null;
+}
+
+/**
+ * 음력 생일 입력 → 양력(엔진·번들 공용). 음력 연이 표 밖이면 null(호출부가 중국식으로 되돌리고 경고),
+ * 표 안인데 한국 음력에 없는 날짜면 오류를 던진다(중국식으로 넘기지 않는다).
+ */
+function lunarInputToSolar(ly, lm, ld, leap) {
+  if (!hasLunarYear(ly)) return null;
+  const s = lunarToSolar(ly, lm, ld, leap);
+  if (!s) throw new Error(`한국 음력에 없는 날짜: ${ly}-${lm}-${ld}${leap ? '(윤달)' : ''}`);
+  return s;
+}
+
+/** KASI 와 하루 어긋나는 것이 확인된 양력 구간(양끝 포함, YYYYMMDD) */
+const KASI_MISMATCH = [
+  [19031020, 19031118], [19040117, 19040215], [19041107, 19041206], [19050504, 19050602],
+  [19070710, 19070808], [19080430, 19080529], [19111220, 19120118],
+];
+/** 그 양력일의 한국 음력표 신뢰 상태: 'ok' | 'kasi_mismatch' | 'unverified'(2051년 이후, KASI 대조 못 함) */
+function verification(y, m, d) {
+  const n = y * 10000 + m * 100 + d;
+  if (KASI_MISMATCH.some(([a, b]) => n >= a && n <= b)) return 'kasi_mismatch';
+  return y >= 2051 ? 'unverified' : 'ok';
+}
+
+/** lunar_calendar 설정값 확인. 값이 없으면 'chinese' */
+function lunarCalendarOf(value) {
+  const v = value || 'chinese';
+  if (v !== 'chinese' && v !== 'korean') throw new Error(`lunar_calendar 값은 "chinese" 또는 "korean": ${v}`);
+  return v;
+}
+
+module.exports = { solarToLunar, lunarToSolar, lunarInputToSolar, hasLunarYear, verification, lunarCalendarOf, KASI_MISMATCH, TABLE: KL, BASE_JDN, Y0, Y1 };
+
+};
 M["src/time.js"]=function(module,exports,require){var __map={};var __rq=require;require=function(s){return __rq(__map[s]);};
 'use strict';
 /**
@@ -8054,7 +8204,7 @@ function resolveBirth({ y, m, d, h, mi, lon, timeZone = 'Asia/Seoul', dstHandlin
 module.exports = { resolveBirth, hourBranchIndex, localWall, equationOfTimeMinutes, fields, fmt, pad, MS_MIN };
 
 };
-M["src/saju.js"]=function(module,exports,require){var __map={"tyme4ts":"node_modules/tyme4ts/dist/lib/index.cjs","./names":"src/names.js","./time":"src/time.js"};var __rq=require;require=function(s){return __rq(__map[s]);};
+M["src/saju.js"]=function(module,exports,require){var __map={"tyme4ts":"node_modules/tyme4ts/dist/lib/index.cjs","./names":"src/names.js","./koreanLunar":"src/koreanLunar.js","./time":"src/time.js"};var __rq=require;require=function(s){return __rq(__map[s]);};
 'use strict';
 /**
  * 사주명리(만세력) 계산. 절기·간지·12운성·납음·대운 기초값은 tyme4ts(6tail) 사용.
@@ -8062,6 +8212,7 @@ M["src/saju.js"]=function(module,exports,require){var __map={"tyme4ts":"node_mod
  */
 const T = require('tyme4ts');
 const N = require('./names');
+const K = require('./koreanLunar');
 const { hourBranchIndex, fields, fmt, MS_MIN } = require('./time');
 
 const BJ_OFFSET = 480; // tyme4ts 절기 시각은 북경시(UTC+8)
@@ -8237,7 +8388,14 @@ function minuteRuleInstant(utcMs, jies) {
 }
 
 /* ---------- 메인 ---------- */
-function computeSaju({ birth, gender, settings, timeMode, targetYear }) {
+/** tyme4ts LunarDay.toString() 과 같은 표기 */
+function koreanLunarText(k) {
+  const month = ['', '正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'][k.month];
+  const day = T.LunarDay.fromYmd(2000, 1, 1).next(k.day - 1).getName(); // 2000년 정월은 30일: 초하루~삼십 이름
+  return `农历${N.STEMS[(k.year - 4) % 10]}${N.BRANCHES[(k.year - 4) % 12]}年${k.leap ? '闰' : ''}${month}月${day}`;
+}
+
+function computeSaju({ birth, gender, settings, timeMode, targetYear, lunarCalendar }) {
   const S = settings.saju;
   const warnings = [];
   const bjY = fields(new Date(birth.utcMs + BJ_OFFSET * MS_MIN)).y;
@@ -8376,6 +8534,13 @@ function computeSaju({ birth, gender, settings, timeMode, targetYear }) {
       },
       seun,
       lunar: (() => {
+        // 표시용 음력만 설정을 따른다. 네 기둥·대운은 절기 기준이라 무관.
+        if (K.lunarCalendarOf(lunarCalendar || (settings.time && settings.time.lunar_calendar)) === 'korean') {
+          const st = birth.walls.standard;
+          const k = K.solarToLunar(st.y, st.m, st.d);
+          if (k) return { year_ganzhi: yearName, month: k.month, day: k.day, leap: k.leap, text: koreanLunarText(k), calendar: '한국 음력' };
+          warnings.push('한국 음력표 범위(1900-01-31~음력 2100년) 밖: 사주 표시 음력은 중국 농력.');
+        }
         const ld = dh.solarDay ? T.SolarDay.fromYmd(birth.walls.standard.y, birth.walls.standard.m, birth.walls.standard.d).getLunarDay() : null;
         const lm = ld.getLunarMonth();
         return { year_ganzhi: yearName, month: lm.getMonth(), day: ld.getDay(), leap: lm.isLeap(), text: ld.toString(), calendar: 'tyme4ts(중국 농력)' };
@@ -8438,7 +8603,7 @@ module.exports = {
 };
 
 };
-M["src/ziwei.js"]=function(module,exports,require){var __map={"iztro":"node_modules/iztro/lib/index.js","iztro/lib/star/location":"node_modules/iztro/lib/star/location.js","./names":"src/names.js"};var __rq=require;require=function(s){return __rq(__map[s]);};
+M["src/ziwei.js"]=function(module,exports,require){var __map={"iztro":"node_modules/iztro/lib/index.js","iztro/lib/star/location":"node_modules/iztro/lib/star/location.js","lunar-lite/lib/convertor":"node_modules/lunar-lite/lib/convertor.js","lunar-lite/lib/ganzhi":"node_modules/lunar-lite/lib/ganzhi.js","lunar-lite/lib/constants":"node_modules/lunar-lite/lib/constants.js","./names":"src/names.js","./koreanLunar":"src/koreanLunar.js"};var __rq=require;require=function(s){return __rq(__map[s]);};
 'use strict';
 /**
  * 자미두수 명반. 포국은 iztro(SylarLong, MIT)를 config로 앱 설정에 맞춰 쓰고,
@@ -8446,7 +8611,12 @@ M["src/ziwei.js"]=function(module,exports,require){var __map={"iztro":"node_modu
  */
 const { astro } = require('iztro');
 const loc = require('iztro/lib/star/location');
+// lunar-lite 는 iztro 가 쓰는 음력 라이브러리(iztro 를 통해 설치됨). 한국 음력 설정일 때만 두 함수를 잠깐 바꾼다.
+const lunarConvertor = require('lunar-lite/lib/convertor');
+const lunarGanzhi = require('lunar-lite/lib/ganzhi');
+const LC = require('lunar-lite/lib/constants');
 const N = require('./names');
+const K = require('./koreanLunar');
 
 const PALACE_ORDER = ['명궁', '형제', '부처', '자녀', '재백', '질액', '천이', '노복', '관록', '전택', '복덕', '부모'];
 const BRANCH_KEY = { 子: 'ziEarthly', 丑: 'chouEarthly', 寅: 'yinEarthly', 卯: 'maoEarthly', 辰: 'chenEarthly', 巳: 'siEarthly', 午: 'wuEarthly', 未: 'weiEarthly', 申: 'shenEarthly', 酉: 'youEarthly', 戌: 'xuEarthly', 亥: 'haiEarthly' };
@@ -8456,6 +8626,81 @@ const branchToIdx = (b) => (N.BRANCHES.indexOf(b) - 2 + 12) % 12;
 
 /** 시각 → iztro timeIndex (0 早子 00~01, 1 丑 … 11 亥, 12 晚子 23~24) */
 function timeIndexOf(h) { return h === 23 ? 12 : Math.floor((h + 1) / 2); }
+
+// ── 한국 음력 주입(time.lunar_calendar = "korean" 일 때만) ──
+// iztro 는 양력 문자열을 받아 안에서 solar2lunar·간지 함수를 부르므로(2.6.5), 계산하는 동안만 두 함수를 바꾸고 되돌린다.
+// 동기 계산 전용: fn 안에서 비동기로 넘어가면 안 된다.
+const CN_NUM = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+const CN_MONTH = ['', '正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '冬', '腊'];
+const CN_DAY = ['', '初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十',
+  '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
+  '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'];
+
+/** lunar-lite 의 toString(true) 와 같은 표기 */
+function lunarDateText(y, m, d, leap) {
+  return `${String(y).split('').map((c) => CN_NUM[+c]).join('')}年${leap ? '闰' : ''}${CN_MONTH[m]}月${CN_DAY[d]}`;
+}
+
+function koreanSolar2lunar(orig) {
+  return function (dateStr) {
+    const o = orig(dateStr);
+    const [y, m, d] = lunarConvertor.normalizeDateStr(dateStr);
+    const k = K.solarToLunar(y, m, d);
+    // 표 범위 밖이거나 두 음력이 같은 날은 원본 그대로
+    if (!k || (o.lunarYear === k.year && o.lunarMonth === k.month && o.lunarDay === k.day && o.isLeap === k.leap)) return o;
+    return {
+      lunarYear: k.year,
+      lunarMonth: k.month,
+      lunarDay: k.day,
+      isLeap: k.leap,
+      toString: (toCnStr) => (toCnStr ? lunarDateText(k.year, k.month, k.day, k.leap) : `${k.year}-${k.month}-${k.day}`),
+    };
+  };
+}
+
+/** 연 간지(음력 설 기준일 때)와 월 간지(음력 월 기준일 때)만 한국 음력으로 다시 만든다. 일·시 간지와 절기 기준('exact')은 원본. */
+function koreanGanzhi(orig) {
+  return function (dateStr, timeIndex, options) {
+    const o = orig(dateStr, timeIndex, options);
+    const byLunarYear = !!options && options.year === 'normal';
+    const byLunarMonth = !!options && options.month !== undefined && options.month !== 'exact';
+    if (!byLunarYear && !byLunarMonth) return o;
+    const [y, m, d] = lunarConvertor.normalizeDateStr(dateStr);
+    const k = K.solarToLunar(y, m, d);
+    if (!k) return o;
+    const yearly = byLunarYear ? [LC.HEAVENLY_STEMS[(k.year - 4) % 10], LC.EARTHLY_BRANCHES[(k.year - 4) % 12]] : o.yearly;
+    let monthly = o.monthly;
+    if (byLunarMonth) {
+      // lunar-lite calculateMonthlyGanZhi 의 '초하루 기준'과 같은 식(윤달 16일부터 다음 달)
+      const idx = k.month - 1 + (k.leap && k.day > 15 ? 1 : 0);
+      const first = LC.HEAVENLY_STEMS.indexOf(LC.FIVE_TIGER[LC.HEAVENLY_STEMS.indexOf(yearly[0])]);
+      monthly = [LC.HEAVENLY_STEMS[(first + idx) % 10], LC.MONTHLY_EARTHLY_BRANCHES[idx % 12]];
+    }
+    if (yearly.join('') === o.yearly.join('') && monthly.join('') === o.monthly.join('')) return o;
+    const { daily, hourly } = o;
+    return {
+      yearly,
+      monthly,
+      daily,
+      hourly,
+      toString: () => [yearly, monthly, daily, hourly].map((p) => p.join('')).join(' '),
+    };
+  };
+}
+
+/** fn 을 실행하는 동안만 lunar-lite 를 한국 음력으로 바꾼다. 예외가 나도 되돌린다. */
+function withKoreanLunar(fn) {
+  const solar2lunar = lunarConvertor.solar2lunar;
+  const ganzhi = lunarGanzhi.getHeavenlyStemAndEarthlyBranchBySolarDate;
+  try {
+    lunarConvertor.solar2lunar = koreanSolar2lunar(solar2lunar);
+    lunarGanzhi.getHeavenlyStemAndEarthlyBranchBySolarDate = koreanGanzhi(ganzhi);
+    return fn();
+  } finally {
+    lunarConvertor.solar2lunar = solar2lunar;
+    lunarGanzhi.getHeavenlyStemAndEarthlyBranchBySolarDate = ganzhi;
+  }
+}
 
 function buildConfig(Z) {
   const cfg = {
@@ -8480,7 +8725,20 @@ function starOut(s, extra = {}) {
   };
 }
 
-function computeZiwei({ wall, gender, settings, targetYear, options = {} }) {
+/** 자미 명반. lunarCalendar 를 주지 않으면 settings.time.lunar_calendar(없으면 "chinese") */
+function computeZiwei(args) {
+  const { wall, settings } = args;
+  const mode = K.lunarCalendarOf(args.lunarCalendar || (settings.time && settings.time.lunar_calendar));
+  if (mode !== 'korean') return buildZiwei(args);
+  const out = withKoreanLunar(() => buildZiwei(args));
+  // 계산에 쓰는 날(23시대는 다음 날)이 표 밖이면 중국 농력으로 계산된 것
+  const next = wall.h === 23 && settings.ziwei.dayDivide !== 'current' ? 1 : 0;
+  const used = new Date(Date.UTC(wall.y, wall.m - 1, wall.d + next));
+  if (!K.solarToLunar(used.getUTCFullYear(), used.getUTCMonth() + 1, used.getUTCDate())) out.warnings.push('한국 음력표 범위(1900-01-31~음력 2100년) 밖: 자미 명반은 중국 농력으로 계산함.');
+  return out;
+}
+
+function buildZiwei({ wall, gender, settings, targetYear, options = {} }) {
   const Z = settings.ziwei;
   const warnings = [];
   const timeIndex = timeIndexOf(wall.h);
@@ -8638,7 +8896,7 @@ function computeZiwei({ wall, gender, settings, targetYear, options = {} }) {
   };
 }
 
-module.exports = { computeZiwei, timeIndexOf };
+module.exports = { computeZiwei, timeIndexOf, withKoreanLunar, lunarDateText };
 
 };
 M["node_modules/iztro/lib/index.js"]=function(module,exports,require){var __map={"./data":"node_modules/iztro/lib/data/index.js","./star":"node_modules/iztro/lib/star/index.js","./utils":"node_modules/iztro/lib/utils/index.js","./astro":"node_modules/iztro/lib/astro/index.js","./version":"node_modules/iztro/lib/version.js"};var __rq=require;require=function(s){return __rq(__map[s]);};
