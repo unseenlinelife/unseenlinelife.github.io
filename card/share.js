@@ -1,11 +1,3 @@
-/* 언씬라인 공유 카드 C1·C2 묶음 (60 웹 v7f, 2026-12-08)
-   = 40_카드\공유카드\공유카드_시안_v1\c1_data.js(그대로) + C2 표(아래, 새로 뽑음) + render_share.js(바뀐 줄에 "60 웹 v7f" 주석)
-   화면에 캔버스로만 그린다. 이미지 저장·내려받기 코드 없음(차8 가). 카드 보기 주소에는 일주 번호만. */
-/* C1 내 일주 카드 고정 표(60행). 2026-12-07 생성, 문안은 새로 쓰지 않음.
-   nature = 40_카드일주풍경일주풍경카드_v3	itles.json 의 titleA(그림 장면 제목)
-   kw     = 40_카드일주풍경일주풍경_뒷면_v1일주론_60.json 의 keywords(라이브 v7a 맛보기 키워드와 같음)
-   el     = 글자사전_10간12지.json 의 일간 오행
-   이 표에는 생년월일·시각·이름·원국 칸이 없다. 렌더 함수는 간지 하나로 이 표를 찾는다. */
 var UNLN_C1_TABLE=[
   {"no":1,"ko":"갑자","hz":"甲子","el":"木","nature":"한겨울 밤, 눈 속의 곧은 전나무","kw":["흡수력","자신감","첫걸음"]},
   {"no":2,"ko":"을축","hz":"乙丑","el":"木","nature":"푸른 새벽, 앙상한 겨울나무","kw":["인내","신념","신중함"]},
@@ -69,9 +61,6 @@ var UNLN_C1_TABLE=[
   {"no":60,"ko":"계해","hz":"癸亥","el":"水","nature":"초겨울 밤, 눈 내리는 바닷가","kw":["지혜","독립심","변화"]}
 ];
 
-/* C2 한 줄 카드 고정 표(60행, 번호로 찾음). 2026-12-08 60 웹 v7f 생성, 문장은 새로 쓰지 않음.
-   원천 = 10_리포트\무료결과_문장_261207\통과본\근거문장_템플릿_v1.json 의 일주.{간지}.C2 에서 키워드(3개)·통찰만.
-   실천_기본, C2_공통의 질문·공유문구 후보(반말)는 넣지 않음. 간지 이름 칸 없음. */
 var UNLN_C2_TABLE=[
   {"no":1,"kw":["곧음","고요함","배움"],"ins":"익히는 대로 먼저 해 보는 쪽으로 기울기 쉬운 결"},
   {"no":2,"kw":["적응력","성실","넓은 판"],"ins":"속으로 정한 원칙을 오래 지키는 쪽으로 기울기 쉬운 결"},
@@ -135,23 +124,11 @@ var UNLN_C2_TABLE=[
   {"no":60,"kw":["헤아림","너그러움","동료 감각"],"ins":"겉은 유연하고 속은 독립적인 쪽으로 기울기 쉬운 결"}
 ];
 
-/* 언씬라인 공유 카드 C1(내 일주)·C2(한 줄) 렌더러 v1 (2026-12-07, 40 카드 시안)
-   규격: 규격_C1_C2.md. 색·글자 값은 30_브랜딩\_기획\브랜드디자인_언씬라인_v1.md 3·4절, 50_SNS\_기획\SNS_카드양식_v2.md 1절.
-
-   개인정보 0을 "규칙"이 아니라 "인자 구조"로 막는다.
-   - drawSajuCard(canvas, {ganji}, opts)          : 데이터 인자는 간지 하나뿐. 나머지 문구는 고정 표 UNLN_C1_TABLE에서 찾는다.
-   - drawOneLineCard(canvas, {keywords, insight}, opts) : 데이터 인자는 키워드 3개 + 통찰 1문장뿐. 간지도 받지 않는다.
-   - opts는 모양 값만 받는다: {theme:'black'|'white', size:'story'|'feed'|'screen'}. 그 밖의 키가 오면 멈춘다.
-   - 60 웹 v7f(12-08): 화면 표시 전용. 차8 가에 따라 이미지 저장·내려받기 코드를 두지 않는다. 전송 코드도 없다.
-   - 60 웹 v7f-2(12-08): size 'screen' 추가 = 화면 표시 전용 배치. 논리 크기 320×400(화면 CSS px 기준)에서 가장 작은 글자 14,
-     캔버스 실제 픽셀은 논리 크기 × max(2, devicePixelRatio)(최대 4). feed·story 배치·값은 그대로.
-*/
 (function (G) {
   'use strict';
 
   var SIZE = { story: [1080, 1920], feed: [1080, 1350], screen: [320, 400] };
-  /* 스토리 위·아래 안전 여백(글·표식을 두지 않는 띠). feed는 SNS 카드 양식 v2 값 */
-  var SAFE = { story: { top: 250, bottom: 250 }, feed: { top: 100, bottom: 30 }, screen: { top: 20, bottom: 16 } };   /* feed 바닥 줄 top 1276 = 양식 v2 */
+  var SAFE = { story: { top: 250, bottom: 250 }, feed: { top: 100, bottom: 30 }, screen: { top: 20, bottom: 16 } };
 
   var THEME = {
     black: { bg: '#2a2925', fg: '#f3f1ec', body: '#f3f1ec', sub: '#c9c6be', line: '#46443e', cell: '#4a4842',
@@ -165,7 +142,6 @@ var UNLN_C2_TABLE=[
   var SANS = 'Pretendard, "Pretendard Variable", "Noto Sans KR", "Malgun Gothic", sans-serif';
   var SERIF = '"UNLN Serif", "Noto Serif KR", Batang, serif';
 
-  /* 재료(확정 로고 파일 복사본). 60 웹 v7f: 경로를 이 파일(share.js) 위치 기준 a/ 로. 홈(/)·카드 보기(/card/) 어디서 불러도 맞도록 script src에서 계산 */
   var BASE = (function () {
     var cs = typeof document !== 'undefined' && document.currentScript, src = cs && cs.src ? cs.src : '';
     return src ? src.replace(/[?#].*$/, '').replace(/[^\/]*$/, '') + 'a/' : 'a/';
@@ -174,18 +150,15 @@ var UNLN_C2_TABLE=[
     nakgwan: BASE + 'nakgwan.svg',
     wm_dark: BASE + 'wm_dark.png',
     wm_light: BASE + 'wm_light.png',
-    /* 60 웹 v7f: 풍경 그림은 이번 판에 넣지 않는다. 34·53번은 사용자 결정 대기(원장 열27), 원화가 3MB PNG라 웹용 파일이 아직 없다. 표가 비어 있으면 C1은 그림 없이 그린다 */
     landscape: {}
   };
-  /* 워드마크 PNG(2400×1328)에서 격자+붉은 점만 잘라 쓴다(SVG viewBox 40 40 284 121.13과 같은 범위) */
   var WM_CROP = { sx: 264, sy: 264, sw: 1875, sh: 800 };
-  var WM_H = 44;   /* 양식 v2 바닥 줄 높이 44 → 폭 103 */
+  var WM_H = 44;
 
-  /* ── 인자 규칙 ─────────────────────────────────────────────── */
   var C1_KEYS = ['ganji'];
   var C2_KEYS = ['keywords', 'insight'];
   var OPT_KEYS = ['theme', 'size'];
-  var GANJI_KO = [];   /* 60 간지 한글 이름(검사용) */
+  var GANJI_KO = [];
   var STEM_HZ = '甲乙丙丁戊己庚辛壬癸', BRANCH_HZ = '子丑寅卯辰巳午未申酉戌亥';
 
   function onlyKeys(obj, allowed, what) {
@@ -194,7 +167,6 @@ var UNLN_C2_TABLE=[
       if (allowed.indexOf(k) < 0) throw new Error(what + ': 받지 않는 인자 "' + k + '" (허용: ' + allowed.join(', ') + ')');
     });
   }
-  /* C2 문장 규칙. 어기면 그리지 않는다 */
   var BANNED = [
     [/보다[^.]*사람/, '"A보다 B를 하는 사람" 고정 단정 문형'],
     [/(하는|인|같은|타고난)\s*사람\s*[.]?$/, '"~사람"으로 끝나는 유형 고정'],
@@ -224,7 +196,6 @@ var UNLN_C2_TABLE=[
     GANJI_KO.forEach(function (g) { if (all.indexOf(g) >= 0) throw new Error('간지 이름이 들어감: ' + g); });
   }
 
-  /* ── 그리기 도구 ─────────────────────────────────────────────── */
   function loadImg(src) {
     return new Promise(function (ok) {
       var im = new Image();
@@ -243,7 +214,6 @@ var UNLN_C2_TABLE=[
     return Promise.race([p, new Promise(function (ok) { setTimeout(ok, 3000); })]);
   }
   function setFont(x, w, px, fam) { x.font = w + ' ' + px + 'px ' + (fam || SANS); }
-  /* 한국어 줄바꿈: 띄어쓰기 단위, 한 낱말이 넘치면 글자 단위 */
   function wrap(x, text, maxW) {
     var words = String(text).split(/\s+/), lines = [], cur = '';
     words.forEach(function (w) {
@@ -264,7 +234,6 @@ var UNLN_C2_TABLE=[
     x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath();
   }
 
-  /* 공통 틀: 바탕, 왼쪽 띠, 위 낙관 줄, 아래 워드마크 줄. 돌려주는 값 = 내용 영역 */
   function frame(x, W, H, th, sz, img, rightLabel) {
     var safe = SAFE[sz];
     x.fillStyle = th.bg; x.fillRect(0, 0, W, H);
@@ -287,7 +256,6 @@ var UNLN_C2_TABLE=[
     var theme = (opts && opts.theme) || 'black', sz = (opts && opts.size) || 'story';
     if (!THEME[theme]) throw new Error('theme은 black 또는 white');
     if (!SIZE[sz]) throw new Error('size는 story, feed, screen 중 하나');
-    /* 60 웹 v7f-2: screen은 논리 크기 × 배율로 실제 픽셀을 잡고 setTransform으로 맞춘다(고해상도 화면에서 흐리지 않게). 그 밖은 배율 1 */
     var k = sz === 'screen' ? Math.min(4, Math.max(2, (typeof G.devicePixelRatio === 'number' && G.devicePixelRatio) || 1)) : 1;
     canvas.width = Math.round(SIZE[sz][0] * k); canvas.height = Math.round(SIZE[sz][1] * k);
     var x = canvas.getContext('2d');
@@ -295,10 +263,6 @@ var UNLN_C2_TABLE=[
     return { th: THEME[theme], sz: sz, W: SIZE[sz][0], H: SIZE[sz][1], x: x };
   }
 
-  /* ── 60 웹 v7f-2: 화면 표시 전용 배치(size 'screen', 논리 320×400) ─────────────
-     목적: 화면에서 카드 안 모든 글자가 12px 이상. 카드는 화면에서 폭 약 304~320px로 보이므로
-     논리 1 = 화면 약 0.95~1px. 가장 작은 글자 14(맺음말·주소·오른쪽 표시·"일주 n / 60") → 화면 13.3px 이상.
-     요소·순서·색·문구는 feed와 같고 크기·간격만 화면 기준으로 다시 정함. 워드마크(로고 그림)는 글자 기준에서 뺌. */
   var SC = { L: 28, CW: 264, R: 292, NAK: 30, WMH: 18 };
   function fitFont(x, w, px, min, text, maxW, fam) {
     setFont(x, w, px, fam);
@@ -345,7 +309,6 @@ var UNLN_C2_TABLE=[
       x.drawImage(im, 0, sy, im.width, sh, L, imgTop, CW, dh);
     }
     var ct = P.cellTop;
-    /* 간지: 원고지 두 칸 + 붉은 점(feed와 같은 비율) */
     x.strokeStyle = th.cell; x.lineWidth = 1.5;
     x.strokeRect(L + 0.75, ct + 0.75, CELL * 2 - 1.5, CELL - 1.5);
     x.beginPath(); x.moveTo(L + CELL, ct); x.lineTo(L + CELL, ct + CELL); x.stroke();
@@ -353,7 +316,6 @@ var UNLN_C2_TABLE=[
     x.fillStyle = th.fg; x.textAlign = 'center'; x.textBaseline = 'middle'; setFont(x, 600, 40, SERIF);
     x.fillText(r.hz.charAt(0), L + CELL / 2, ct + CELL / 2 + 2);
     x.fillText(r.hz.charAt(1), L + CELL * 1.5, ct + CELL / 2 + 2);
-    /* 오른쪽: 오행 꼬리표 + 한글 이름 + 번호 */
     var nx = L + CELL * 2 + dot * 2 + 8, ec = th.el[r.el] || th.el['金'];
     rr(x, nx, ct + 4, 24, 24, 5); x.fillStyle = ec[0]; x.fill();
     x.fillStyle = ec[1]; setFont(x, 600, 16, SERIF); x.fillText(r.el, nx + 12, ct + 17);
@@ -361,16 +323,13 @@ var UNLN_C2_TABLE=[
     fitFont(x, 800, 22, 18, r.ko + '일주', SC.R - (nx + 32));
     x.fillText(r.ko + '일주', nx + 32, ct + 17);
     x.fillStyle = th.sub; setFont(x, 700, 14); x.fillText('일주 ' + (r.no < 10 ? '0' : '') + r.no + ' / 60', nx, ct + 46);
-    /* 자연물 한 줄 */
     x.textBaseline = 'alphabetic'; x.fillStyle = th.body; setFont(x, 600, 17);
     P.nat.forEach(function (ln, i) { x.fillText(ln, L, P.natTop + 18 + i * 23); });
-    /* 키워드 칩 3개 */
     setFont(x, 700, 15); var cx = L;
     r.kw.forEach(function (k) {
       var w = x.measureText(k).width + 24; rr(x, cx, P.chipTop, w, 30, 15);
       x.strokeStyle = th.chip; x.lineWidth = 1.5; x.stroke(); x.fillStyle = th.fg; x.fillText(k, cx + 12, P.chipTop + 20); cx += w + 6;
     });
-    /* 맺음말 */
     x.fillStyle = th.sub; setFont(x, 500, 14);
     P.disc.forEach(function (ln, i) { x.fillText(ln, L, P.discTop + 15 + i * 19); });
     return { drawn: 'C1', ganji: r.ko, lines: { nature: r.nature, keywords: r.kw } };
@@ -396,7 +355,6 @@ var UNLN_C2_TABLE=[
     return { drawn: 'C2', lines: { keywords: input.keywords, insight: input.insight } };
   }
 
-  /* ── C1 내 일주 카드 ─────────────────────────────────────────── */
   function drawSajuCard(canvas, input, opts) {
     onlyKeys(input, C1_KEYS, 'drawSajuCard');
     var key = String(input.ganji || '').trim();
@@ -407,15 +365,12 @@ var UNLN_C2_TABLE=[
     return Promise.all([fontsReady(), loadImg(ASSET.nakgwan), loadImg(ASSET[th.wm]), land ? loadImg(land) : Promise.resolve(null)])
       .then(function (v) {
         var img = { nakgwan: v[1] }; img[th.wm] = v[2];
-        if (c.sz === 'screen') return drawC1Screen(c, r, img, v[3]);   /* 60 웹 v7f-2: 화면 표시 전용 배치 */
+        if (c.sz === 'screen') return drawC1Screen(c, r, img, v[3]);
         var area = frame(x, W, H, th, c.sz, img, '내 일주');
-        /* 아래에서 위로 쌓는다: 맺음말 → 키워드 → 자연물 줄 → 간지 줄 → (남는 높이) 풍경 */
         var L = 100, CW = 880;
         setFont(x, 500, 30);
-        /* 일주풍경카드_v3 맺음말에서 "그린 그림" → "AI 생성 그림"(03 기획안 §3-3 지적)만 바꿈. 확인 필요 */
         var disc = [].concat(wrap(x, '일주의 계절과 풍경을 담은 AI 생성 그림입니다.', CW), wrap(x, '실제 장소나 운을 뜻하지 않습니다.', CW));
         var CELL = 150;
-        /* 60 웹 v7f: 아래에서 위로 쌓는 계산을 함수로 묶음(그림이 없을 때 맺음말을 바꿔 다시 쌓으려고). 값은 시안과 같음 */
         function stackUp(dl) {
           var dT = area.bottom - dl.length * 42, cT = dT - 38 - 62;
           setFont(x, 600, 42);
@@ -425,7 +380,6 @@ var UNLN_C2_TABLE=[
         var P = stackUp(disc);
         var pic = !!(v[3] && P.cellTop - 44 - area.top >= 360);
         if (!pic) {
-          /* 60 웹 v7f: 그림이 없으면 그림 맺음말 대신 C2와 같은 맺음말을 쓰고, 내용 묶음(간지 줄~맺음말)을 내용 영역 세로 가운데에 둔다 */
           setFont(x, 500, 30);
           P = stackUp(wrap(x, C2_NOTE, CW));
           var mid = Math.round((P.cellTop - area.top) / 2);
@@ -435,13 +389,11 @@ var UNLN_C2_TABLE=[
         var discTop = P.discTop, chipTop = P.chipTop, nat = P.nat, natTop = P.natTop, cellTop = P.cellTop;
         var imgTop = area.top, imgBot = cellTop - 44;
 
-        /* 풍경(최초 원본). 가운데보다 조금 아래(초점 0.58)를 880 폭에 맞춰 자른다 */
-        if (pic) {   /* 60 웹 v7f: 조건을 위 pic으로(같은 뜻) */
+        if (pic) {
           var im = v[3], dh = imgBot - imgTop, sc = CW / im.width, sh = dh / sc;
           var sy = Math.max(0, Math.min(im.height - sh, im.height * 0.58 - sh / 2));
           x.drawImage(im, 0, sy, im.width, sh, L, imgTop, CW, dh);
         }
-        /* 간지: 원고지 두 칸 + 붉은 점(칸 높이 14%, 칸 아래 변, 칸 오른쪽에서 14%) */
         x.strokeStyle = th.cell; x.lineWidth = 2;
         x.strokeRect(L + 1, cellTop + 1, CELL * 2 - 2, CELL - 2);
         x.beginPath(); x.moveTo(L + CELL, cellTop); x.lineTo(L + CELL, cellTop + CELL); x.stroke();
@@ -450,29 +402,24 @@ var UNLN_C2_TABLE=[
         x.fillStyle = th.fg; x.textAlign = 'center'; x.textBaseline = 'middle'; setFont(x, 600, 110, SERIF);
         x.fillText(r.hz.charAt(0), L + CELL / 2, cellTop + CELL / 2 + 4);
         x.fillText(r.hz.charAt(1), L + CELL * 1.5, cellTop + CELL / 2 + 4);
-        /* 오른쪽: 오행 꼬리표 + 한글 이름 + 번호 */
         var nx = L + CELL * 2 + dot * 2 + 34, ec = th.el[r.el] || th.el['金'];
         rr(x, nx, cellTop + 12, 64, 64, 12); x.fillStyle = ec[0]; x.fill();
         x.fillStyle = ec[1]; setFont(x, 600, 40, SERIF); x.fillText(r.el, nx + 32, cellTop + 46);
         x.textAlign = 'left'; x.fillStyle = th.fg; setFont(x, 800, 70); x.fillText(r.ko + '일주', nx + 84, cellTop + 46);
         x.fillStyle = th.sub; setFont(x, 700, 30); x.fillText('일주 ' + (r.no < 10 ? '0' : '') + r.no + ' / 60', nx, cellTop + 124);
-        /* 자연물 한 줄 */
         x.textBaseline = 'alphabetic'; x.fillStyle = th.body; setFont(x, 600, 42);
         nat.forEach(function (ln, i) { x.fillText(ln, L, natTop + 44 + i * 58); });
-        /* 키워드 칩 3개(테두리 칩) */
         setFont(x, 700, 32); var cx = L;
         r.kw.forEach(function (k) {
           var w = x.measureText(k).width + 52; rr(x, cx, chipTop, w, 62, 31);
           x.strokeStyle = th.chip; x.lineWidth = 2; x.stroke(); x.fillStyle = th.fg; x.fillText(k, cx + 26, chipTop + 42); cx += w + 14;
         });
-        /* 맺음말 */
         x.fillStyle = th.sub; setFont(x, 500, 30);
         disc.forEach(function (ln, i) { x.fillText(ln, L, discTop + 31 + i * 42); });
         return { drawn: 'C1', ganji: r.ko, lines: { nature: r.nature, keywords: r.kw } };
       });
   }
 
-  /* ── C2 한 줄 카드 ─────────────────────────────────────────── */
   var C2_QUESTION = '당신은 어떤 결인가요?';
   var C2_NOTE = '사주명리 이론에 따른 풀이이며 미래를 단정하지 않습니다.';
   function drawOneLineCard(canvas, input, opts) {
@@ -480,12 +427,11 @@ var UNLN_C2_TABLE=[
     var c = prepare(canvas, opts), x = c.x, th = c.th, W = c.W, H = c.H;
     return Promise.all([fontsReady(), loadImg(ASSET.nakgwan), loadImg(ASSET[th.wm])]).then(function (v) {
       var img = { nakgwan: v[1] }; img[th.wm] = v[2];
-      if (c.sz === 'screen') return drawC2Screen(c, input, img);   /* 60 웹 v7f-2: 화면 표시 전용 배치 */
+      if (c.sz === 'screen') return drawC2Screen(c, input, img);
       var area = frame(x, W, H, th, c.sz, img, '한 줄 카드');
       var L = 100, CW = 880;
       setFont(x, 500, 30); var note = wrap(x, C2_NOTE, CW);
       var noteTop = area.bottom - note.length * 42;
-      /* 가운데 덩어리: 키워드 줄 → 통찰(붉은 짧은 세로선) → 질문 */
       var kwLine = input.keywords.map(function (k) { return String(k).trim(); }).join('  ·  ');
       setFont(x, 800, 70); var ins = wrap(x, String(input.insight).trim(), CW - 40);
       var insH = ins.length * 92, blockH = 50 + 56 + insH + 72 + 50;
@@ -503,7 +449,6 @@ var UNLN_C2_TABLE=[
     });
   }
 
-  /* 검사용 간지 이름 60개 */
   var S = '갑을병정무기경신임계', B = '자축인묘진사오미신유술해';
   for (var i = 0; i < 60; i++) GANJI_KO.push(S.charAt(i % 10) + B.charAt(i % 12));
 
@@ -511,17 +456,18 @@ var UNLN_C2_TABLE=[
     C1_KEYS: C1_KEYS, C2_KEYS: C2_KEYS, OPT_KEYS: OPT_KEYS, SIZE: SIZE, SAFE: SAFE, THEME: THEME };
 })(window);
 
-/* ── 60 웹 v7f: 화면 표시 묶음(홈 「내 일주 찾기」 결과와 카드 보기 주소 페이지가 같이 씀) ──
-   한 번에 카드 한 장. 토글 두 개(카드 종류 · 색). 화면 밖 캔버스에 그린 뒤 마지막 요청일 때만 보이는 캔버스로 옮긴다.
-   C2 문장이 checkC2에 걸리는 일주는 종류 토글을 숨기고 C1만 보인다. 번호(1~60) 말고는 아무것도 받지 않는다. */
 (function (G) {
   'use strict';
   var D = G.document;
   var WHAT = { c1: '이 카드에 담기는 것: 간지·자연물 한 줄·키워드 3개·로고·주소', c2: '이 카드에 담기는 것: 키워드 3개·한 줄·질문·로고·주소' };
   function el(tag, cls, txt) { var e = D.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
-  function seg(label, items) {
-    var g = el('div', 'sc-seg'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', label);
-    items.forEach(function (it) { var b = el('button', '', it[1]); b.type = 'button'; b.setAttribute('data-v', it[0]); b.setAttribute('aria-pressed', 'false'); g.appendChild(b); });
+  function seg(label, items, kind) {
+    var g = el('div', 'sc-seg sc-' + kind); g.setAttribute('role', 'group'); g.setAttribute('aria-label', label);
+    items.forEach(function (it) {
+      var b = el('button'); b.type = 'button'; b.setAttribute('data-v', it[0]); b.setAttribute('aria-pressed', 'false');
+      if (kind === 'dots') { var d = el('i'); d.setAttribute('aria-hidden', 'true'); b.appendChild(d); }
+      b.appendChild(D.createTextNode(it[1])); g.appendChild(b);
+    });
     return g;
   }
   function press(g, v) { [].forEach.call(g.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); }); }
@@ -534,11 +480,11 @@ var UNLN_C2_TABLE=[
   }
   function create(host) {
     var st = { no: 0, kind: 'c1', theme: 'black', seq: 0 };
-    var kindG = seg('카드 종류', [['c1', '내 일주 카드'], ['c2', '한 줄 카드']]);
-    var themeG = seg('카드 색', [['black', '블랙'], ['white', '화이트']]);
+    var kindG = seg('카드 종류', [['c1', '내 일주 카드'], ['c2', '한 줄 카드']], 'tabs');
+    var themeG = seg('카드 색', [['black', '블랙'], ['white', '화이트']], 'dots');
     var tg = el('div', 'sc-tg'); tg.appendChild(kindG); tg.appendChild(themeG);
     var box = el('div', 'sc-cv'), cv = el('canvas');
-    cv.width = 640; cv.height = 800; cv.setAttribute('role', 'img');   /* 60 웹 v7f-2: 자리 잡기용(screen 4:5). 그린 뒤 실제 크기로 바뀜 */
+    cv.width = 640; cv.height = 800; cv.setAttribute('role', 'img');
     box.appendChild(cv);
     var what = el('p', 'sc-what');
     host.textContent = ''; host.appendChild(tg); host.appendChild(box); host.appendChild(what);
@@ -550,7 +496,7 @@ var UNLN_C2_TABLE=[
       if (!c2) st.kind = 'c1';
       press(kindG, st.kind); press(themeG, st.theme);
       what.textContent = WHAT[st.kind];
-      var off = D.createElement('canvas'), o = { theme: st.theme, size: 'screen' };   /* 60 웹 v7f-2: feed(1080×1350을 320px로 줄여 30px 글자가 약 9px) → screen(화면 글자 13px 이상) */
+      var off = D.createElement('canvas'), o = { theme: st.theme, size: 'screen' };
       var job = st.kind === 'c2' ? G.UNLN_SHARE.drawOneLineCard(off, c2, o) : G.UNLN_SHARE.drawSajuCard(off, { ganji: String(no) }, o);
       var label = st.kind === 'c2'
         ? '한 줄 카드. 키워드 ' + c2.keywords.join(', ') + '. ' + c2.insight + '. 당신은 어떤 결인가요?'
@@ -565,7 +511,6 @@ var UNLN_C2_TABLE=[
     kindG.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.getAttribute('aria-pressed') === 'true') return; st.kind = b.getAttribute('data-v'); draw().catch(function () {}); });
     themeG.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.getAttribute('aria-pressed') === 'true') return; st.theme = b.getAttribute('data-v'); draw().catch(function () {}); });
     return {
-      /* 새 일주: 종류는 내 일주 카드로 되돌리고 색은 그대로 둔다 */
       set: function (no) { no = +no; if (!(no >= 1 && no <= 60 && no % 1 === 0)) return Promise.reject(new Error('no')); st.no = no; st.kind = 'c1'; return draw(); },
       c2ok: function (no) { return !!c2Row(+no); }
     };
