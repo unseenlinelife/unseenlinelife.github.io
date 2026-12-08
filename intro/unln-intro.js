@@ -1,7 +1,3 @@
-/* 언씬라인 모바일 첫 장면 인트로(로고 모션). 엔진: UNLN_모션_엔진_v9 · 설정: 설정_v8 + 블랙·speed 1.3·hold 0.8 · 글자는 윤곽으로 미리 바꿈 */
-// UNLN 로고 모션 엔진 v9 — 편집기(브라우저)와 렌더러(Node)가 같이 쓴다
-// createScene(설정, 자료) → { T(타임라인), dur, frame(t, {W,H,view,compare}) → SVG 문자열, still() }
-// v6: 마무리 문구·기둥 글자를 직접 입력(실제 Pretendard 글꼴로 그림, 크기·굵기·자간·정렬 조절). 글자 폭은 env.measure로 잼
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.UNLN_ENGINE = factory();
@@ -10,34 +6,29 @@
 
   const DEFAULTS = {
     weight: 'Bold', cut: 5.09, letterScale: 1, lExtend: 0, cellWidth: 67.005, dotSize: 10.5,
-    readTrace: true,       // 칸 그어가기(년주→시주, 천간→지지)
-    readLabels: true,      // 기둥 위 글자
-    readBox: false,        // 붉은 읽기 상자
-    labelKeep: false,      // 기둥 글자를 마지막 화면까지 남김
-    // 기둥 글자(직접 입력): [년주(오른쪽), 월주, 일주, 시주(왼쪽)]
+    readTrace: true,
+    readLabels: true,
+    readBox: false,
+    labelKeep: false,
     labels: ['YEAR', 'MONTH', 'DAY', 'HOUR'], labelSize: 7, labelWeight: 600, labelTrack: 0.14, labelGap: 7,
-    ending: 'full',        // full(한영+슬로건) | name(한영) | none
-    // 마무리 문구(직접 입력). 크기·자간·간격은 로고 단위(대문자 높이 56.56 기준), 자간은 글자 크기 대비 비율
+    ending: 'full',
     textKo: '언씬라인', textEn: 'UNSEENLINE',
     nameSize: 21, nameSizeEn: 21, nameWeightKo: 700, nameWeightEn: 700, nameTrackKo: -0.01, nameTrackEn: 0.04,
-    nameAlign: 'justify',  // justify(한글 왼쪽·영문 오른쪽 끝) | left | center | right
-    nameGap: 0.35,         // 한글과 영문 사이(글자 크기 대비), justify가 아닐 때
+    nameAlign: 'justify',
+    nameGap: 0.35,
     textSlogan: '보이지 않는 운명의 선을 읽습니다.',
     sloganSize: 21, sloganFit: true, sloganWeight: 400, sloganTrack: -0.01,
-    sloganAlign: 'left',   // left | center | right (sloganFit이면 로고 폭에 꼭 맞춤)
-    // v7: 영문 슬로건(한글 슬로건 아래). 비우면 안 보임
+    sloganAlign: 'left',
     textSloganEn: 'Reading the unseen lines of fate', sloganEnSize: 11.5, sloganEnFit: false, sloganEnWeight: 400, sloganEnTrack: 0.01, sloganEnAlign: 'left', gapSloganEn: 6,
     gapGrid: 15, gapLines: 9,
     theme: 'light', speed: 1, hold: 1.4, blur: true, sound: true, volume: 1,
   };
   const LABEL_SETS = { 'YEAR MONTH DAY HOUR': ['YEAR', 'MONTH', 'DAY', 'HOUR'], 'Y M D H': ['Y', 'M', 'D', 'H'], '년 월 일 시': ['년', '월', '일', '시'] };
-  // 기둥 글자 프리셋(풀워드는 작게)
   const LABEL_PRESETS = {
     'Y M D H': { labels: ['Y', 'M', 'D', 'H'], labelSize: 8, labelWeight: 600, labelTrack: 0 },
     'YEAR MONTH DAY HOUR': { labels: ['YEAR', 'MONTH', 'DAY', 'HOUR'], labelSize: 5.5, labelWeight: 600, labelTrack: 0.16 },
     '년 월 일 시': { labels: ['년', '월', '일', '시'], labelSize: 7.5, labelWeight: 500, labelTrack: 0 },
   };
-  // 마무리 문구 프리셋. '원래 문구'는 확정 잠금형(UNLN_기본_사주슬로건.svg)에서 역산한 값(언씬라인 SemiBold 19.2, 영문 Medium 15. 12-07 v7e: 영문 표기 UNSEENLINE(타3·타5, 요15), 같은 기준선, 간격 7)
   const TEXT_PRESETS = {
     '원래 문구': { textKo: '언씬라인', textEn: 'UNSEENLINE', nameSize: 19.2, nameSizeEn: 15, nameWeightKo: 600, nameWeightEn: 500, nameTrackKo: 0, nameTrackEn: 0, nameAlign: 'left', nameGap: 0.365, textSlogan: '보이지 않는 운명의 선을 읽습니다.', sloganFit: true, sloganWeight: 400, sloganTrack: 0, sloganAlign: 'left', gapGrid: 14.87, gapLines: 9.3, textSloganEn: 'Reading the unseen lines of fate', sloganEnSize: 11.5, sloganEnFit: false, sloganEnWeight: 400, sloganEnTrack: 0.01, sloganEnAlign: 'left', gapSloganEn: 6 },
     'UNSEENLINE 양끝': { textKo: '언씬라인', textEn: 'UNSEENLINE', nameSize: 21, nameSizeEn: 21, nameWeightKo: 700, nameWeightEn: 700, nameTrackKo: -0.01, nameTrackEn: 0.04, nameAlign: 'justify', nameGap: 0.35, textSlogan: '보이지 않는 운명의 선을 읽습니다.', sloganFit: true, sloganWeight: 400, sloganTrack: -0.01, sloganAlign: 'left', gapGrid: 15, gapLines: 9, textSloganEn: 'Reading the unseen lines of fate', sloganEnSize: 11.5, sloganEnFit: false, sloganEnWeight: 400, sloganEnTrack: 0.01, sloganEnAlign: 'left', gapSloganEn: 6 },
@@ -53,7 +44,6 @@
     light: { bg: '#fbfaf7', grid: '#e2e0d8', line: '#9b988e', ink: '#211922', red: '#d01f2c' },
     black: { bg: '#262622', grid: '#3d3b36', line: '#8a877d', ink: '#f3f1ec', red: '#f36458' },
   };
-  // v4 설정(reading 하나만 고르던 방식)을 v5 체크 방식으로 바꿔 읽음
   function normalize(o) {
     const s = Object.assign({}, DEFAULTS, o || {});
     if (o && typeof o.reading === 'string' && o.readTrace === undefined) {
@@ -66,7 +56,6 @@
     for (const k of ['reading', '_설명', 'labelLang', 'textCase', 'textAlign']) delete s[k];
     return s;
   }
-  // 글자 폭 재기가 없을 때(예비용) 대략값
   const roughMeasure = (text, size, weight, track) => { const n = [...text].length, w = [...text].reduce((a, c) => a + (/[가-힣]/.test(c) ? 0.92 : /[A-Z]/.test(c) ? 0.7 : 0.55), 0) * size + track * Math.max(0, n - 1); return { x1: 0, x2: w, y1: -0.75 * size, y2: 0.05 * size, adv: w + track }; };
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -83,7 +72,6 @@
   const mix = (a, b, p) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], p)).toString(16).padStart(2, '0')).join(''); };
   const f3 = v => (Math.round(v * 1000) / 1000).toString();
 
-  // 읽는 순서: 년주(오른쪽 칸)부터 시주(왼쪽)까지, 기둥마다 천간(위)→지지(아래)
   const ORDER = []; for (let c = 3; c >= 0; c--) { ORDER.push([c, 0]); ORDER.push([c, 1]); }
 
   function timeline(s) {
@@ -135,7 +123,6 @@
     return out.map(p => f3(p[0]) + ',' + f3(p[1])).join(' ');
   }
 
-  // env.measure(text, size, weight, trackUnits) → { x1, x2, y1, y2, adv } (펜 시작점·기준선 기준, 위쪽이 음수)
   function createScene(settings, A, env = {}) {
     const s = normalize(settings);
     const measure = env.measure || roughMeasure;
@@ -158,7 +145,6 @@
     const DOT = { x: gR + 9, y: BASE - dotS, s: dotS };
     const logoL = gL, logoR = DOT.x + DOT.s, logoW = logoR - logoL;
 
-    // ---- 마무리 문구(직접 입력): 실제 글꼴로 그리고, 잰 폭으로 로고 가장자리(잉크 기준)에 맞춘다 ----
     const logoMid = (logoL + logoR) / 2;
     const T_KO = String(s.textKo || ''), T_EN = String(s.textEn || ''), T_SL = String(s.textSlogan || '');
     const nSE = s.nameSizeEn || s.nameSize, nTK = s.nameTrackKo * s.nameSize, nTE = s.nameTrackEn * nSE;
@@ -167,7 +153,6 @@
     let sloSize = s.sloganSize, sTr = s.sloganTrack * sloSize;
     if (T_SL && s.sloganFit) { const m1 = measure(T_SL, 100, s.sloganWeight, s.sloganTrack * 100); sloSize = 100 * logoW / Math.max(1, m1.x2 - m1.x1); sTr = s.sloganTrack * sloSize; }
     const mSl = T_SL ? measure(T_SL, sloSize, s.sloganWeight, sTr) : null;
-    // 이름 줄 가로 배치(잉크 기준)
     let koX = 0, enX = 0;
     if (mKo || mEn) {
       const wKo = mKo ? mKo.x2 - mKo.x1 : 0, wEn = mEn ? mEn.x2 - mEn.x1 : 0, gap = mKo && mEn ? s.nameGap * s.nameSize : 0, total = wKo + gap + wEn;
@@ -191,9 +176,7 @@
     const seBase = sloBottom + s.gapSloganEn - (mSE ? mSE.y1 : 0), seBottom = mSE ? seBase + mSE.y2 : sloBottom;
     const seX = !mSE ? 0 : s.sloganEnFit || s.sloganEnAlign === 'left' ? logoL - mSE.x1 : s.sloganEnAlign === 'right' ? logoR - mSE.x2 : logoMid - (mSE.x1 + mSE.x2) / 2;
     const VB_H = s.ending === 'full' ? Math.max(sloBottom, nameBottom, seBottom) + 44 : s.ending === 'name' ? nameBottom + 44 : 201.13, CY_END = VB_H / 2;
-    // v9: env.textPath가 있으면 글자를 윤곽(path)으로 그린다(홈페이지처럼 글꼴이 없을 수 있는 곳)
     const txt = (str, x, y, size, weight, track, extra = '') => env.textPath ? `<path transform="translate(${f3(x)} ${f3(y)})" d="${env.textPath(String(str), size, weight, track)}"${extra}/>` : `<text x="${f3(x)}" y="${f3(y)}" font-family="Pretendard" font-size="${f3(size)}" font-weight="${weight}" text-rendering="geometricPrecision"${track ? ` letter-spacing="${f3(track)}"` : ''} xml:space="preserve"${extra}>${esc(str)}</text>`;
-    // 기둥 글자 자리(잉크 가운데를 칸 가운데에)
     const lTr = s.labelTrack * s.labelSize;
     const labelM = s.labels.map(str => str ? measure(String(str), s.labelSize, s.labelWeight, lTr) : null);
 
@@ -209,7 +192,6 @@
     const mx = { U: MID.xs[0], N1: MID.xs[1], L: MID.xs[2], I: MID.xs[3], N2: MID.xs[4], E: MID.xs[5] };
     const fx = { U: CENT[0], N1: CENT[1], L: CENT[2], N2: CENT[3] };
 
-    // 칸 그어가기 경로(이미 그은 변은 건너뜀)
     const traces = ORDER.map(([c, r]) => {
       const y = r ? GBOT : GTOP;
       return c === 3 ? [[CELLS[4], WAIST], [CELLS[4], y], [CELLS[3], y], [CELLS[3], WAIST]] : [[CELLS[c + 1], y], [CELLS[c], y], [CELLS[c], WAIST]];
@@ -221,7 +203,7 @@
       const S0 = Math.min(0.84 * W / START.width, 0.5 * H / CAP);
       const S1 = Math.min(0.72 * W / compW, 0.78 * H / (GBOT - GTOP), 0.86 * H / (VB_H - 88), 0.86 * W / logoW);
       const cam = o.view || (() => {
-        const pushEnd = s.ending === 'none' ? T.stamp[1] : T.text1[0];   // v8: 정지 구간에서는 카메라를 멈춰 글자 떨림을 없앰
+        const pushEnd = s.ending === 'none' ? T.stamp[1] : T.text1[0];
         const sc = lerp(S0, S1, E.expoInOut(seg(t, T.zoom))) * (1 + 0.03 * E.sineInOut(seg(t, [T.zoom[1], pushEnd])));
         const cy = lerp(CY, CY_END, E.expoInOut(seg(t, T.pan)));
         return { s: sc, tx: W / 2 - CX * sc, ty: H / 2 - cy * sc };
@@ -233,7 +215,6 @@
       const posX = (key, i) => { const x = lerp(sx[key], mx[key], pClose); return fx[key] !== undefined ? lerp(x, fx[key], cellP(i)) : x; };
       const line = (x1, y1, x2, y2, col, w = 1) => `<line x1="${f3(x1)}" y1="${f3(y1)}" x2="${f3(x2)}" y2="${f3(y2)}" stroke="${col}" stroke-width="${w}"/>`;
 
-      // 1) 격자
       if (T.trace) {
         traces.forEach((pts, i) => {
           const pp = partial(pts, E.sineInOut(seg(t, [T.steps[i], T.steps[i] + T.trace.dur])));
@@ -248,7 +229,6 @@
         if (ep > 0) { const m = (gL + gR) / 2, hw = gridW / 2 * ep; for (const y of [GTOP, GBOT]) P.push(line(m - hw, y, m + hw, y, C.grid)); }
       }
 
-      // 2) 글자
       const letter = (ch, x) => { const g = gl[ch]; return `<path transform="translate(${f3(x - g.bcx)} ${f3(BASE)}) scale(${ls})" fill="${C.ink}" d="${g.d}"/>`; };
       const L = [];
       [2, 3, 4, 5].forEach((gi, j) => {
@@ -264,7 +244,6 @@
         P.push(`<g clip-path="url(#cut)">${L.join('')}</g>`);
       } else P.push(L.join(''));
 
-      // 3) I → 막대 → 사라짐
       const ix = lerp(sx.I, mx.I, pClose);
       if (t < T.extend[0]) {
         const rot = 90 * E.quintInOut(seg(t, T.fall));
@@ -276,17 +255,16 @@
         if (th > 0.01) P.push(`<rect x="${f3(x0)}" y="${f3(WAIST - th / 2)}" width="${f3(x1 - x0)}" height="${f3(th)}" fill="${C.ink}"/>`);
       }
 
-      // 4) 읽기 효과(겹쳐 쓰기 가능)
-      if (s.readLabels) {   // 기둥 글자: 각 기둥의 천간 칸을 읽기 시작할 때 떠오름
+      if (s.readLabels) {
         const out = s.labelKeep ? 1 : 1 - E.sineIn(seg(t, T.labelOut));
-        for (let j = 0; j < 4; j++) {               // j: 0 년주(오른쪽 칸) … 3 시주(왼쪽 칸)
+        for (let j = 0; j < 4; j++) {
           const c = 3 - j, m = labelM[j]; if (!m) continue;
           const a = T.steps[j * 2], p = E.expoOut(seg(t, [a, a + 0.45 / s.speed])) * out;
           if (p <= 0) continue;
           P.push(txt(s.labels[j], CENT[c] - (m.x1 + m.x2) / 2, GTOP - s.labelGap - m.y2 + (1 - p) * 3, s.labelSize, s.labelWeight, lTr, ` fill="${labelCol}" opacity="${f3(p)}"`));
         }
       }
-      if (s.readBox) {      // 붉은 상자: 읽는 칸을 따라감
+      if (s.readBox) {
         const st = T.steps, n = st.length;
         if (t >= st[0]) {
           let i = n - 1; for (let j = 0; j < n - 1; j++) if (t < st[j + 1]) { i = j; break; }
@@ -300,11 +278,9 @@
         }
       }
 
-      // 5) 가운데 선 긋기
       const pl = E.quintInOut(seg(t, T.draw));
       if (pl > 0) P.push(line(gL, WAIST, lerp(gL, gR, pl), WAIST, C.line));
 
-      // 6) E → 낙관 → 눌려 찍힘
       const pS = E.quintInOut(seg(t, T.fall));
       const gE = gl.E, eL = lerp(lerp(sx.E, mx.E, pClose) - gE.w / 2, DOT.x, cellP(4));
       const sq = seg(t, T.eSquare), eCol = mix(C.ink, C.red, E.sineOut(seg(t, [T.fall[0], T.fall[0] + (T.fall[1] - T.fall[0]) * 0.6])));
@@ -316,7 +292,6 @@
         P.push(`<rect x="${f3(cx - hs)}" y="${f3(cy - hs)}" width="${f3(hs * 2)}" height="${f3(hs * 2)}" fill="${C.red}" opacity="${f3(sq)}"/>`);
       }
 
-      // 7) 마무리 문구
       if (s.ending !== 'none') {
         const a1 = E.expoOut(seg(t, T.text1)), dy1 = (1 - a1) * 5;
         if (a1 > 0 && hasName) P.push(`<g opacity="${f3(a1)}" fill="${C.ink}">${mKo ? txt(T_KO, koX, nameBase + dy1, s.nameSize, s.nameWeightKo, nTK) : ''}${mEn ? txt(T_EN, enX, nameBase + dy1, nSE, s.nameWeightEn, nTE) : ''}</g>`);
