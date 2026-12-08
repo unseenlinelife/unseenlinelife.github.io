@@ -1,4 +1,3 @@
-/* 언씬라인 공통 내비(홈과 같은 토큰). 만세력·내 명식 화면에서 쓴다. 홈의 상단바·탭 바와 같은 값 */
 @view-transition{navigation:auto}
 .unln-top{view-transition-name:unln-top}.unln-tabbar{view-transition-name:unln-tabbar}
 .unln-top{position:sticky;top:0;z-index:50;background:#1c1b19;color:#e4e1d9;font:600 14px/1.45 Pretendard,"Pretendard Variable","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
