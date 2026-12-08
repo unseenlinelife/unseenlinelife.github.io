@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>일주 카드 · 언씬라인</title>
+<!-- 12-08 v7f: 요24 카드 보기 주소 페이지(/card/?il=1~60). 주소에는 일주 번호만 있다. 생년월일·시각·이름을 받지 않는다. 검색 노출 막음 -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c1b19">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="언씬라인">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fbfaf7%22%2F%3E%3Csvg%20x%3D%221%22%20y%3D%2224.41%22%20width%3D%2262%22%20height%3D%2215.18%22%20viewBox%3D%2242%2042%20250.57%2061.34%22%3E%3CclipPath%20id%3D%22fv7t%22%3E%3Crect%20x%3D%22-9999%22%20y%3D%22-9999%22%20width%3D%2299999%22%20height%3D%2210068.51%22%2F%3E%3C%2FclipPath%3E%3CclipPath%20id%3D%22fv7b%22%3E%3Crect%20x%3D%22-9999%22%20y%3D%2275.06%22%20width%3D%2299999%22%20height%3D%2299999%22%2F%3E%3C%2FclipPath%3E%3Cpath%20clip-path%3D%22url(%23fv7t)%22%20fill%3D%22%23211922%22%20d%3D%22M83.77%2044L83.77%2079.78C83.77%2086.27%2079.23%2091.03%2072.13%2091.03C65.09%2091.03%2060.48%2086.27%2060.48%2079.78L60.48%2044L48.77%2044L48.77%2080.72C48.77%2093.14%2058.06%20101.34%2072.13%20101.34C86.19%20101.34%2095.56%2093.14%2095.56%2080.72L95.56%2044Z%20M157.08%2044L145.44%2044L145.44%2079.94L144.89%2079.94L120.21%2044L109.89%2044L109.89%20100.56L121.61%20100.56L121.61%2064.63L122.08%2064.63L146.93%20100.56L157.08%20100.56Z%20M171.41%20100.56L212.51%20100.56L212.51%2090.88L183.13%2090.88L183.13%2044L171.41%2044Z%20M272.07%2044L260.43%2044L260.43%2079.94L259.88%2079.94L235.20%2044L224.88%2044L224.88%20100.56L236.60%20100.56L236.60%2064.63L237.07%2064.63L261.92%20100.56L272.07%20100.56Z%22%2F%3E%3Cpath%20clip-path%3D%22url(%23fv7b)%22%20fill%3D%22%23211922%22%20d%3D%22M83.77%2044L83.77%2079.78C83.77%2086.27%2079.23%2091.03%2072.13%2091.03C65.09%2091.03%2060.48%2086.27%2060.48%2079.78L60.48%2044L48.77%2044L48.77%2080.72C48.77%2093.14%2058.06%20101.34%2072.13%20101.34C86.19%20101.34%2095.56%2093.14%2095.56%2080.72L95.56%2044Z%20M157.08%2044L145.44%2044L145.44%2079.94L144.89%2079.94L120.21%2044L109.89%2044L109.89%20100.56L121.61%20100.56L121.61%2064.63L122.08%2064.63L146.93%20100.56L157.08%20100.56Z%20M171.41%20100.56L212.51%20100.56L212.51%2090.88L183.13%2090.88L183.13%2044L171.41%2044Z%20M272.07%2044L260.43%2044L260.43%2079.94L259.88%2079.94L235.20%2044L224.88%2044L224.88%20100.56L236.60%20100.56L236.60%2064.63L237.07%2064.63L261.92%20100.56L272.07%20100.56Z%22%2F%3E%3Crect%20x%3D%22280.07%22%20y%3D%2290.06%22%20width%3D%2210.5%22%20height%3D%2210.5%22%20fill%3D%22%23d01f2c%22%2F%3E%3C%2Fsvg%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../nav.css">
+<style>
+/* 홈 index.html :root 토큰 중 이 페이지가 쓰는 것만 같은 값으로 옮김 */
+:root{
+  --red:#d01f2c;--red-dk:#f36458;--ink:#211922;--body:#33332e;--muted:#62625b;--cream:#fbfaf7;
+  --d-bg:#1c1b19;--d-card:#2a2925;--d-raised:#33322d;--d-text:#f3f1ec;--d-body:#e4e1d9;--d-sub:#c9c6be;--d-line:#46443e;--d-waist:#8a877d;
+  --sh-d:0 1px 0 rgba(255,255,255,.05) inset,0 12px 28px rgba(0,0,0,.38);
+  --r-s:8px;--r-m:12px;--r-l:16px;--r-pill:9999px;
+  --font-sans:Pretendard,"Pretendard Variable","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color-scheme:dark;
+}
+/* 카드 한자 글꼴(Noto Serif KR 600 부분집합, OFL: a/OFL.txt) */
+@font-face{font-family:"UNLN Serif";src:url(a/serif600.woff2) format("woff2");font-weight:600;font-display:block}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--d-bg);color:var(--d-body);font-family:var(--font-sans);font-size:14px;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--d-text);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red-dk);outline-offset:2px;border-radius:var(--r-s)}
+.cd{max-width:372px;margin:0 auto;padding:20px 16px 28px}
+.cd-box{padding:14px 16px;border-radius:var(--r-l);background:var(--d-card);box-shadow:var(--sh-d)}
+.cd-h{margin:0 0 10px;font-size:17px;font-weight:800;line-height:1.3;color:var(--d-text)}
+.cd-bad{margin:0 0 12px;padding:10px 12px;border-radius:var(--r-m);background:var(--d-raised);border-left:3px solid var(--red-dk);font-weight:700;color:var(--d-text)}
+.cd-bad[hidden],.cd [hidden]{display:none !important}
+.cd-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:12px 0 0;padding:0 16px;border-radius:var(--r-m);background:var(--red);color:#fff;font-size:14px;font-weight:800;text-decoration:none}
+.cd-go:hover{background:#a3141e}
+/* 카드 보기 묶음(홈 #jf-card와 같은 규칙). 움직임 없음 */
+.sc-tg{display:grid;gap:8px;margin:0 0 10px}
+.sc-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1.5px solid var(--d-waist);border-radius:var(--r-m);overflow:hidden}
+.sc-seg[hidden]{display:none}
+.sc-seg button{min-height:44px;margin:0;padding:0 8px;border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:700;color:var(--d-body);cursor:pointer}
+.sc-seg button+button{border-left:1.5px solid var(--d-waist)}
+.sc-seg button[aria-pressed="true"]{background:var(--d-text);color:var(--ink)}
+.sc-seg button:focus-visible{outline:2px solid var(--red-dk);outline-offset:-4px;border-radius:var(--r-s)}
+.sc-cv{border:1px solid var(--d-line);border-radius:var(--r-s);overflow:hidden;background:var(--d-card)}
+.sc-cv canvas{display:block;width:100%;height:auto}
+.sc-what{margin:8px 0 0;font-size:12.5px;color:var(--d-sub)}
+</style>
+</head>
+<body>
+<script src="../nav.js"></script>
+<main class="cd">
+  <div class="cd-box">
+    <h1 class="cd-h">일주 카드</h1>
+    <p class="cd-bad" id="cd-bad" hidden>카드 주소가 맞지 않습니다. 일주 번호는 1부터 60까지입니다. <a href="../index.html">홈으로 가기</a></p>
+    <div id="cd-view" hidden></div>
+    <a class="cd-go" href="../index.html#jf">내 일주 찾기</a>
+  </div>
+</main>
+<script src="share.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
