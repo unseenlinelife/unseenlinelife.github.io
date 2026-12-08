@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>언씬라인 · 사주명리×자미두수 리포트</title>
-<!-- 12-07 v7e: 다30 한 줄 소개로 통일 (전: 사주명리와 자미두수를 교차해 읽고, 모든 해석에 근거를 적고, 사람이 검수한 리포트. 언씬라인.) -->
 <meta name="description" content="사주명리와 자미두수를 근거와 해석으로 나눠 읽는 곳. 언씬라인.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="언씬라인">
 <meta property="og:title" content="언씬라인 · 사주명리×자미두수 리포트">
-<meta property="og:description" content="사주명리와 자미두수를 근거와 해석으로 나눠 읽는 곳. 언씬라인."><!-- 12-07 v7e: 다30 -->
-<meta property="og:image" content="https://unseenline.kr/og-1200x630.png"><!-- 12-08 v7f: 요27(30 브랜딩 파일, 다29 가) -->
+<meta property="og:description" content="사주명리와 자미두수를 근거와 해석으로 나눠 읽는 곳. 언씬라인.">
+<meta property="og:image" content="https://unseenline.kr/og-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="언씬라인 워드마크">
@@ -24,11 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&text=%E6%9C%A8%E4%B9%99%E5%B7%B3%E4%B8%99%E6%88%8A%E4%BA%A5%E8%BE%9B%E5%B7%B1%E5%8D%AF%E7%81%AB%E5%9C%9F%E9%87%91%E6%B0%B4%E5%8D%88%E9%A3%9F%E5%82%B7%E5%AD%90%E8%BE%B0%E6%88%8C%E4%B8%91%E6%9C%AA%E5%8C%96%E7%A5%BF%E5%BA%9A%E5%A3%AC%E7%99%B8%E7%94%B2%E4%B8%81%E5%A4%AA%E9%99%BD%E5%B7%A8%E9%96%80%E5%A4%A9%E6%A2%81%E7%A0%B4%E8%BB%8D%E5%BB%89%E8%B2%9E%E6%A9%9F%E5%90%8C%E9%99%B0%E8%B2%AA%E7%8B%BC%E6%AD%A6%E6%9B%B2%E5%AF%85%E7%94%B3%E9%85%89&display=swap">
-<script>/* js 표시 + 767px 이하면 앱 화면(app). 아래 스크립트가 끝까지 돌지 못하면 app을 떼어 v1 세로 배치로 둔다 */
-(function(){var r=document.documentElement;r.classList.add("js");try{if(matchMedia("(max-width: 767px)").matches){r.classList.add("app");addEventListener("DOMContentLoaded",function(){if(!window.__unlnApp)r.classList.remove("app")})}}catch(e){r.classList.remove("app")}})();</script>
+<script>(function(){var r=document.documentElement;r.classList.add("js");try{if(matchMedia("(max-width: 767px)").matches){r.classList.add("app");addEventListener("DOMContentLoaded",function(){if(!window.__unlnApp)r.classList.remove("app")})}}catch(e){r.classList.remove("app")}})();</script>
 <style>
-/* 언씬라인 홈페이지. 잉크 다크와 라이트(크림·샌드) 면이 번갈아 나오고, 레드는 브랜드 색(주 버튼·활성 메뉴·선 끝 점·추천·진행·강한 신호).
-   숨김·움직임은 html.js일 때만, reduced-motion이면 끔. 입력값 저장·전송 없음 */
 :root{
   --red:#d01f2c;--red-press:#a3141e;--red-tint:#fdeeec;--red-dk:#f36458;
   --ink:#211922;--body:#33332e;--muted:#62625b;
@@ -61,13 +57,11 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .ic{display:inline-block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .em{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;--dot:var(--red)}
 
-/* 다크 면 공통: 글자색을 바꿔 쓴다 */
 .dk{background:var(--d-bg);color:var(--d-body);color-scheme:dark}
 .dk h1,.dk h2,.dk h3,.dk h4,.dk strong,.dk b{color:var(--d-text)}
 .dk a{color:var(--d-text)}
 .dk .sub,.dk .ph{color:var(--d-sub)}
 
-/* 1. 상단바 (4: 스크롤하면 낮아지고 그림자·아래 선) — 잉크 다크 고정 */
 .top{position:sticky;top:0;z-index:10;background:var(--d-bg);color:var(--d-body);border-bottom:1px solid transparent;transition:box-shadow .2s,border-color .2s}
 .top .wrap{display:flex;align-items:center;gap:16px;min-height:52px;transition:min-height .2s}
 .top.scrolled{border-bottom-color:var(--d-line);box-shadow:0 8px 22px rgba(0,0,0,.28)}
@@ -82,7 +76,6 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .menu a.on{color:var(--d-text);text-decoration:underline;text-decoration-color:var(--red-dk);text-decoration-thickness:2px;text-underline-offset:8px}
 .top .btn{flex:none;min-height:34px;padding:0 12px}
 
-/* 1. 운명의 선 (스크립트가 있을 때만). 선·점은 difference 혼합으로 다크·라이트 어디서나 보이고, 끝 점만 레드 */
 .fate,.fate-h{display:none}
 .js .fate,.js .fate-h{display:block;position:fixed;z-index:5;top:64px;bottom:20px;left:max(4px,calc(50% - 556px));width:7px;pointer-events:none}
 .js .fate{mix-blend-mode:difference}
@@ -94,7 +87,6 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .fate-h.go .fate-head{opacity:1}
 @media (min-width:768px){.fate-fill{left:2.5px;width:2px}}
 
-/* 버튼 */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border:1.5px solid transparent;border-radius:var(--r-m);font-family:inherit;font-size:14px;font-weight:800;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
 .btn .ic{width:18px;height:18px}
 .btn-primary{background:var(--red);color:#fff;box-shadow:0 6px 16px rgba(208,31,44,.24)}
@@ -106,14 +98,12 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .dk .btn-line,.prod.feat .btn-line{background:transparent;border-color:var(--d-sub);color:var(--d-text)}
 .dk .btn-primary,.top .btn-primary{color:#fff}
 .btn-wait{background:var(--gray);color:var(--gray-tx);cursor:default}
-/* 12-07 v7c 예약 대기 버튼: 문구가 길어 줄바꿈 허용, 아래 작은 안내 */
 .btn.wl-b{white-space:normal;text-align:center;padding:6px 12px}
 .wl-n{margin:6px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted);text-align:center}
 .prod.feat .wl-n{color:var(--d-sub)}
 .apply .wl-n{text-align:left;margin:0 0 6px}
 .btn:hover{text-decoration:underline}
 
-/* 카드 앞면(수집형) — 앱 v2와 같은 문법: 오행 띠 + 원고지 칸 큰 한자 + 허리선 끝 붉은 점 + 엠블럼 */
 .cf{--el:var(--metal-d);--c:64px;position:relative;overflow:hidden;padding:14px 16px 14px 22px;border-radius:var(--r-l);background:var(--d-card);color:var(--d-body);box-shadow:var(--sh-d)}
 .cf::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--el)}
 .cf.metal{--el:var(--metal-d)}.cf.water{--el:var(--water-d)}.cf.earth{--el:var(--earth-d)}.cf.wood{--el:var(--wood-d)}.cf.fire{--el:var(--fire-d)}
@@ -125,7 +115,6 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .ms{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:var(--c);height:var(--c);margin:12px 26px 12px 0;border:1px solid var(--d-grid)}
 .ms>span{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;font-family:var(--font-hanja);font-weight:600;font-size:calc(var(--c) * .74);line-height:1;color:var(--d-text)}
 .ms>span+span{border-left:1px solid var(--d-grid)}
-/* 12-07 v7e-2: 사용자 지시 「한자에 가로선 빼라」. 원고지 칸 가운데 허리선(.ms::after, top:50% 1px)을 사이트 전체에서 없앰. 칸 테두리·붉은 점은 그대로 */
 .ms::after{content:none;display:none}
 .ms::before{content:"";position:absolute;z-index:1;right:-21px;bottom:-1px;width:9px;height:9px;background:var(--red-dk)}
 .cf-mid .em{margin-bottom:12px}
@@ -133,7 +122,6 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .cf-l{margin:0 0 8px;font-size:14px;color:var(--d-body)}
 .cf code.ev,.dk code.ev{background:var(--d-raised);border-color:#4f4d46;color:var(--d-text)}
 
-/* 2. 첫 화면 띠: 잉크 다크 + 원고지 8칸 격자 + 예시 카드 앞면 */
 .band{position:relative;padding:22px 0 26px;overflow:hidden}
 .band-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:center}
 .band-grid{position:absolute;z-index:0;top:-8px;bottom:-12px;left:16px;width:calc(var(--full) - 32px);height:calc(var(--full) + 20px);pointer-events:none}
@@ -147,7 +135,6 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .actions .btn{min-height:44px}
 .disc{margin:0;font-size:13px;color:var(--d-sub)}
-/* 12-07 v7e: 첫 화면 소개 줄·신뢰 1줄·기질카드 안내 한 줄 */
 .band .lead.lead-1{margin-bottom:6px}.band .trust{max-width:600px;margin:0 0 14px;font-size:13px;color:var(--d-sub)}.band .act-note{margin:-4px 0 0;font-size:13px;color:var(--d-sub)}
 .m-home[hidden]{display:none !important}
 .hc-wrap{display:grid;gap:18px;align-content:start;position:relative;z-index:1}
@@ -158,7 +145,6 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .hero-card figcaption{margin:10px 4px 0;font-size:13px;color:var(--d-sub);transform:rotate(2.5deg)}
 .hero-card .tagx{display:inline-block;margin-right:6px;padding:0 7px;border-radius:var(--r-pill);background:var(--d-raised);font-weight:700;color:var(--d-text)}
 
-/* 섹션 공통: 면으로 나눈다(선 없음) */
 .sec{padding:26px 0 30px;scroll-margin-top:44px}
 .sec.lt-cream{background:var(--cream)}
 .sec.lt-sand{background:var(--sand)}
@@ -189,14 +175,12 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .card h3{font-size:15px;font-weight:800;margin:0 0 4px}
 .card p{margin:0 0 8px}
 
-/* 리포트 표기 재현: 근거 칩·신호 배지 (앱 v2와 같은 규칙) */
 code.ev{display:inline-block;font-family:var(--font-sans);font-size:13px;font-weight:600;line-height:1.5;margin:1px 2px 3px 0;padding:1px 8px;border:1px solid var(--chip-ln);border-radius:var(--r-pill);background:#fff;color:var(--ink);white-space:normal;transition:background-color .2s,color .2s,border-color .2s}
 .bdg{display:inline-block;min-width:72px;padding:1px 9px;border:1.5px solid transparent;border-radius:var(--r-pill);font-size:13px;font-weight:700;line-height:1.35;text-align:center;white-space:nowrap;vertical-align:.05em}
 .bdg.strong{background:var(--red);color:#fff}
 .bdg.mixed{border-color:var(--ink);background:#fff;color:var(--ink)}
 .bdg.ref{background:var(--gray);color:var(--gray-tx)}
 
-/* 3. 차별점 (5: 기울기 + 근거 말풍선) — 카드 머리는 다크 앞면(원고지 칸 번호 + 허리선 + 붉은 점 + 선 아이콘) */
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .feats .fbody .frag{background:transparent;border:0;border-top:1px solid var(--l-line);border-radius:0;padding:10px 0 0}
 .feats .card{display:flex;flex-direction:column;padding:0;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease}
@@ -217,10 +201,8 @@ code.ev{display:inline-block;font-family:var(--font-sans);font-size:13px;font-we
 .feats code.ev[data-tip]{cursor:help}
 .feats code.ev[data-tip]:hover,.feats code.ev[data-tip]:focus{background:var(--ink);border-color:var(--ink);color:#fff;outline:none}
 .feats code.ev[data-tip]::after{content:"이 해석은 어디서 나왔나\A" attr(data-tip);white-space:pre-line;position:absolute;left:6px;right:6px;bottom:calc(2 * 50% + 6px);z-index:3;padding:9px 11px;background:var(--d-bg);color:var(--d-text);border-radius:var(--r-m);box-shadow:var(--sh-d);font-size:13px;font-weight:400;line-height:1.45;text-align:left;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}
-/* 12-07 v7d1: 근거 칩 말풍선은 hover로 열지 않고 클릭·포커스로만 */
 .feats code.ev[data-tip]:focus::after{opacity:1;visibility:visible}
 
-/* 4. 상품·가격 (8: 포함 Step 펼침) — 위는 다크 띠, 카드는 샌드 면으로 걸쳐 내려온다 */
 .sec-top{padding:26px 0 70px;scroll-margin-top:44px}
 .sec-top .sub{margin-bottom:0}
 .prod-sec{padding:0;background:var(--sand)}
@@ -256,12 +238,16 @@ code.ev{display:inline-block;font-family:var(--font-sans);font-size:13px;font-we
 .prod.feat .kind{color:var(--d-sub)}
 .prod.feat ul .ic{color:var(--red-dk)}
 .prod.feat details{border-top-color:var(--d-line)}
+.prod details,.prod.feat details{border-top:0}
+.prod summary,.app .prod summary{justify-content:center;gap:7px;width:100%;min-height:44px;padding:0 12px;border:1px solid #bdb9ae;border-radius:12px;font-size:13px;font-weight:800}
+.prod summary::after{content:none;display:none}
+.prod summary .ic-win{flex:none;width:16px;height:16px}
+.prod.feat summary{border-color:#6a675f;color:#f3f1ec}
 .prod.feat details ol{color:var(--d-body)}
 .prod.feat details li{border-left-color:var(--d-line)}
 .after{margin:12px 0 0;font-size:13px;color:var(--muted)}
 @media (min-width:768px){.prods .prod{padding-top:44px}.prod .flag{position:absolute;top:14px;left:14px;margin:0}}
 
-/* 5. 샘플 (6: 근거 칩 ↔ 도표 칸 연결) — 흰 리포트 한 장, 머리는 다크 띠 */
 .sample{background:#fff;border-radius:var(--r-xl);box-shadow:var(--sh-1);overflow:hidden}
 .sample-head{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 18px;background:var(--d-bg);color:var(--d-body)}
 .sample-head::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:1px;background:var(--d-line)}
@@ -281,7 +267,6 @@ table.pc{width:var(--full);border-collapse:separate;border-spacing:4px;margin:0 
 .pc td.gz{height:50px;font-family:var(--font-hanja);font-size:26px;font-weight:600;line-height:1;color:#fff}
 .pc td.hs{height:26px;font-family:var(--font-hanja);font-size:14px;font-weight:500;letter-spacing:.06em;color:var(--ink)}.pc td.hs b{font-weight:800}
 .pc td.ss{font-weight:700;color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--l-line)}
-/* 12-03 사용자: 명식 도표 오행 색 = 무료 기질카드 확정본(무료카드/시안_v2)의 오행 띠색(--*-d: 木#7fb08a 火#e08a52 土#c9ad62 金#b3b0a8 水#8fa9c6)과 같은 토큰, 글자는 카드 태그처럼 짙은 색 */
 .pc .wood{background:var(--wood-d)}
 .pc .fire{background:var(--fire-d)}
 .pc .earth{background:var(--earth-d)}
@@ -306,14 +291,13 @@ table.pc{width:var(--full);border-collapse:separate;border-spacing:4px;margin:0 
 .step ul{padding-left:18px}
 .step li{margin:6px 0;padding:4px 8px;border-radius:var(--r-s);transition:background-color .2s}
 .step li.hl{background:var(--red-tint)}
-.step .use-k{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--muted)}.step ul.use-l{margin:2px 0 0}/* 12-08 v7f: 요31 활용 줄 */
+.step .use-k{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--muted)}.step ul.use-l{margin:2px 0 0}
 .step .ev-line{margin:10px 0 6px;line-height:1.9;font-size:13px}
 .ev-line .k{font-weight:700;color:var(--muted);margin-right:2px}
 .js .ev-line code.ev[data-cells]{cursor:pointer}
 .ev-line code.ev.hl{background:var(--red);border-color:var(--red);color:#fff}
 .step .note{margin:0;font-size:13px;color:var(--muted)}
 
-/* 6. 진행 방식 — 네 단계를 운명의 선(레드 점)으로 잇는다 */
 .steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 12px;padding:18px 0 0;list-style:none}
 .steps::before{content:"";position:absolute;top:4px;left:8px;right:8px;height:1.5px;background:var(--red)}
 .steps li{position:relative;margin:0}
@@ -347,7 +331,6 @@ table.pc{width:var(--full);border-collapse:separate;border-spacing:4px;margin:0 
 .foot .sns-l a{margin-right:12px;white-space:nowrap}
 .foot a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
 
-/* 7. FAQ */
 .faq{background:#fff;border-radius:var(--r-l);box-shadow:var(--sh-1);overflow:hidden}
 .faq details{border-top:1px solid var(--l-line)}
 .faq details:first-child{border-top:0}
@@ -361,7 +344,6 @@ table.pc{width:var(--full);border-collapse:separate;border-spacing:4px;margin:0 
 .faq .a{padding:0 18px 12px 54px}
 .faq .a p:last-child{margin:0}
 
-/* 8. 하단 — 잉크 다크 */
 footer{padding:26px 0 30px;font-size:13px}
 .foot{display:grid;grid-template-columns:220px 1fr;gap:24px}
 .foot-logo svg{display:block;width:220px;height:auto}
@@ -372,9 +354,8 @@ footer{padding:26px 0 30px;font-size:13px}
 .foot dd{margin:0;color:var(--d-body)}
 .copy{margin:0;color:var(--d-sub);font-size:13px}
 
-/* 3. 스크롤 등장 · 2. 글자 등장 · 원고지 (움직임 허용일 때만) */
 @media (prefers-reduced-motion:no-preference){
-  .js .rv{transition:transform .25s ease} /* 12-07 v7d1: 스크롤 때 아래에서 올라오는 등장 효과 제거(사용자 지시) */
+  .js .rv{transition:transform .25s ease}
   .js .g8{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;position:absolute;top:-4px;bottom:-4px;left:-6px;right:-6px;z-index:-1;border:1px solid var(--d-grid);opacity:0;animation:g8 2.8s ease .1s forwards;pointer-events:none}
   .js .g8 i{border-right:1px solid var(--d-grid)}
   .js .g8 i:nth-child(4n){border-right:0}
@@ -391,7 +372,6 @@ footer{padding:26px 0 30px;font-size:13px}
   *,*::before,*::after{transition:none !important;animation:none !important}
 }
 
-/* 반응형 */
 @media (max-width:899px){
   .sample-grid{grid-template-columns:1fr}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
@@ -436,9 +416,6 @@ footer{padding:26px 0 30px;font-size:13px}
   .faq details{break-inside:avoid}
 }
 
-/* ===== v3 추가: 모바일(767px 이하) 앱 화면 =====
-   스크립트가 html에 app 클래스를 붙였을 때만 적용한다. PC(768px 이상)와 스크립트 없음은 위의 v1 그대로.
-   화면 5개(홈·상품·샘플·내 별·신청·문의)를 가로로 놓고 transform으로 넘긴다. 각 화면은 따로 세로 스크롤 */
 @view-transition{navigation:auto}
 .top{view-transition-name:unln-top}.tabbar{view-transition-name:unln-tabbar}
 .deck,.scr{display:contents}.scr[hidden]{display:none !important}
@@ -446,17 +423,16 @@ footer{padding:26px 0 30px;font-size:13px}
 @supports (padding:max(0px)){.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}}
 
 @media (max-width:767px){
-  .app{--bar:52px;--tabh:58px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)} /* 세로 이어보기 */
+  .app{--bar:52px;--tabh:58px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
   .app body{background:var(--d-bg)}
   .app .btn{min-height:44px}
   .app [tabindex="-1"]:focus{outline:none}
 
-  /* 상단 바(v1 상단바를 고정) + 아래 가는 운명의 선 = 지금 화면의 스크롤 진행 */
   .app .top{position:fixed;left:0;right:0;top:0;padding-top:var(--st);box-shadow:0 8px 22px rgba(0,0,0,.22)}
   .app .top .wrap{min-height:var(--bar)}
   .app .brand{min-height:44px}
   .app .brand span{display:inline}
-  .app .top .btn{display:none} /* ui2 */
+  .app .top .btn{display:none}
   .app .band .actions .btn-line{min-height:44px;border-color:transparent;background:transparent;box-shadow:none;color:var(--d-text);text-decoration:underline;text-underline-offset:4px}
   .app .top .btn::before{content:"";position:absolute;left:0;right:0;top:-3px;bottom:-3px}
   .app .fate,.app .fate-h{display:none}
@@ -464,7 +440,6 @@ footer{padding:26px 0 30px;font-size:13px}
   .app .prog i{position:absolute;left:0;top:0;width:var(--full);height:1px;background:var(--d-waist);transform-origin:left center;transform:scaleX(0);will-change:transform}
   .app .prog b{position:absolute;left:0;top:-3px;width:7px;height:7px;background:var(--red-dk);will-change:transform}
 
-  /* 화면 묶음: 상단 바와 탭 바 사이. 가로로 5화면, transform만 움직인다 */
   .app .deck{display:block;padding:calc(var(--bar) + var(--st)) 0 calc(var(--tabh) + var(--sb));background:var(--sand)}
   .app .track{display:block}
   .app .track.drag{transition:none}
@@ -473,33 +448,28 @@ footer{padding:26px 0 30px;font-size:13px}
   .app #scr-sample{background:var(--cream)}
   .app .sec,.app .sec-top,.app .apply{scroll-margin-top:calc(var(--bar) + var(--st) + 8px)}
 
-  /* 아래 탭 바 (앱 시안 .tb: 흰 면, 선 아이콘, 활성 = 레드 글자 + 위 짧은 막대) */
   .app .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px max(6px,env(safe-area-inset-right)) calc(4px + var(--sb)) max(6px,env(safe-area-inset-left));background:#fff;box-shadow:0 -1px 0 var(--l-line),0 -8px 24px rgba(33,25,34,.08)}
   .app .tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;border-radius:var(--r-m);font-size:12px;font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap}
   .app .tabbar a .ic{width:24px;height:24px}
   .app .tabbar a.on{color:var(--red)}
   .app .tabbar a.on::before{content:"";position:absolute;top:-4px;left:calc(50% - 12px);width:24px;height:3px;border-radius:0 0 3px 3px;background:var(--red)}
 
-  /* 화면 제목: 22px + 운명의 선 표식(가는 선 끝 붉은 점) */
   .app #h-products,.app #h-sample,.app #h-process{font-size:22px;font-weight:800;line-height:1.3;letter-spacing:-0.02em}
   .app #h-products::after,.app #h-sample::after,.app #h-process::after{content:"";display:block;width:72px;height:7px;margin:8px 0 4px;background:linear-gradient(var(--red-dk),var(--red-dk)) right center / 7px 7px no-repeat,linear-gradient(var(--d-waist),var(--d-waist)) left center / calc(var(--full) - 7px) 1px no-repeat}
   .app #h-sample::after,.app #h-process::after{background:linear-gradient(var(--red),var(--red)) right center / 7px 7px no-repeat,linear-gradient(var(--d-waist),var(--d-waist)) left center / calc(var(--full) - 7px) 1px no-repeat}
 
-  /* 홈 위: 잉크 다크 면, 아래 모서리 둥글게(앱 시안 03 홈) + 원고지 8칸 패널 위 예시 카드 */
   .app .band{padding:18px 0 24px;border-radius:0 0 26px 26px;box-shadow:0 12px 26px rgba(28,27,25,.18)}
   .app .band h1{font-size:22px}
   .app .actions .btn{flex:1 1 auto;min-height:48px}
   .app .hero-card{max-width:none;margin:4px 0 0;padding:20px 28px 14px 16px;border:1px solid var(--d-grid);border-radius:var(--r-xl);background:linear-gradient(var(--d-waist),var(--d-waist)) 0 50% / var(--full) 1px no-repeat,linear-gradient(90deg,transparent calc(25% - 1px),var(--d-grid) calc(25% - 1px) 25%,transparent 25% calc(50% - 1px),var(--d-grid) calc(50% - 1px) 50%,transparent 50% calc(75% - 1px),var(--d-grid) calc(75% - 1px) 75%,transparent 75%);transform:none;animation:none}
   .app .hero-card::after{content:"";position:absolute;right:8px;top:calc(50% - 4px);width:8px;height:8px;background:var(--red-dk)}
   .app .hero-card .cf{transform:rotate(-2deg)}
-  .app .hero-card.jj .cf{transform:rotate(2deg)} /* 12-04 댓글: 일주 예시 카드는 시계방향 */
+  .app .hero-card.jj .cf{transform:rotate(2deg)}
   .app .hero-card figcaption{position:relative;z-index:1;margin:12px 0 0;padding:6px 8px;border-radius:var(--r-s);background:var(--d-bg);transform:none}
 
-  /* 카드 앞면: 2026-11-23 결정대로 허리선 없이 원고지 칸 + 붉은 점 */
   .app .cf .ms::after{display:none}
   .app .cf .ms::before{right:-17px}
 
-  /* 홈 추가 블록: 추천 배너, 진행 4단계 카드 */
   .app .m-only{display:block}
   .app .m-home{padding:20px 0 6px;background:var(--sand)}
   .app .m-banner{position:relative;display:block;margin:0 0 6px;padding:16px 66px 16px 16px;border-radius:var(--r-l);background:var(--red);color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(208,31,44,.25)}
@@ -519,7 +489,6 @@ footer{padding:26px 0 30px;font-size:13px}
   .app .go-t{display:inline-flex;align-items:center;gap:4px;margin-top:12px;font-size:13px;font-weight:800;color:var(--red-press)}
   .app .go-t .ic{width:16px;height:16px}
 
-  /* 소개 카드 머리를 한 줄로(번호 칸 · 제목 · 아이콘) */
   .app .fhead{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:12px 14px}
   .app .fhead .ms{--c:38px;order:0;margin:0 20px 0 0}
   .app .fhead .ms::before{right:-17px;width:8px;height:8px}
@@ -528,12 +497,10 @@ footer{padding:26px 0 30px;font-size:13px}
   .app .fhead h3{grid-column:auto;order:1}
   .app .fhead .ic{order:2;width:26px;height:26px;margin-top:0}
 
-  /* 상품·샘플 */
   .app .prod summary{min-height:44px}
   .app .prod .btn{min-height:48px}
   .app .ev-line code.ev{padding:3px 10px}
 
-  /* 신청·문의: 네 단계를 세로 운명의 선으로, 신청서 버튼 세로 */
   .app .steps{grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 14px;padding:0 0 0 24px}
   .app .steps::before{display:block;top:22px;bottom:22px;left:5px;right:auto;width:1.5px;height:auto}
   .app .steps li::before{top:22px;left:-24px;width:11px;height:11px;margin-top:0}
@@ -541,7 +508,6 @@ footer{padding:26px 0 30px;font-size:13px}
   .app .apply .actions .btn{width:var(--full);min-height:48px}
   .app footer{padding:26px 0 28px}
 
-  /* 시작 화면 (첫 방문, 세션당 1회) */
   .app .splash{position:fixed;left:0;right:0;top:0;bottom:0;z-index:40;display:flex;flex-direction:column;gap:12px;padding:calc(56px + var(--st)) 22px calc(22px + var(--sb));background:var(--d-bg);color:var(--d-body);transition:opacity .3s ease,transform .3s ease}
   .app .splash[hidden]{display:none}
   .app .splash.out{opacity:0;transform:translateY(-12px)}
@@ -552,7 +518,7 @@ footer{padding:26px 0 30px;font-size:13px}
   .app .sp-go{width:var(--full);min-height:48px;margin-top:6px}
   .app .sp-skip{position:absolute;top:calc(6px + var(--st));right:10px;min-height:44px;padding:0 12px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--d-sub);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
   .app .splash .disc{margin:2px 0 0}
-  .app .sp-trust{font-size:13px;color:var(--d-sub)} /* 12-07 v7e */
+  .app .sp-trust{font-size:13px;color:var(--d-sub)}
 }
 @media (max-width:767px) and (prefers-reduced-motion:no-preference){
   .app .hero-card .cf{animation:cfIn .7s cubic-bezier(.2,.7,.2,1) .35s both}
@@ -566,14 +532,13 @@ footer{padding:26px 0 30px;font-size:13px}
 </style>
 <style id="unln-intro-css">#unln-intro{position:fixed;inset:0;z-index:2147483000;background:#262622;cursor:pointer;transition:opacity .7s ease}#unln-intro.out{opacity:0;pointer-events:none}#unln-intro .unln-intro-stage,#unln-intro .unln-intro-stage svg{display:block;width:100%;height:100%}#unln-intro .unln-skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:44px;font:500 13px/1 var(--font-sans,system-ui);color:#f3f1ec;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:10px 16px;cursor:pointer}html.unln-intro-on{overflow:hidden}</style>
 <style id="c12">
-/* 12-05 사용자 댓글 12건 반영 */
 .band{padding:34px 0 38px}
 .band-in{grid-template-columns:minmax(0,1fr) 360px;align-items:center}
 .hc-box{position:relative;z-index:1;min-width:0}
-.hc-tabs{display:flex;gap:6px;margin:0 0 6px}
-.hc-tabs button{min-height:40px;padding:0 16px;border-radius:9999px;border:1px solid var(--d-grid);background:transparent;color:var(--d-sub);font:700 13px/1 var(--font-sans);cursor:pointer}
-.hc-tabs button.on{background:var(--d-text);color:var(--ink);border-color:var(--d-text)}
-.hc-tabs button:focus-visible{outline:2px solid var(--red-dk);outline-offset:2px}
+.hc-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:320px;margin:0 0 6px;border-bottom:1px solid #4a4842}
+.hc-tabs button{height:44px;margin:0 0 -1px;padding:0 8px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#c9c6be;font:500 15px/1.2 var(--font-sans);cursor:pointer}
+.hc-tabs button.on{color:#f3f1ec;font-weight:800;border-bottom-color:#f36458}
+.hc-tabs button:focus-visible{outline:2px solid var(--red-dk);outline-offset:-2px;border-radius:var(--r-s)}
 .hc-wrap{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 2px 10px;scrollbar-width:none;align-content:start}
 .hc-wrap::-webkit-scrollbar{display:none}
 .hc-wrap .hero-card{flex:0 0 100%;min-width:0;max-width:none;margin:0;transform:none;animation:none;scroll-snap-align:center}
@@ -584,7 +549,6 @@ footer{padding:26px 0 30px;font-size:13px}
 .ph-list li b{display:block}.ph-list li span{display:block;font-size:13px;color:var(--muted)}.feat .ph-list li span{color:var(--d-sub)}
 .ph-n{margin:10px 0 0;font-size:13px;color:var(--muted)}
 .more .story{margin:8px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}.more .story dt{font-weight:800;color:var(--ink);white-space:nowrap}.more .story dd{margin:0;color:var(--body)}
-/* 12-07 v7d1: 아래에서 올라오는 시트 → 화면 가운데 창, 움직임 없음(사용자 지시) */
 .sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(28,27,25,.5);display:none}
 .sheet{position:fixed;left:50%;top:50%;z-index:61;width:min(560px,calc(100% - 32px));max-height:78vh;display:none;flex-direction:column;background:#fff;color:var(--body);border-radius:18px;box-shadow:0 8px 30px rgba(28,27,25,.25);transform:translate(-50%,-50%)}
 .sheet.open{display:flex}.sheet-bg.open{display:block}
@@ -601,21 +565,17 @@ footer{padding:26px 0 30px;font-size:13px}
 .lead-time{flex-wrap:nowrap !important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.lead-time::-webkit-scrollbar{display:none}.lead-time>*{flex:none;white-space:nowrap}
 .actions.sns{flex-wrap:nowrap;gap:6px}.actions.sns .btn{flex:1 1 auto;padding:0 8px;font-size:12.5px;white-space:nowrap}.actions.sns .btn .ic{display:none}
 }
-/* 12-05 핫픽스: 모바일 상단바 52 -> 40px */
 .app{--bar:40px}
 .app .brand{min-height:40px}
 .app .brand svg{height:18px;width:auto}
 .app .brand span{font-size:12px}
 .app .band-grid{display:none !important}
-/* 12-05 PC: 상품과 가격 뒤 검은 띠 제거(카드 위 겹침 없이 샌드 바탕) */
 @media (min-width:768px){.sec-top.dk{background:var(--sand);color:var(--body);color-scheme:light}.sec-top.dk h2{color:var(--ink)}.sec-top.dk .sub{color:var(--muted)}.sec-top{padding:30px 0 14px}.prods{margin-top:0}}
 </style>
 <style id="jf-css">
-/* 12-06 v7 후보: 첫 화면 「내 일주 찾기」(시안_v2 내일주찾기 이식, 그림 없는 글자 카드). 잉크 다크 띠 안에 둔다 */
 .jf{max-width:600px;margin:0 0 14px;padding:14px 16px;border-radius:var(--r-l);background:var(--d-card);box-shadow:var(--sh-d)}
 .jf[hidden],.jf [hidden]{display:none !important}
 .jf-h{margin:0 0 4px;font-size:17px;font-weight:800;line-height:1.3;color:var(--d-text)}
-/* 12-07 v7e: 가입 구분 배지·가까운 사람 일주(기존 토큰만) */
 .jf-hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 4px}.jf-hd .jf-h{margin:0}
 .jf-badge{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:1px solid var(--d-waist);border-radius:var(--r-pill);font-size:12.5px;font-weight:700;color:var(--d-body)}
 .jf-p{margin:0 0 10px}.jf-lnk{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font-family:inherit;font-size:14px;font-weight:700;color:var(--d-text);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
@@ -652,26 +612,20 @@ footer{padding:26px 0 30px;font-size:13px}
 .jf-acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
 .jf-sm{margin:0;font-size:12.5px;color:var(--d-sub)}
 .jf-sm+.jf-sm{margin-top:6px}
-/* 12-07 v7b: /myeong 입구(기존 btn-line·짙은 면 토큰만 씀) */
 .jf-my{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--d-line);font-size:12.5px;color:var(--d-sub)}
 .jf-my .btn{min-height:44px}
 @media (max-width:420px){.jf{padding:12px}.jf-f .jf-y{width:80px}.jf-f .jf-md{width:54px}.jf-f .jf-tm{width:84px}.jf-f .btn{flex:1 1 auto}.jf-acts .btn{flex:1 1 100%}}
 </style>
 <style id="v7e2-css">
-/* 12-07 v7e-2: 사용자 직접 지시(라이브 v7d 캡처 4장) 홈 몫. 기존 토큰만 씀, 움직임 추가 없음 */
-/* 1·6. 첫 화면 혼잡 줄이기: 리드 2줄 + 신뢰 줄을 한 덩어리로, 일주 상자 설명은 배지 옆 작은 글씨 한 줄 */
 .band .lead.lead-1{margin-bottom:2px}.band .lead{margin-bottom:2px}.band .trust{margin:0 0 14px}
 .jf-hd{margin:0 0 10px}
 .jf-hd .jf-s{margin:0;font-size:12.5px;color:var(--d-sub)}
-/* 입구 버튼: 같은 크기 두 개 나란히, 공통 한 줄. 좁은 화면(≤420)에서는 같은 폭으로 쌓음 */
 .jf-my{display:block;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--d-line)}
 .jf-my-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:480px}
 .jf-my-b .btn{min-height:44px;white-space:normal;text-align:center}
 .jf-my-n{margin:6px 0 0;font-size:12.5px;color:var(--d-sub)}
 @media (max-width:420px){.jf-my-b{grid-template-columns:1fr}}
-/* 2·6. 모바일 첫 화면 예시 카드 뒤 원고지 판의 격자선(세로 3줄·가운데 가로 1줄)과 그 끝 붉은 점을 뺌. 판 테두리는 둠 */
 @media (max-width:767px){.app .hero-card{background:none}.app .hero-card::after{content:none}}
-/* 3. 「리포트는 이렇게 씁니다」 세 카드: 머리·본문·리포트 표기 칸을 같은 가로선에(subgrid) */
 @media (min-width:768px){@supports (grid-template-rows:subgrid){
   .feats{row-gap:0}
   .feats .card{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
@@ -679,7 +633,6 @@ footer{padding:26px 0 30px;font-size:13px}
   .feats .fbody>p{margin:0 0 10px}
   .feats .frag{margin-top:0}
 }}
-/* 4. 샘플: 왼쪽(명식 도표 + 교차검증)과 오른쪽(STEP 12) 아래 끝선을 맞춤. 남는 높이는 교차검증 상자가 받음 */
 @media (min-width:900px){
   .sample-grid>div:first-child{display:flex;flex-direction:column}
   .sample-grid .xc{flex:1 1 auto}
@@ -687,7 +640,6 @@ footer{padding:26px 0 30px;font-size:13px}
   .sample-grid .step .step-no{align-self:flex-start}
   .sample-grid .step .note{margin-top:auto}
 }
-/* 5. 상품 카드 5장: 이름·부제·가격·기능 목록·포함 Step·버튼·버튼 아래 안내를 같은 가로선에(subgrid). 배지 자리는 위 padding-top 44px로 이미 같은 높이 */
 @media (min-width:768px){@supports (grid-template-rows:subgrid){
   .prods .prod{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0;align-content:start}
   .prods .prod>h3{grid-row:1}
@@ -698,30 +650,33 @@ footer{padding:26px 0 30px;font-size:13px}
   .prods .prod>.btn{grid-row:6;margin-top:0;align-self:stretch}
   .prods .prod>.wl-n{grid-row:7}
 }}
-.prods .prod>.wl-n{margin:6px 0 0} /* 12-07 v7e-2: .card p 여백 규칙에 눌려 버튼에 붙어 있던 안내 줄 띄움 */
+.prods .prod>.wl-n{margin:6px 0 0}
 </style>
 <style id="v7f-css">
-/* 12-08 v7f: 요24 공유 카드 화면 표시(내 일주 찾기 결과 안, 결과가 나온 뒤에만). 기존 토큰만, 움직임 없음. card/index.html과 같은 규칙 */
 @font-face{font-family:"UNLN Serif";src:url(card/a/serif600.woff2) format("woff2");font-weight:600;font-display:block}
 .jf-card{width:min(320px,100%);margin:0 0 10px}
-/* 12-08 v7f-2: [문장 복사 | 공유 카드 보기] 두 버튼은 좁은 화면(≤420)에서도 같은 폭으로 나란히. 펼친 상태는 눌린 색(움직임 없음) */
 .jf-share{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:320px}
 .jf-share .btn{min-width:0;padding:0 10px}
 .jf .jf-share #jf-card-open[aria-expanded="true"]{background:var(--d-text);border-color:var(--d-text);color:var(--ink)}
 .jf-card:not([hidden])+.jf-acts{margin-top:2px}
-#jf{scroll-margin-top:64px} /* 카드 보기 주소의 「내 일주 찾기」(index.html#jf)로 왔을 때 PC 상단바(52px)에 제목이 가리지 않게 */
+#jf{scroll-margin-top:64px}
 .sc-tg{display:grid;gap:8px;margin:0 0 10px}
-.sc-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1.5px solid var(--d-waist);border-radius:var(--r-m);overflow:hidden}
 .sc-seg[hidden]{display:none}
-.sc-seg button{min-height:44px;margin:0;padding:0 8px;border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:700;color:var(--d-body);cursor:pointer}
-.sc-seg button+button{border-left:1.5px solid var(--d-waist)}
-.sc-seg button[aria-pressed="true"]{background:var(--d-text);color:var(--ink)}
+.sc-seg button{margin:0;border:0;background:transparent;font-family:inherit;cursor:pointer}
 .sc-seg button:focus-visible{outline:2px solid var(--red-dk);outline-offset:-4px;border-radius:var(--r-s)}
+.sc-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid #4a4842}
+.sc-tabs button{height:44px;margin-bottom:-1px;padding:0 8px;border-bottom:2px solid transparent;font-size:15px;font-weight:500;color:#c9c6be}
+.sc-tabs button[aria-pressed="true"]{font-weight:800;color:#f3f1ec;border-bottom-color:#f36458}
+.sc-dots{display:flex;justify-content:center;gap:8px}
+.sc-dots button{display:flex;align-items:center;justify-content:center;gap:7px;width:96px;height:44px;padding:0;font-size:13px;font-weight:500;color:#c9c6be}
+.sc-dots i{display:block;flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #c9c6be}
+.sc-dots button[data-v="black"] i{background:#0f0e0d}
+.sc-dots button[data-v="white"] i{background:#fbfaf7}
+.sc-dots button[aria-pressed="true"]{font-weight:800;color:#f3f1ec}
+.sc-dots button[aria-pressed="true"] i{outline:2px solid #f36458;outline-offset:2px}
 .sc-cv{border:1px solid var(--d-line);border-radius:var(--r-s);overflow:hidden;background:var(--d-card)}
 .sc-cv canvas{display:block;width:100%;height:auto}
 .sc-what{margin:8px 0 0;font-size:12.5px;color:var(--d-sub)}
-/* 12-08 v7f: 요22 신호 배지 알약 폭 통일(글자는 그대로). 전: min-width:72px(Pretendard에서는 셋 다 72, 대체 글꼴이면 강한·참고 신호가 76.6으로 늘어 엇갈림 72와 달라짐).
-   가장 긴 배지(강한 신호·참고 신호) 실측: Pretendard 67.9, Noto Sans KR 71.5, 맑은 고딕 76.6 → 고정 폭 80px. 높이는 기존 line-height·padding 그대로 */
 .bdg{width:80px;min-width:0}
 </style>
 </head>
@@ -757,7 +712,6 @@ footer{padding:26px 0 30px;font-size:13px}
     <symbol id="i-sig" viewBox="0 0 24 24"><path style="stroke-width:2.4" d="M4 18v-2M9 18v-5M14 18v-8M19 18V7"/></symbol>
     <symbol id="i-bat" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="2.5"/><rect x="4.5" y="9" width="11" height="6" rx="1" style="fill:currentColor;stroke:none"/><path d="M21.5 10.5v3"/></symbol>
 
-    <!-- 14주성 엠블럼(48 기준) = 카드 v10 확정본(카드/주성카드_14_v10_빌드/data.js, 12-02 교체). 붉은 점은 style의 --dot -->
     <symbol id="em-jami" viewBox="0 0 48 48"><circle vector-effect="non-scaling-stroke" cx="24" cy="24" r="8"/><path vector-effect="non-scaling-stroke" d="M24 4v10M24 34v10M4 24h10M34 24h10"/><rect vector-effect="non-scaling-stroke" x="6" y="6" width="36" height="36" style="stroke-opacity:.45"/><circle cx="24" cy="24" r="2.6" style="fill:var(--dot);stroke:none"/></symbol>
     <symbol id="em-cheongi" viewBox="0 0 48 48"><circle vector-effect="non-scaling-stroke" cx="24" cy="24" r="16"/><path vector-effect="non-scaling-stroke" d="M24 24 36 12M24 4v5M24 39v5M4 24h5M39 24h5"/><circle cx="24" cy="24" r="2.6" style="fill:var(--dot);stroke:none"/></symbol>
     <symbol id="em-taeyang" viewBox="0 0 48 48"><circle vector-effect="non-scaling-stroke" cx="24" cy="24" r="9"/><path vector-effect="non-scaling-stroke" d="M38 24h6M33.9 14.1l4.2-4.2M24 10V4M14.1 14.1 9.9 9.9M10 24H4M14.1 33.9l-4.2 4.2M24 38v6M33.9 33.9l4.2 4.2"/><circle cx="24" cy="24" r="2.6" style="fill:var(--dot);stroke:none"/></symbol>
@@ -772,7 +726,6 @@ footer{padding:26px 0 30px;font-size:13px}
     <symbol id="em-cheonryang" viewBox="0 0 48 48"><circle vector-effect="non-scaling-stroke" cx="24" cy="17" r="12"/><path vector-effect="non-scaling-stroke" d="M24 29V42"/><path vector-effect="non-scaling-stroke" d="M10 42h28"/><circle cx="30.5" cy="35.5" r="2.6" style="fill:var(--dot);stroke:none"/></symbol>
     <symbol id="em-chilsal" viewBox="0 0 48 48"><path vector-effect="non-scaling-stroke" d="M24 4L21.4 11M24 4L26.6 11M21.4 11L21.4 27.55M26.6 11L26.6 27.55M24 14.6L24 25.9"/><path vector-effect="non-scaling-stroke" d="M15.03 25.89A23.1 23.1 0 0 0 32.97 25.89A1.1 1.1 0 0 1 33.83 27.91A25.3 25.3 0 0 1 14.17 27.91A1.1 1.1 0 0 1 15.03 25.89Z"/><path vector-effect="non-scaling-stroke" d="M22.6 29.86L22.6 39.1L25.4 39.1L25.4 29.86"/><circle cx="24" cy="41.4" r="2.6" style="fill:var(--dot);stroke:none"/></symbol>
     <symbol id="em-pagun" viewBox="0 0 48 48"><path vector-effect="non-scaling-stroke" d="M42 27H21A5 5 0 1 1 25.24 19.35M42 33H21A11 11 0 1 1 30.33 16.17M42 39H21A17 17 0 1 1 35.42 12.99"/><circle cx="40.6" cy="10" r="2.6" style="fill:var(--dot);stroke:none"/></symbol>
-    <!-- 일주 표식(별이 아님): 천간·지지 두 칸 기둥 -->
     <symbol id="em-ilju" viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="18" vector-effect="non-scaling-stroke"/><rect x="14" y="25" width="20" height="18" vector-effect="non-scaling-stroke"/><path vector-effect="non-scaling-stroke" d="M6 24h36"/><circle cx="40" cy="40" r="3" style="fill:var(--dot);stroke:none"/></symbol>
     <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 4.5h8l9 9-7 7-9-9z"/><circle cx="8" cy="9" r="1.5"/></symbol>
     <symbol id="i-cross" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="11" height="11" rx="1.5"/><rect x="9.5" y="9.5" width="11" height="11" rx="1.5"/></symbol>
@@ -784,7 +737,6 @@ footer{padding:26px 0 30px;font-size:13px}
 <div class="fate" aria-hidden="true"><span class="fate-fill"></span></div>
 <div class="fate-h" aria-hidden="true"><span class="fate-head"></span></div>
 
-<!-- 1. 상단바 -->
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="UNLN 언씬라인 처음으로"><svg xmlns="http://www.w3.org/2000/svg" viewBox="46 42 247.00 61" role="img" aria-label="UNLN"><title>UNLN</title><clipPath id="mk1t"><rect x="-9999" y="-9999" width="99999" height="10068.51"/></clipPath><clipPath id="mk1b"><rect x="-9999" y="75.06" width="99999" height="99999"/></clipPath><path clip-path="url(#mk1t)" fill="#f3f1ec" d="M83.77 44L83.77 79.78C83.77 86.27 79.23 91.03 72.13 91.03C65.09 91.03 60.48 86.27 60.48 79.78L60.48 44L48.77 44L48.77 80.72C48.77 93.14 58.06 101.34 72.13 101.34C86.19 101.34 95.56 93.14 95.56 80.72L95.56 44Z M157.08 44L145.44 44L145.44 79.94L144.89 79.94L120.21 44L109.89 44L109.89 100.56L121.61 100.56L121.61 64.63L122.08 64.63L146.93 100.56L157.08 100.56Z M171.41 100.56L212.51 100.56L212.51 90.88L183.13 90.88L183.13 44L171.41 44Z M272.07 44L260.43 44L260.43 79.94L259.88 79.94L235.20 44L224.88 44L224.88 100.56L236.60 100.56L236.60 64.63L237.07 64.63L261.92 100.56L272.07 100.56Z"/><path clip-path="url(#mk1b)" fill="#f3f1ec" d="M83.77 44L83.77 79.78C83.77 86.27 79.23 91.03 72.13 91.03C65.09 91.03 60.48 86.27 60.48 79.78L60.48 44L48.77 44L48.77 80.72C48.77 93.14 58.06 101.34 72.13 101.34C86.19 101.34 95.56 93.14 95.56 80.72L95.56 44Z M157.08 44L145.44 44L145.44 79.94L144.89 79.94L120.21 44L109.89 44L109.89 100.56L121.61 100.56L121.61 64.63L122.08 64.63L146.93 100.56L157.08 100.56Z M171.41 100.56L212.51 100.56L212.51 90.88L183.13 90.88L183.13 44L171.41 44Z M272.07 44L260.43 44L260.43 79.94L259.88 79.94L235.20 44L224.88 44L224.88 100.56L236.60 100.56L236.60 64.63L237.07 64.63L261.92 100.56L272.07 100.56Z"/><rect x="280.07" y="90.06" width="10.5" height="10.5" fill="#f36458"/></svg><span>언씬라인</span></a>
@@ -793,11 +745,10 @@ footer{padding:26px 0 30px;font-size:13px}
       <a href="#sample">샘플</a>
       <a href="#products">상품</a>
       <a href="#process">신청·문의</a>
-      <a href="myeong/index.html?v=saju">사주 명식</a><!-- 12-07 v7e-2: nav.js와 같게 두 입구 추가 -->
+      <a href="myeong/index.html?v=saju">사주 명식</a>
       <a href="myeong/index.html?v=ziwei">자미 명반</a>
       <a href="calendar/index.html">만세력</a>
     </nav>
-    <!-- 바꿀 위치: 무료 기질카드 폼 주소 (href) -->
 <a class="btn btn-paper" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">무료 기질카드</a>
   </div>
   <span class="prog" aria-hidden="true"><i></i><b></b></span>
@@ -807,25 +758,15 @@ footer{padding:26px 0 30px;font-size:13px}
 <main id="top" class="track">
 
 <div class="scr" id="scr-home" data-screen="home">
-<!-- 화면: 홈 -->
-<!-- 2. 첫 화면 띠 (잉크 다크) -->
 <section class="band dk" aria-labelledby="slogan">
   <div class="wrap band-in">
-    <!-- 12-07 v7e-2: 첫 화면 혼잡 줄이기. 히어로 배경 원고지 격자선(svg.band-grid: 세로 3줄·가운데 가로 1줄) 삭제 -->
     <div class="band-t">
-      <!-- 12-07 v7e: 차9 가 안 1. eyebrow = 슬로건, h1 = 내 사주, 3분이면 한 장 (전: eyebrow 「사주명리 × 자미두수 리포트」, h1 「보이지 않는 운명의 선을 읽습니다.」) -->
       <p class="eyebrow">보이지 않는 운명의 선을 읽습니다.</p>
-      <!-- 12-07 v7e-2: h1 뒤 원고지 8칸 격자 등장(span.g8, 가운데 가로선 포함) 삭제 -->
       <h1 id="slogan"><span class="s-in"><span class="s-t">내 사주, 3분이면 한 장</span></span></h1>
       <p class="lead lead-1">생년월일을 넣으면 태어난 날의 일주가 바로 나옵니다.</p>
       <p class="lead">사주명리와 자미두수를 근거와 해석으로 나눠 읽는 곳, 언씬라인입니다.</p>
       <p class="trust">해석마다 근거를 적고, 보내기 전에 사람이 확인합니다.</p>
-      <!-- 12-07 v7e: lead 2줄·신뢰 1줄 교체 (전 lead: 사주명리와 자미두수를 함께 놓고 교차해 읽습니다. / 모든 해석에 근거가 된 글자·궁·별을 적고, 사람이 검수한 리포트를 PDF로 보내 드립니다.). 「3분은 결과를 읽는 시간까지 쳤습니다.」는 넣지 않음 -->
-      <!-- 12-06 v7 후보: 내 일주 찾기. 맛보기 문구는 40_카드\무료카드\시안_v2\내일주찾기.html 그대로. 그림 없음. 입력값은 이 브라우저 안에서만 계산하고 저장·전송하지 않는다(스크립트가 없으면 숨김)
-           12-07 v7b: 23시 규칙을 엔진과 통일. 「23시 이후 출생」 체크칸을 없애고 태어난 시각(선택)을 받는다. 시각을 넣으면 그때만 myeong/myeong.bundle.js를 불러와 /myeong과 같은 계산(진태양시, 야자시 미적용)으로 일주를 낸다. 시각이 없거나 번들을 못 불러오면 날짜만으로 낸다 -->
       <div class="jf" id="jf" hidden>
-        <!-- 12-07 v7e: 차10 가·아1 가. 제목 옆 배지(이 상자의 일주 결과에만 해당), jf-s는 「계산은 이 브라우저 안에서만 합니다.」로 줄임 (전: …계산은 이 브라우저 안에서만 하고, 입력한 날짜와 시각은 저장하거나 보내지 않습니다.) -->
-        <!-- 12-07 v7e-2: 첫 화면 혼잡 줄이기. jf-s 첫 문장(생년월일(양력)을 넣으면 태어난 날의 일주를 바로 보여 드립니다.)은 바로 위 리드와 겹쳐 뺌. 「양력」은 년 칸 이름(년(양력))으로 옮김. 남은 「계산은 이 브라우저 안에서만 합니다.」는 배지 옆 작은 글씨로 -->
         <div class="jf-hd"><h2 class="jf-h" id="jf-h">내 일주 찾기</h2><span class="jf-badge">무료 · 가입 없이 바로</span><span class="jf-s">계산은 이 브라우저 안에서만 합니다.</span></div>
         <form class="jf-f" id="jf-f" novalidate aria-labelledby="jf-h">
           <label class="jf-n">년(양력)<input type="text" class="jf-y" id="jf-y" inputmode="numeric" maxlength="4" placeholder="1990" autocomplete="off"></label>
@@ -835,7 +776,6 @@ footer{padding:26px 0 30px;font-size:13px}
           <label class="jf-chk"><input type="checkbox" id="jf-unk">시각 모름</label>
           <button type="submit" class="btn btn-primary" id="jf-go">찾기<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </form>
-        <!-- 12-07 v7e-2: 진태양시 설명 문단(#jf-help)은 첫 화면에서 빼고 결과 아래 「계산 기준」(#jf-basis) 바로 앞으로 옮김(문장·id 그대로) -->
         <p class="jf-help" id="jf-wait" role="status" hidden>계산 파일을 불러오는 중입니다…</p>
         <p class="jf-err" id="jf-err" role="alert" hidden></p>
         <div class="jf-out" id="jf-out" aria-live="polite" hidden>
@@ -850,22 +790,16 @@ footer{padding:26px 0 30px;font-size:13px}
             <ul class="jf-kw" id="jf-kw" aria-label="키워드"></ul>
           </section>
           <p class="jf-disc">사주명리 이론에 따른 일주 풀이이며 미래를 단정하지 않습니다. 일주는 태어난 날 하나로 본 것이라 사람 전체를 뜻하지 않습니다.</p>
-          <!-- 12-08 v7f-2: 혼잡 정리 1안. 공유 카드는 기본으로 접어 두고 「문장 복사」 옆 「공유 카드 보기」를 눌렀을 때만 이 줄 바로 아래에 펼침(다시 누르면 접힘, aria-expanded, 움직임 없음).
-               카드가 버튼 바로 아래에 오도록 버튼 줄을 둘로 나눔: [문장 복사 | 공유 카드 보기] → 복사 알림 → (카드) → [무료 기질카드 신청 | 카카오톡 채널로 문의]. 네 버튼 순서는 그대로.
-               전(v7f): 면책 아래에 카드가 늘 펼쳐져 있고 그 아래 버튼 세 개 한 줄 -->
           <div class="jf-acts jf-share">
-            <!-- 12-07 v7e: 차8 가. 「카드 이미지 저장」(#jf-save)과 캔버스 그리기 코드를 없애고 문장 복사로 바꿈 -->
             <button type="button" class="btn btn-paper" id="jf-copy">문장 복사</button>
             <button type="button" class="btn btn-line" id="jf-card-open" aria-expanded="false" aria-controls="jf-card">공유 카드 보기</button>
           </div>
           <p class="jf-sm" id="jf-cp" role="status"></p>
-          <!-- 12-08 v7f: 요24 공유 카드 C1(내 일주)·C2(한 줄) 화면 표시. 캔버스에만 그림. 이미지 저장 버튼 없음(차8 가), 공유는 위 「문장 복사」의 카드 보기 주소로. v7f-2: 처음 펼칠 때 card/share.js를 불러옴 -->
           <div class="jf-card" id="jf-card" hidden></div>
           <div class="jf-acts">
             <a class="btn btn-primary" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">무료 기질카드 신청</a>
             <a class="btn btn-line" href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의</a>
           </div>
-          <!-- 12-07 v7e: 아5 가. 가까운 사람 일주 같이 보기. 저장 없음, 입력을 지우면 사라짐 -->
           <div class="jf-p">
             <button type="button" class="jf-lnk" id="jf2-open" aria-expanded="false" aria-controls="jf2">가까운 사람 일주도 같이 보기</button>
             <div class="jf-pb" id="jf2" hidden>
@@ -892,20 +826,16 @@ footer{padding:26px 0 30px;font-size:13px}
             </div>
           </div>
           <p class="jf-sm">무료 기질카드는 태어난 시각까지 받아 만드는 카드입니다.</p>
-          <p class="jf-sm" id="jf-help">태어난 시각을 넣으면 서울 경도 기준 진태양시로 고쳐 밤 11시 이후인지 보고 일주를 정합니다(서머타임 기간은 서머타임을 빼고 봅니다). 시각을 몰라도 날짜만으로 일주를 찾을 수 있습니다.</p><!-- 12-07 v7e-2: 첫 화면 폼 아래에서 옮겨 옴 -->
+          <p class="jf-sm" id="jf-help">태어난 시각을 넣으면 서울 경도 기준 진태양시로 고쳐 밤 11시 이후인지 보고 일주를 정합니다(서머타임 기간은 서머타임을 빼고 봅니다). 시각을 몰라도 날짜만으로 일주를 찾을 수 있습니다.</p>
           <p class="jf-sm" id="jf-basis">계산 기준: 태어난 시각에서 서머타임을 빼고 진태양시(서울 경도·균시차 보정)로 고친 시각이 밤 11시 이후면 다음 날 일주로 봅니다(야자시 미적용). 시각을 넣지 않으면 날짜만으로 봅니다. 리포트에서는 만세력 앱 값과 다시 대조합니다.</p>
         </div>
-        <!-- 12-07 v7e-2: 입구 버튼(사용자 지시 「내 사주팔자 명식보기, 내 자미두수 명반보기 따로 보이게」). 전: 「내 사주 명식 보기」(myeong/index.html) 1개 + 「생년월일시로 네 기둥과 대운을 봅니다.」 → 같은 크기 두 버튼 + 공통 한 줄 -->
         <div class="jf-my"><div class="jf-my-b"><a class="btn btn-line" href="myeong/index.html?v=saju">내 사주팔자 명식 보기</a><a class="btn btn-line" href="myeong/index.html?v=ziwei">내 자미두수 명반 보기</a></div><p class="jf-my-n">생년월일시를 넣으면 바로 나옵니다.</p></div>
       </div>
       <div class="actions">
-        <!-- 바꿀 위치: 무료 기질카드 폼 주소 (href) -->
 <a class="btn btn-primary" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">무료 기질카드 신청<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-line" href="#products">상품 보기</a>
       </div>
       <p class="act-note">무료 기질카드는 신청서로 받습니다.</p>
-      <!-- 12-07 v7e: 차10 가. 가입이 열린 뒤 쓸 문장: 「무료 기질카드는 가입 뒤 받습니다(일주 카드·명궁 카드 각 1회).」 -->
-      <!-- 12-07 v7e: 차9 가. 첫 화면 면책 p.disc(본 리포트는 …상의하십시오.) 뺌. 같은 문장은 일주 결과(jf-disc 앞부분)와 푸터 r-disc에 남아 있음 -->
     </div>
     <div class="hc-box">
     <div class="hc-tabs" role="tablist" aria-label="예시 카드"><button type="button" role="tab" class="on" data-i="0" aria-selected="true">명궁 카드</button><button type="button" role="tab" data-i="1" aria-selected="false">일주 카드</button></div>
@@ -935,10 +865,6 @@ footer{padding:26px 0 30px;font-size:13px}
   </div>
 </section>
 
-<!--@@HOME_A@@-->
-<!-- v3 모바일 전용 (PC에서는 숨김): 추천 배너 -->
-<!-- 12-04 사용자 댓글: 14주성 별 카드·리포트 추천 배너가 뜬금없다 → 흐름에서 뺌(hidden만 지우면 복원) -->
-<!-- 12-07 v7b: 14주성 별 카드 넘김(화록 별 카드)은 사용자 결정(화록 뺌)으로 삭제. 배너만 숨긴 채 남김 -->
 <section class="m-only m-home" aria-label="추천" hidden>
   <div class="wrap">
     <a class="m-banner" href="#products">
@@ -950,8 +876,6 @@ footer{padding:26px 0 30px;font-size:13px}
   </div>
 </section>
 
-<!-- 12-03 사용자: 홈에 한 달 일주표(만세력의 「월별 일주」와 같은 계산: (JDN+49) mod 60). 날짜를 누르면 만세력 그날로 이동 -->
-<!-- 12-04 흐름 정리: 후킹(이달 일주·만세력 연결 카드)은 흐름 확정 전까지 숨김. 되살리려면 hidden만 지우면 됨 -->
 <section class="sec lt-cream mg-sec" id="month" aria-labelledby="h-month" hidden>
   <div class="wrap">
     <h2 id="h-month">이달 일주 한눈에</h2>
@@ -961,13 +885,11 @@ footer{padding:26px 0 30px;font-size:13px}
       <a class="hk" href="calendar/index.html?install=1"><b>내 폰에 만세력 저장하기</b><span>홈 화면에 추가하면 앱처럼 바로 열립니다</span><i aria-hidden="true">→</i></a>
     </div>
     <div class="mg" id="mg"></div>
-    <!-- 12-07 v7e-2: 입구 버튼 두 개로 (전: 「내 명식 보기 (생년월일시 입력)」 myeong/index.html 1개). 이 구역은 hidden -->
     <p class="jf-my-b" style="margin:12px 0 0"><a class="btn btn-line" href="myeong/index.html?v=saju">내 사주팔자 명식 보기</a><a class="btn btn-line" href="myeong/index.html?v=ziwei">내 자미두수 명반 보기</a></p>
     <p class="sub" style="margin:6px 0 0">입력값은 기기 밖으로 나가지 않습니다.</p>
   </div>
 </section>
 
-<!-- 3. 차별점 (크림) -->
 <section class="sec lt-cream" id="about" aria-labelledby="h-about">
   <div class="wrap">
     <h2 id="h-about">언씬라인 리포트는 이렇게 씁니다</h2>
@@ -976,7 +898,7 @@ footer{padding:26px 0 30px;font-size:13px}
       <article class="card">
         <div class="fhead"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>          <h3>해석마다 근거를 적습니다</h3></div>
         <div class="fbody">
-          <p>모든 문장 아래에 근거를 적습니다. 근거를 못 대는 문장은 쓰지 않습니다.</p><!-- 12-07 v7e-2: 새기획안 압축 문안(2문장). 전: 각 해석 끝에 그 해석이 나온 글자(사주)와 궁·별(자미두수)을 칩으로 표기합니다. 근거를 지목할 수 없는 문장은 쓰지 않습니다. -->
+          <p>모든 문장 아래에 근거를 적습니다. 근거를 못 대는 문장은 쓰지 않습니다.</p>
           <div class="frag">
             <span class="lab">리포트 표기 · 근거 칩</span>
             <p>근거 <code class="ev" tabindex="0" data-tip="사주 시지(태어난 시각의 땅 글자) 巳 속에 들어 있는 丙(상관)과 戊(정재)가 재물로 이어지는 길이고, 이 巳가 년지 亥와 부딪히는(충) 구조에서 나왔습니다.">시지 巳 지장간 丙·戊 · 巳亥 충</code> <code class="ev" tabindex="0" data-tip="자미두수 명반의 재물 자리(재백궁)에 자미가 있고, 태어난 해의 천간으로 이 별에 화과가 붙은 데서 나왔습니다.">재백궁 자미 화과</code></p>
@@ -987,7 +909,7 @@ footer{padding:26px 0 30px;font-size:13px}
       <article class="card">
         <div class="fhead"><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg>          <h3>두 체계가 겹칠 때 강하게 말합니다</h3></div>
         <div class="fbody">
-          <p>두 체계를 따로 읽은 뒤 서로 대조합니다. 같은 말을 할 때만 강하게 말합니다.</p><!-- 12-07 v7e-2: 새기획안 압축 문안(2문장). 전: 사주명리와 자미두수를 따로 읽은 뒤 서로 대조합니다. 같은 방향이면 강한 신호, 다른 방향이면 엇갈림, 한쪽에서만 보이면 참고 신호로 나눕니다. -->
+          <p>두 체계를 따로 읽은 뒤 서로 대조합니다. 같은 말을 할 때만 강하게 말합니다.</p>
           <div class="frag">
             <span class="lab">리포트 표기 · 교차검증 신호</span>
             <div class="sig">
@@ -1001,7 +923,7 @@ footer{padding:26px 0 30px;font-size:13px}
       <article class="card">
         <div class="fhead"><svg class="ic" aria-hidden="true"><use href="#i-range"/></svg>          <h3>단정하지 않고 가능성으로 말합니다</h3></div>
         <div class="fbody">
-          <p>날짜를 약속하지 않습니다. 구간과 경향으로 말하고, 판단은 읽는 분께 남깁니다.</p><!-- 12-07 v7e-2: 새기획안 압축 문안(2문장). 전: 날짜를 약속하거나 결과를 장담하지 않습니다. 경향과 구간으로 설명하고, 판단은 읽는 분께 남깁니다. -->
+          <p>날짜를 약속하지 않습니다. 구간과 경향으로 말하고, 판단은 읽는 분께 남깁니다.</p>
           <div class="frag">
             <span class="lab">리포트 문장 · 쓰지 않는 말과 쓰는 말</span>
             <p><del>올해 이직하게 됩니다.</del></p>
@@ -1013,8 +935,6 @@ footer{padding:26px 0 30px;font-size:13px}
   </div>
 </section>
 
-<!--@@HOME_B@@-->
-<!-- v3 모바일 전용: 진행 4단계 카드 -->
 <div class="m-only m-flow-w">
   <div class="wrap">
     <a class="card m-flow" href="#process">
@@ -1028,8 +948,6 @@ footer{padding:26px 0 30px;font-size:13px}
 </div>
 
 <div class="scr" id="scr-sample" data-screen="sample">
-<!-- 화면: 샘플 -->
-<!-- 5. 샘플 미리보기 (크림) -->
 <section class="sec lt-cream" id="sample" aria-labelledby="h-sample">
   <div class="wrap">
     <h2 id="h-sample">샘플 미리보기</h2>
@@ -1073,14 +991,13 @@ footer{padding:26px 0 30px;font-size:13px}
         <div class="step">
           <p class="step-no">STEP 12 · 사주명리 × 자미두수</p>
           <h4 class="step-title">재물 구조</h4>
-          <p class="step-q">돈을 버는 방식, 모으는 방식, 새기 쉬운 지점은 어떤 경향인가 <span class="bdg strong">강한 신호</span></p><!-- 12-08 v7f: 요31(10·50). Step 전체 판정 1개를 질문 줄 끝에(04 템플릿 54행), 풀이 줄 끝 배지 3개는 뺌 -->
+          <p class="step-q">돈을 버는 방식, 모으는 방식, 새기 쉬운 지점은 어떤 경향인가 <span class="bdg strong">강한 신호</span></p>
           <p class="concl"><strong>재물로 가는 길이 시지 巳 한 곳에 모여 있고, 같은 기운(비견)이 많아 얻은 몫을 나눠 쓰기 쉬운 구조입니다.</strong></p>
           <ul>
             <li data-li="1">버는 방식: 시지 巳 속에 기술과 활동의 기운(상관 丙)과 재물의 기운(정재 戊)이 함께 있어, 활동을 거쳐 재물로 이어지는 식상생재의 길이 열려 있습니다. 자미두수 재백궁의 자미(묘)·화과도 재물을 격과 평판을 갖춰 다루려는 같은 방향입니다.</li>
             <li data-li="2">모으는 방식: 재물을 담아 두는 창고 글자(辰戌丑未)가 사주에 없어, 쌓아 두는 일은 의식적으로 구조를 만들 때 안정되는 편입니다. 명궁의 천부(묘)는 모아 두고 지키는 쪽을 받쳐 주지만, 창고를 보는 기준은 유파마다 달라 참고로 둡니다.</li>
             <li data-li="3">새기 쉬운 지점: 년간 乙과 월지·일지 卯가 일간과 같은 木(비견)이라 월간 己 편재 한 글자를 여럿이 나눠 갖는 몫 나누기 구조이고, 재물의 길인 시지 巳도 년지 亥와 부딪힙니다(巳亥충). 자미두수 재백궁의 지공도 소모와 비움을 가리켜 같은 방향입니다.</li>
           </ul>
-          <!-- 12-08 v7f: 요31 「활용」 2줄(10 `홈샘플_활용2줄_요31_261208.md`, 50 확인). li 3 끝 문장 「공동 비용과 정산 기준을 글로 정해 두시기를 권합니다.」는 활용 1줄과 겹쳐 뺌(50 권고, 10 이견 없음, 60 결정) -->
           <p class="use-k">활용</p>
           <ul class="use-l"><li>들어온 몫을 쓸 돈과 따로 둘 돈으로 나누는 날을 달마다 하루 잡아 두십시오.</li><li>지출이 늘어난 달은 이유를 한 줄 적어 두고 다음 달에 다시 비교해 보십시오.</li></ul>
           <p class="ev-line"><span class="k">근거</span> <code class="ev" data-cells="h-z h-sz" data-li="1">시지 巳 지장간 丙 상관</code> → <code class="ev" data-cells="m-g m-sg h-z" data-li="1 3">월간 己 편재·巳 지장간 戊 정재</code> · <code class="ev" data-cells="h-z d-z m-z y-z" data-li="2">지지 巳卯卯亥 · 창고 글자 없음</code> · <code class="ev" data-cells="" data-li="2">명궁 戌 천부(묘)</code> · <code class="ev" data-cells="y-g d-g m-z d-z" data-li="3">木 4 · 비견</code> · <code class="ev" data-cells="h-z y-z" data-li="3">巳亥 충</code> · <code class="ev" data-cells="" data-li="1 3">재백궁 午 자미(묘) 화과, 지공</code></p>
@@ -1094,8 +1011,6 @@ footer{padding:26px 0 30px;font-size:13px}
 </div>
 
 <div class="scr" id="scr-products" data-screen="products">
-<!-- 화면: 상품 -->
-<!-- 4. 상품·가격 (다크 띠 → 샌드) -->
 <section class="sec prod-sec" id="products" aria-labelledby="h-products">
 <div class="sec-top dk">
   <div class="wrap">
@@ -1111,37 +1026,32 @@ footer{padding:26px 0 30px;font-size:13px}
         <p class="kind">처음 보시는 분께</p>
         <p class="price">무료</p>
         <ul>
-          <!-- 12-07 v7e-2: 다섯 카드 기능 목록을 3줄·한 줄씩으로 통일. 전: 자미두수 명궁 주성으로 본 기질 / 앞뒤 한 장 · 2일 (태어난 시각 필요) -->
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>자미두수 명궁 주성 기질</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>근거 칩과 신호 배지 1개</li>
-          <!-- 12-07 v7e: 다12 가. 「올해 키워드」 뺌 -->
           <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>앞뒤 한 장 · 2일 · 시각 필요</li>
         </ul>
         <details>
-          <summary>포함 Step 보기</summary>
+          <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>포함 Step 보기</summary>
           <ol>
-            <!-- 12-07 v7d1: 다섯 카드 같은 양식(이름 + 제목 한 줄), 설명 없음 --><li><b>앞면</b> 명궁 주성</li><li><b>뒷면</b> 주성 기질 풀이</li><li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li class="lock"><b>Step 5</b> 살리는 기운과 피할 기운<svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span class="vh">(잠김)</span><!-- 다2: 입문 상품 카드가 홈에 생기는 판에서 '입문 리포트부터' 작은 표시 --></li><!-- 12-07 v7e: 다12 가. 「올해 키워드」 줄 뺌 --></ol>
+            <li><b>앞면</b> 명궁 주성</li><li><b>뒷면</b> 주성 기질 풀이</li><li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li class="lock"><b>Step 5</b> 살리는 기운과 피할 기운<svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span class="vh">(잠김)</span></li></ol>
         </details>
-        <!-- 바꿀 위치: 무료 기질카드 폼 주소 (href) -->
 <a class="btn btn-ink" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">신청하기</a>
       </article>
       <article class="card prod">
-        <h3>사주 흐름 리포트</h3><!-- 12-07 v7e: 아2 나 (전: 리포트 기본) -->
+        <h3>사주 흐름 리포트</h3>
         <p class="kind">사주명리 리포트</p>
         <p class="price">오픈 시 안내</p>
         <ul>
-          <!-- 12-07 v7e-2: 4줄 → 3줄. 전: 사주 명식 도표 / 기질과 흐름 (두 줄을 한 줄로 합침) -->
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>명식 도표 · 기질과 흐름</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>커리어·재물을 다루는 방식</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>8~10쪽 · 5일</li>
         </ul>
         <details>
-          <summary>포함 Step 보기</summary>
+          <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>포함 Step 보기</summary>
           <ol>
             <li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li><b>Step 3</b> 결핍과 보완</li><li><b>Step 4</b> 지지의 변화</li><li><b>Step 5</b> 살리는 기운과 피할 기운</li><li><b>Step 11</b> 커리어 흐름</li><li><b>Step 12</b> 재물 구조</li>
           </ol>
         </details>
-        <!-- 12-07 v7c: 예약 대기 자리(나1·나2·나6). 주소는 아래 스크립트의 WAITLIST_FORM_URL 한 곳 -->
 <a class="btn btn-wait wl-b" data-wl="btn-ink" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다.">오픈 준비 중 · 예약 대기 신청</a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
       </article>
       <article class="card prod feat">
@@ -1155,11 +1065,9 @@ footer{padding:26px 0 30px;font-size:13px}
           <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>15~20쪽 · 7일</li>
         </ul>
         <details>
-          <summary>포함 Step 보기</summary>
-          <!-- 12-07 v7d1: Step 이름만, 묶음 제목·설명 문장 제거 / 12-08 v7f: 너1 나(사용자 답 12-08 08:19)로 묶음 제목 되살림. 첫째만 새 이름 「사주 원국 읽기」, 둘째·셋째는 v7d 이름 그대로. 설명 문장은 v7d1대로 넣지 않음 -->
+          <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>포함 Step 보기</summary>
           <div class="ph-list"><h4>사주 원국 읽기 · Step 1~5</h4><ol><li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li><b>Step 3</b> 수호와 특수 조건</li><li><b>Step 4</b> 지지의 변화</li><li><b>Step 5</b> 살리는 기운과 피할 기운</li></ol><h4>자미두수로 본 세부 · Step 6~10</h4><ol><li><b>Step 6</b> 선천 본질</li><li><b>Step 7</b> 핵심궁</li><li><b>Step 8</b> 12궁 스캔</li><li><b>Step 9</b> 인과 구조</li><li><b>Step 10</b> 미시 타이밍</li></ol><h4>사주·자미두수로 본 흐름 · Step 11~14</h4><ol><li><b>Step 11</b> 커리어 흐름</li><li><b>Step 12</b> 재물 구조</li><li><b>Step 13</b> 대운·대한 흐름</li><li><b>Step 14</b> 업상·물상대체와 생활처방</li></ol></div>
         </details>
-        <!-- 12-07 v7c: 예약 대기 자리. 주소는 WAITLIST_FORM_URL -->
 <a class="btn btn-wait wl-b" data-wl="btn-paper" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다.">오픈 준비 중 · 예약 대기 신청</a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
       </article>
       <article class="card prod">
@@ -1172,13 +1080,12 @@ footer{padding:26px 0 30px;font-size:13px}
           <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>리포트 7일 · 상담은 예약</li>
         </ul>
         <details>
-          <summary>포함 Step 보기</summary>
+          <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>포함 Step 보기</summary>
           <ol>
             <li><b>Step 1~14</b> 리포트 통합과 같음</li>
             <li><b>상담 30분</b> 채팅 상담</li>
           </ol>
         </details>
-        <!-- 12-07 v7c: 예약 대기 자리. 주소는 WAITLIST_FORM_URL -->
 <a class="btn btn-wait wl-b" data-wl="btn-ink" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다.">오픈 준비 중 · 예약 대기 신청</a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
       </article>
       <article class="card prod">
@@ -1187,13 +1094,12 @@ footer{padding:26px 0 30px;font-size:13px}
         <p class="kind">전체 Step 리포트와 상담</p>
         <p class="price">오픈 시 안내</p>
         <ul>
-          <!-- 12-07 v7e-2: 4줄 → 3줄(통합 카드와 같은 「쪽수 · 기간」 꼴). 전: 20 Step, 25쪽 이상 / 치트시트 / 채팅 실시간 상담 60분 / 10일 -->
           <li><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>20 Step · 치트시트</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>채팅 실시간 상담 60분</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>25쪽 이상 · 10일</li>
         </ul>
         <details>
-          <summary>포함 Step 보기</summary>
+          <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>포함 Step 보기</summary>
           <ol>
             <li><b>Step 1~14</b> 리포트 통합과 같음</li>
             <li><b>Step 15</b> 평생 원칙</li><li><b>Step 16</b> 건강 관리 성향</li><li><b>Step 17</b> 직업·금전 흐름 점검</li><li><b>Step 18</b> 관계·조직</li><li><b>Step 19</b> 배우자·가정</li><li><b>Step 20</b> 자녀</li><li><b>치트시트</b> 한 장 요약</li>
@@ -1210,8 +1116,6 @@ footer{padding:26px 0 30px;font-size:13px}
 </div>
 
 <div class="scr" id="scr-apply" data-screen="apply">
-<!-- 화면: 신청·문의 -->
-<!-- 6. 진행 방식 (샌드) -->
 <section class="sec lt-sand" id="process" aria-labelledby="h-process">
   <div class="wrap">
     <h2 id="h-process">진행 방식</h2>
@@ -1224,7 +1128,7 @@ footer{padding:26px 0 30px;font-size:13px}
     </ol>
     <ul class="lead-time" aria-label="상품별 전달 기간">
       <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>무료 기질카드<b>2일</b></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>사주 흐름 리포트<b>5일</b><!-- 12-07 v7e: 아2 나 --></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>사주 흐름 리포트<b>5일</b></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>리포트 통합<b>7일</b></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>통합 + 상담 30분<b>7일 + 상담 예약</b></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>VVIP + 상담 60분<b>10일</b></li>
@@ -1242,21 +1146,16 @@ footer{padding:26px 0 30px;font-size:13px}
         <li>연락 방법(카카오톡 채널)</li>
       </ul>
       <div class="actions">
-        <!-- 바꿀 위치: 무료 기질카드 폼 주소 (href) -->
         <a class="btn btn-primary" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">무료 기질카드 신청서 열기</a>
-        <!-- 12-07 v7c: 예약 대기 자리. 주소는 WAITLIST_FORM_URL -->
         <a class="btn btn-wait wl-b" data-wl="btn-paper" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다.">오픈 준비 중 · 예약 대기 신청</a>
-        <!-- 바꿀 위치: 카카오톡 채널 주소 (href) -->
         <a class="btn btn-line" href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의</a>
       </div>
       <p class="small wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
       <p class="small">입력하신 정보는 리포트 작성과 전달에만 씁니다.</p>
     </div>
-    <!-- SNS 주소: 브랜딩/SNS_계정_261125.md -->
     <div class="card more" aria-labelledby="h-more">
       <p class="mh"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg><strong id="h-more">사주·자미두수 이야기 더 보기</strong></p>
       <p>리포트를 신청하기 전에 읽어 볼 수 있는 연재입니다. 어려운 용어를 카드 한 장씩으로 풀어 쓰고, 리포트에 쓰는 표기와 같은 방식(근거 글자·별을 함께 적기)으로 설명합니다.</p>
-      <!-- 12-07 v7d1: 옛 연재 이름 소개 목록 제거, 연재 이름은 「연재 목차 보기」 창 하나로. 12-08 요33: 50 연재_이름_순서_확정_261208 1·2절 기준(기본편 1~4·공통·심화편 5~9. 용어 한 줄 사전은 확정 문서에 없어 v19대로 둠(50 확인 중)), 회 수는 50 발행순서 v20 기준(12-08 결정표 더10 가 자미 심화 5·4·4·4, 더11 가 「신궁과 공궁 읽는 법」) -->
       <p style="margin:6px 0 10px"><button class="btn btn-ink" type="button" id="series-btn">연재 목차 보기</button></p>
       <p class="small">연재는 풀이의 예시이며 개인 명식에 대한 판단이 아닙니다. 블로그·인스타그램·스레드에서 보실 수 있습니다.</p>
       <div class="actions sns"><a class="btn btn-line" href="https://blog.naver.com/unseenline" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-blog"/></svg>블로그</a><a class="btn btn-line" href="https://www.instagram.com/unseenline.kr/" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg>인스타그램</a><a class="btn btn-line" href="https://www.threads.com/@unseenline.kr" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-at"/></svg>스레드</a><a class="btn btn-line" href="https://pf.kakao.com/_teYvX" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널</a></div>
@@ -1264,7 +1163,6 @@ footer{padding:26px 0 30px;font-size:13px}
   </div>
 </section>
 
-<!-- 7. FAQ (크림) -->
 <section class="sec lt-cream" id="faq" aria-labelledby="h-faq">
   <div class="wrap">
     <h2 id="h-faq">자주 묻는 질문</h2>
@@ -1302,11 +1200,9 @@ footer{padding:26px 0 30px;font-size:13px}
   </div>
 </section>
 
-<!-- 8. 하단 (잉크 다크) -->
 
 </div>
 
-<!-- 12-07 v7b: 「내 별」 화면(scr-star, 화록 체험·끝자리 표·14주성 엠블럼 표)은 사용자 결정(화록 뺌)으로 삭제. 이전 판: 배포_v7a index.html -->
 
 
 <footer class="dk" role="contentinfo">
@@ -1320,10 +1216,8 @@ footer{padding:26px 0 30px;font-size:13px}
         <dt>이용안내</dt>
         <dd><a href="guide.html">환불, AI 활용 고지, 개인정보 처리 안내</a></dd>
         <dt>사업자 정보</dt>
-        <!-- 12-08 v7f 요38: 값 4개는 사업자정보_채우기.js로 넣음. 전화·전자우편은 사용자가 만든 뒤 더함(그 전 연락처는 카카오톡 채널) -->
-        <dd>상호 언씬라인 · 대표자 이승현<br>사업자등록번호 207-58-01052<br>통신판매업 신고 면제(간이과세자)<br>사업장 주소 서울특별시 송파구 오금로11길 55, 214-60호(방이동, 현대주상복합빌딩)<br>전화 <a href="tel:07045717236">070-4571-7236</a> · 전자우편 <a href="mailto:contact@unseenline.kr">contact@unseenline.kr</a><br>문의 카카오톡 채널 '언씬라인'<!-- 12-08 사용자 확정 카2·카3, 20이 더함 --><br>호스팅 제공 Cloudflare, Inc.<!-- 12-08 요38 20: 전자상거래법 시행령 제11조의4 호스팅 제공자 상호 [20 요약] --><br>자세한 내용은 <a href="guide.html#s6">이용안내</a>에 있습니다.</dd>
+        <dd>상호 언씬라인 · 대표자 이승현<br>사업자등록번호 207-58-01052<br>통신판매업 신고 면제(간이과세자)<br>사업장 주소 서울특별시 송파구 오금로11길 55, 214-60호(방이동, 현대주상복합빌딩)<br>전화 <a href="tel:07045717236">070-4571-7236</a> · 전자우편 <a href="mailto:contact@unseenline.kr">contact@unseenline.kr</a><br>문의 카카오톡 채널 '언씬라인'<br>호스팅 제공 Cloudflare, Inc.<br>자세한 내용은 <a href="guide.html#s6">이용안내</a>에 있습니다.</dd>
         <dt>문의</dt>
-        <!-- 바꿀 위치: 카카오톡 채널 주소 (href) -->
         <dd><a href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의하기</a></dd>
         <dt>사주·자미두수 이야기</dt>
         <dd class="sns-l"><a href="https://blog.naver.com/unseenline" target="_blank" rel="noopener noreferrer">블로그</a><a href="https://www.instagram.com/unseenline.kr/" target="_blank" rel="noopener noreferrer">인스타그램</a><a href="https://www.threads.com/@unseenline.kr" target="_blank" rel="noopener noreferrer">스레드</a><a href="https://pf.kakao.com/_teYvX" target="_blank" rel="noopener noreferrer">카카오톡 채널</a></dd>
@@ -1336,8 +1230,6 @@ footer{padding:26px 0 30px;font-size:13px}
 </div>
 
 
-<!--@@TAIL@@-->
-<!-- v3 모바일 탭 바 (PC·스크립트 없음에서는 숨김) -->
 <nav class="tabbar" role="tablist" aria-label="화면">
   <a role="tab" id="tab-home" href="#home" aria-controls="scr-home" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>홈</a>
   <a role="tab" id="tab-sample" href="#sample" aria-controls="scr-sample" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>샘플</a>
@@ -1345,30 +1237,22 @@ footer{padding:26px 0 30px;font-size:13px}
   <a role="tab" id="tab-apply" href="#apply" aria-controls="scr-apply" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>신청·문의</a>
 </nav>
 
-<!-- v3 모바일 시작 화면 (첫 방문, 세션당 1회. 주소에 화면 표시(#)가 있으면 건너뜀) -->
 <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="sp-t" hidden>
   <button class="sp-skip" type="button" id="sp-skip">건너뛰기</button>
   <div class="sp-vis"><svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 284 122" aria-hidden="true" focusable="false"><rect x="44" y="44" width="256" height="113.13" fill="none" stroke="#3d3b36"/><line x1="108" y1="44" x2="108" y2="157.13" stroke="#3d3b36" stroke-width="1"/><line x1="172" y1="44" x2="172" y2="157.13" stroke="#3d3b36" stroke-width="1"/><line x1="236" y1="44" x2="236" y2="157.13" stroke="#3d3b36" stroke-width="1"/><line x1="44" y1="100.56" x2="300" y2="100.56" stroke="#8a877d" stroke-width="1"/><clipPath id="sp2t"><rect x="-9999" y="-9999" width="99999" height="10096.79"/></clipPath><clipPath id="sp2b"><rect x="-9999" y="103.34" width="99999" height="99999"/></clipPath><path clip-path="url(#sp2t)" fill="#f3f1ec" d="M87.60 72.28L87.60 108.06C87.60 114.55 83.07 119.31 75.96 119.31C68.93 119.31 64.32 114.55 64.32 108.06L64.32 72.28L52.60 72.28L52.60 109C52.60 121.42 61.90 129.63 75.96 129.63C90.02 129.63 99.40 121.42 99.40 109L99.40 72.28Z M163.59 72.28L151.95 72.28L151.95 108.22L151.41 108.22L126.72 72.28L116.41 72.28L116.41 128.84L128.13 128.84L128.13 92.91L128.59 92.91L153.44 128.84L163.59 128.84Z M183.45 128.84L224.55 128.84L224.55 119.16L195.17 119.16L195.17 72.28L183.45 72.28Z M291.59 72.28L279.95 72.28L279.95 108.22L279.41 108.22L254.72 72.28L244.41 72.28L244.41 128.84L256.13 128.84L256.13 92.91L256.59 92.91L281.44 128.84L291.59 128.84Z"/><path clip-path="url(#sp2b)" fill="#f3f1ec" d="M87.60 72.28L87.60 108.06C87.60 114.55 83.07 119.31 75.96 119.31C68.93 119.31 64.32 114.55 64.32 108.06L64.32 72.28L52.60 72.28L52.60 109C52.60 121.42 61.90 129.63 75.96 129.63C90.02 129.63 99.40 121.42 99.40 109L99.40 72.28Z M163.59 72.28L151.95 72.28L151.95 108.22L151.41 108.22L126.72 72.28L116.41 72.28L116.41 128.84L128.13 128.84L128.13 92.91L128.59 92.91L153.44 128.84L163.59 128.84Z M183.45 128.84L224.55 128.84L224.55 119.16L195.17 119.16L195.17 72.28L183.45 72.28Z M291.59 72.28L279.95 72.28L279.95 108.22L279.41 108.22L254.72 72.28L244.41 72.28L244.41 128.84L256.13 128.84L256.13 92.91L256.59 92.91L281.44 128.84L291.59 128.84Z"/><rect x="309" y="118.34" width="10.5" height="10.5" fill="#f36458"/><path fill="#f3f1ec" d="M57.82 172.02L55.76 172.02L55.76 176.51L52.78 176.51C52.40 174.45 50.62 173.06 48.43 173.06C45.91 173.06 44 174.80 44 177.27C44 179.74 45.91 181.50 48.43 181.50C50.57 181.50 52.30 180.17 52.74 178.20L55.76 178.20L55.76 184.30L57.82 184.30ZM58.25 186.77L48.88 186.77L48.88 183.06L46.82 183.06L46.82 188.44L58.25 188.44ZM48.43 174.86C49.81 174.86 50.85 175.79 50.87 177.27C50.85 178.76 49.81 179.72 48.43 179.72C47.02 179.72 45.97 178.76 45.97 177.27C45.97 175.79 47.02 174.86 48.43 174.86Z M74.83 172.00L72.77 172.00L72.77 184.27L74.83 184.27ZM75.18 186.77L65.35 186.77L65.35 183.06L63.27 183.06L63.27 188.44L75.18 188.44ZM64.83 174.90L64.83 173.15L62.88 173.15L62.88 174.90C62.86 176.81 62.30 179.07 60.34 180.26L61.49 181.74C62.67 181.02 63.41 179.86 63.84 178.53C64.23 179.90 64.94 181.14 66.16 181.91C67.35 181.16 68.05 179.94 68.45 178.57C68.87 179.90 69.62 181.03 70.82 181.74L71.95 180.26C69.99 179.11 69.39 176.94 69.41 174.90L69.41 173.15L67.46 173.15L67.46 174.90C67.46 176.37 67.20 178.14 66.16 179.46C65.07 178.13 64.81 176.32 64.83 174.90Z M90.52 172.00L88.47 172.00L88.47 188.79L90.52 188.79L90.52 180.17L93.09 180.17L93.09 178.44L90.52 178.44ZM85.77 173.47L78.05 173.47L78.05 175.14L83.71 175.14L83.71 178.14L78.08 178.14L78.08 184.84L79.46 184.84C82.50 184.84 84.80 184.73 87.38 184.27L87.19 182.60C84.85 183.01 82.78 183.12 80.13 183.14L80.13 179.80L85.77 179.80Z M108.15 172.02L106.07 172.02L106.07 184.14L108.15 184.14ZM108.62 186.77L99.13 186.77L99.13 182.91L97.06 182.91L97.06 188.44L108.62 188.44ZM99.00 173.12C96.44 173.12 94.48 174.88 94.48 177.31C94.48 179.80 96.44 181.52 99.00 181.52C101.55 181.52 103.51 179.80 103.51 177.31C103.51 174.88 101.55 173.12 99.00 173.12ZM99.00 174.92C100.40 174.92 101.49 175.86 101.49 177.31C101.49 178.79 100.40 179.72 99.00 179.72C97.58 179.72 96.48 178.79 96.50 177.31C96.48 175.86 97.58 174.92 99.00 174.92Z"/><path fill="#f3f1ec" d="M115.62 183.08C115.63 185.85 116.38 188.15 117.72 190.11L118.84 190.11C117.84 188.66 116.92 185.69 116.92 183.08C116.92 180.47 117.84 177.52 118.84 176.07L117.72 176.07C116.38 178.01 115.63 180.31 115.62 183.08Z M127.66 176.52L127.66 183.43C127.66 184.97 126.61 186.08 124.85 186.08C123.10 186.08 122.04 184.97 122.04 183.43L122.04 176.52L120.72 176.52L120.72 183.54C120.72 185.72 122.34 187.32 124.85 187.32C127.35 187.32 128.98 185.72 128.98 183.54L128.98 176.52Z M132.57 182.35C132.57 180.97 133.42 180.20 134.58 180.20C135.71 180.20 136.38 180.93 136.38 182.16L136.38 187.13L137.64 187.13L137.64 182.07C137.64 180.05 136.57 179.07 134.96 179.07C133.74 179.07 133.01 179.61 132.63 180.42L132.53 180.42L132.53 179.17L131.31 179.17L131.31 187.13L132.57 187.13Z M144.23 181.24L145.47 181.24C145.30 179.95 144.26 179.07 142.62 179.07C140.87 179.07 139.68 180.05 139.68 181.41C139.68 182.47 140.41 183.23 141.80 183.55L143.00 183.83C143.91 184.03 144.31 184.42 144.31 184.97C144.31 185.72 143.59 186.19 142.46 186.19C141.47 186.19 140.89 185.82 140.75 185.04L139.43 185.04C139.63 186.50 140.70 187.29 142.49 187.29C144.48 187.29 145.61 186.28 145.61 184.90C145.61 183.79 144.91 183.08 143.49 182.75L142.30 182.45C141.36 182.23 140.94 181.87 140.94 181.34C140.94 180.67 141.64 180.14 142.62 180.14C143.56 180.14 144.06 180.58 144.23 181.24Z M150.74 187.29C152.38 187.29 153.55 186.47 153.94 185.26L152.59 185.26C152.29 185.76 151.69 186.17 150.74 186.17C149.32 186.17 148.34 185.25 148.28 183.57L154.05 183.57L154.05 183.04C154.05 180.09 152.29 179.07 150.62 179.07C148.46 179.07 147.02 180.77 147.02 183.21C147.02 185.66 148.44 187.29 150.74 187.29ZM148.30 182.50C148.37 181.27 149.25 180.18 150.62 180.18C151.93 180.18 152.78 181.16 152.78 182.50Z M159.18 187.29C160.82 187.29 162.00 186.47 162.38 185.26L161.03 185.26C160.74 185.76 160.14 186.17 159.18 186.17C157.76 186.17 156.78 185.25 156.72 183.57L162.49 183.57L162.49 183.04C162.49 180.09 160.74 179.07 159.07 179.07C156.90 179.07 155.46 180.77 155.46 183.21C155.46 185.66 156.88 187.29 159.18 187.29ZM156.74 182.50C156.81 181.27 157.69 180.18 159.07 180.18C160.37 180.18 161.22 181.16 161.22 182.50Z M165.54 182.35C165.54 180.97 166.39 180.20 167.55 180.20C168.68 180.20 169.35 180.93 169.35 182.16L169.35 187.13L170.61 187.13L170.61 182.07C170.61 180.05 169.54 179.07 167.93 179.07C166.72 179.07 165.98 179.61 165.60 180.42L165.50 180.42L165.50 179.17L164.28 179.17L164.28 187.13L165.54 187.13Z  M176.86 187.13L184.04 187.13L184.04 185.95L178.18 185.95L178.18 176.52L176.86 176.52Z M185.78 187.13L187.04 187.13L187.04 179.17L185.78 179.17ZM186.41 177.85C186.90 177.85 187.31 177.49 187.31 177.02C187.31 176.55 186.90 176.18 186.41 176.18C185.93 176.18 185.53 176.55 185.53 177.02C185.53 177.49 185.93 177.85 186.41 177.85Z M190.46 182.35C190.46 180.97 191.31 180.20 192.47 180.20C193.60 180.20 194.27 180.93 194.27 182.16L194.27 187.13L195.53 187.13L195.53 182.07C195.53 180.05 194.46 179.07 192.85 179.07C191.63 179.07 190.90 179.61 190.52 180.42L190.42 180.42L190.42 179.17L189.20 179.17L189.20 187.13L190.46 187.13Z M201.04 187.29C202.68 187.29 203.85 186.47 204.23 185.26L202.89 185.26C202.59 185.76 201.99 186.17 201.04 186.17C199.62 186.17 198.64 185.25 198.58 183.57L204.35 183.57L204.35 183.04C204.35 180.09 202.59 179.07 200.92 179.07C198.75 179.07 197.32 180.77 197.32 183.21C197.32 185.66 198.74 187.29 201.04 187.29ZM198.59 182.50C198.67 181.27 199.55 180.18 200.92 180.18C202.23 180.18 203.08 181.16 203.08 182.50Z M208.91 183.08C208.90 180.31 208.15 178.01 206.80 176.07L205.69 176.07C206.68 177.52 207.61 180.47 207.61 183.08C207.61 185.69 206.68 188.66 205.69 190.11L206.80 190.11C208.15 188.15 208.90 185.85 208.91 183.08Z"/></svg></div>
-  <!-- 12-07 v7e: 차9 가 안 1 (히어로와 같게) -->
   <p class="eyebrow">보이지 않는 운명의 선을 읽습니다.</p>
   <p class="sp-t" id="sp-t"><span class="s-t">내 사주, 3분이면 한 장</span></p>
   <p class="sp-l">생년월일을 넣으면 태어난 날의 일주가 바로 나옵니다.</p>
   <p class="sp-l">사주명리와 자미두수를 근거와 해석으로 나눠 읽는 곳, 언씬라인입니다.</p>
   <p class="sp-l sp-trust">해석마다 근거를 적고, 보내기 전에 사람이 확인합니다.</p>
   <button class="btn btn-primary sp-go" type="button" id="sp-go">시작하기<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-  <!-- 12-07 v7e: 시작 화면 disc 뺌(차9 가) -->
 </div>
 
 <script>
-/* 감응형 동작. 이 스크립트가 없어도 모든 내용은 보인다. 입력값은 저장·전송하지 않는다 */
-/* ===== 설정: 아래 세 주소만 바꾸면 됩니다 (https:// 로 시작하는 전체 주소). 비워 두거나 # 로 시작하면 버튼의 href를 그대로 씁니다 ===== */
 const LINKS = {
-  /* 12-07 v7c: 옛 유료 접수 폼(paid)은 닫음(결정 나1). 예약 대기는 아래 WAITLIST_FORM_URL */
-  free: "https://forms.gle/2QW6NWZhCTcyH7Yf9",   /* 무료 기질카드 폼 주소 */
-  kakao: "https://pf.kakao.com/_teYvX/chat"  /* 카카오톡 채널 주소 */
+  free: "https://forms.gle/2QW6NWZhCTcyH7Yf9",
+  kakao: "https://pf.kakao.com/_teYvX/chat"
 };
-/* 예약 대기 신청 폼 주소(결정 나1·나2, 새 구글폼). 비워 두면 버튼은 비활성 + "예약 대기 접수는 곧 열립니다".
-   https:// 로 시작하는 주소를 넣으면 버튼이 켜지고 새 창으로 열린다. 폼을 열기 전에 이용안내 개정과 보관 기간(나3)을 먼저 정한다 */
 const WAITLIST_FORM_URL = "";
 (() => {
   const u = String(WAITLIST_FORM_URL || "").trim();
@@ -1396,7 +1280,6 @@ document.querySelectorAll("a[data-link]").forEach(a => {
     el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
   };
 
-  /* 2. 슬로건 글자 등장 */
   const st = $("#slogan .s-t");
   if (st && !RM) {
     const text = st.textContent; let i = 0;
@@ -1410,7 +1293,6 @@ document.querySelectorAll("a[data-link]").forEach(a => {
     });
   }
 
-  /* 1. 운명의 선 · 4. 상단바 · 현재 메뉴 */
   const top = $(".top"), links = $$('.menu a[href^="#"]'), targets = links.map(a => $(a.getAttribute("href")));
   const secs = $$("main section.sec"), fate = $(".fate"), fill = $(".fate-fill"), fh = $(".fate-h"), head = $(".fate-head");
   const dots = secs.map(() => { const t = d.createElement("i"); t.className = "fate-dot"; fate.append(t); return t; });
@@ -1439,7 +1321,6 @@ document.querySelectorAll("a[data-link]").forEach(a => {
   addEventListener("load", layout);
   layout();
 
-  /* 3. 스크롤 등장 (한 번만) */
   if (!RM && IO) {
     const rv = $$(".feats > .card, .prods > .card, .sample, .steps > li, .lead-time, .apply, .faq");
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -1452,7 +1333,6 @@ document.querySelectorAll("a[data-link]").forEach(a => {
     });
   }
 
-  /* 5. 차별점 카드 기울기 (최대 4도) */
   if (!RM) $$(".feats > .card").forEach(c => {
     const set = (x, y) => {
       const r = c.getBoundingClientRect();
@@ -1468,7 +1348,6 @@ document.querySelectorAll("a[data-link]").forEach(a => {
     });
   });
 
-  /* 6. 샘플 연결 하이라이트 */
   const sample = $(".sample"), hint = $("#link-hint");
   const chips = $$(".ev-line code.ev[data-cells]"), cells = $$(".pc td[data-k]"), lis = $$(".step li[data-li]");
   const keys = el => (el.dataset.cells || "").split(" ").filter(Boolean);
@@ -1501,14 +1380,9 @@ document.querySelectorAll("a[data-link]").forEach(a => {
     });
   });
 
-  /* 12-07 v7d1: 상품 카드 hover 자동 펼침 제거 - 「포함 Step 보기」를 눌렀을 때만 펼침 */
 })();
 </script>
 <script>
-/* ===== v3 모바일 앱 화면 (767px 이하) =====
-   탭·좌우 스와이프로 화면이 옆으로 넘어간다(transform만). 주소의 #으로 화면을 기억해 뒤로가기가 화면 이동이 된다.
-   이 스크립트가 끝까지 돌지 못하면 head의 안전장치가 app 클래스를 떼어 v1처럼 모든 섹션이 세로로 이어 보인다.
-   입력값·이동 기록은 저장하거나 보내지 않는다(시작 화면을 본 표시만 이 탭의 sessionStorage에 둔다). */
 (() => {
   const d = document, root = d.documentElement;
   const $ = (s, c = d) => c.querySelector(s), $$ = (s, c = d) => [...c.querySelectorAll(s)];
@@ -1516,9 +1390,9 @@ document.querySelectorAll("a[data-link]").forEach(a => {
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const deck = $("#deck"), track = $("#top"), scrs = $$(".scr:not([hidden])", track), tabs = $$(".tabbar a[role=tab]");
   const topBar = $(".top"), pFill = $(".prog i"), pDot = $(".prog b");
-  const KEYS = scrs.map(s => s.dataset.screen); /* home sample products apply (화면 순서) */
+  const KEYS = scrs.map(s => s.dataset.screen);
   const ROUTE = { "": "home", top: "home", home: "home", about: "home", products: "products", sample: "sample", star: "home", apply: "apply", process: "apply", faq: "apply", "신청": "apply" };
-  const SUB = { about: 1, faq: 1, "신청": 1 }; /* 화면 안의 특정 위치로 가는 주소. 12-07 v7b: 옛 #star 주소는 홈으로 */
+  const SUB = { about: 1, faq: 1, "신청": 1 };
   const HEAD = { home: "#slogan", products: "#h-products", sample: "#h-sample", apply: "#h-process" };
   let on = false, cur = 0, tk = false;
 
@@ -1528,7 +1402,6 @@ document.querySelectorAll("a[data-link]").forEach(a => {
     const el = k ? d.getElementById(k) : null, s = el && el.closest(".scr");
     return s ? s.dataset.screen : null;
   };
-  /* 세로로 이어지는 한 페이지. 탭 바 = 그 화면으로 이동 + 지금 보는 화면 표시 */
   const barH = () => topBar.getBoundingClientRect().bottom;
   const yOf = el => Math.max(0, el.getBoundingClientRect().top + scrollY - barH() - 8);
   const prog = () => {
@@ -1567,7 +1440,6 @@ document.querySelectorAll("a[data-link]").forEach(a => {
     show(key, Object.assign({}, o, { target: SUB[k] ? d.getElementById(k) : null }));
   };
 
-  /* 같은 페이지 링크(#…)를 화면 이동으로 */
   d.addEventListener("click", e => {
     if (!on || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const a = e.target.closest && e.target.closest('a[href^="#"]');
@@ -1583,7 +1455,6 @@ document.querySelectorAll("a[data-link]").forEach(a => {
   addEventListener("popstate", onNav);
   addEventListener("hashchange", onNav);
 
-  /* 탭 바 키보드: 좌우 화살표·Home·End */
   tabs.forEach((t, k) => t.addEventListener("keydown", e => {
     if (!on) return;
     const n = e.key === "ArrowRight" ? (k + 1) % tabs.length : e.key === "ArrowLeft" ? (k + tabs.length - 1) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
@@ -1593,7 +1464,6 @@ document.querySelectorAll("a[data-link]").forEach(a => {
     tabs[n].focus();
   }));
 
-  /* 좌우 스와이프: 가로 움직임이 분명할 때만. 가로 스크롤 요소·입력 칸·화면 가장자리(브라우저 뒤로가기 제스처)에서는 시작하지 않는다 */
   let sx = null, sy = 0, dx = 0, mode = 0, t1 = 0, W = 0;
   const hScroll = el => {
     for (; el && el !== deck; el = el.parentElement) {
@@ -1603,7 +1473,7 @@ document.querySelectorAll("a[data-link]").forEach(a => {
   };
   deck.addEventListener("touchstart", e => {
     sx = null;
-    return; /* 세로 이어보기: 좌우 화면 넘김 안 씀 */ if (e.touches.length !== 1) return;
+    return;  if (e.touches.length !== 1) return;
     const t = e.touches[0];
     if (t.clientX < 16 || t.clientX > innerWidth - 16 || e.target.closest("input,select,textarea") || hScroll(e.target)) return;
     sx = t.clientX; sy = t.clientY; dx = 0; mode = 0; W = deck.clientWidth; t1 = e.timeStamp;
@@ -1638,7 +1508,6 @@ document.querySelectorAll("a[data-link]").forEach(a => {
   deck.addEventListener("touchend", e => end(e, false));
   deck.addEventListener("touchcancel", e => end(e, true));
 
-  /* 시작 화면: 첫 방문(이 탭에서 처음)·주소에 # 없음일 때만. 건너뛰기·시작하기·Esc로 닫는다 */
   const sp = $("#splash"), SK = "unln-start-seen";
   const outside = [topBar, deck, $(".tabbar")];
   const closeSplash = () => {
@@ -1655,7 +1524,7 @@ document.querySelectorAll("a[data-link]").forEach(a => {
     sp.hidden = false;
     outside.forEach(el => { if (el) el.inert = true; });
     const st = $(".s-t", sp);
-    if (st && !RM) { /* 슬로건 글자 등장 (홈과 같은 방식) */
+    if (st && !RM) {
       const text = st.textContent; let n = 0;
       st.textContent = "";
       const sr = d.createElement("span"); sr.className = "sr"; sr.textContent = text; st.append(sr);
@@ -1674,7 +1543,6 @@ document.querySelectorAll("a[data-link]").forEach(a => {
     sp.addEventListener("keydown", e => { if (e.key === "Escape") closeSplash(); });
   }
 
-  /* 켜기·끄기 (화면 폭이 768px을 넘나들 때) */
   const enable = () => {
     on = true;
     root.classList.add("app");
@@ -1692,17 +1560,17 @@ document.querySelectorAll("a[data-link]").forEach(a => {
     if (sp && !sp.hidden) { sp.hidden = true; outside.forEach(el => { if (el) el.inert = false; }); }
     track.style.removeProperty("--i");
     const k = KEYS[cur], el = k === "home" ? null : d.getElementById(k === "apply" ? "process" : k);
-    root.style.scrollBehavior = "auto"; /* 보던 화면의 섹션으로 바로 이동 */
+    root.style.scrollBehavior = "auto";
     if (el) el.scrollIntoView(); else scrollTo(0, 0);
     root.style.scrollBehavior = "";
   };
-  const sync = () => { if (mq.matches && !on) enable(); else if (!mq.matches && on) disable(); }; /* 이벤트 순서와 무관하게 지금 폭 기준으로 맞춘다 */
+  const sync = () => { if (mq.matches && !on) enable(); else if (!mq.matches && on) disable(); };
   if (mq.addEventListener) mq.addEventListener("change", sync); else mq.addListener(sync);
   addEventListener("resize", sync);
   if (mq.matches) { enable(); openSplash(); }
   else {
     root.classList.remove("app");
-    const k = keyOf(location.hash); /* PC에서 모바일 주소(#home·#apply)로 열었을 때 */
+    const k = keyOf(location.hash);
     if (k === "apply") { const el = d.getElementById("process"); if (el) el.scrollIntoView(); }
   }
   window.__unlnApp = true;
@@ -1710,7 +1578,6 @@ document.querySelectorAll("a[data-link]").forEach(a => {
 </script>
 <script src="intro/unln-intro.js" defer></script>
 <script>
-/* 홈 한 달 일주표: 일주 = 60갑자[(JDN+49) mod 60] (JDN은 정오 기준 정수, 2000-01-01 = 戊午로 검증), 오늘은 서울 날짜 */
 (function(){try{
 var S='甲乙丙丁戊己庚辛壬癸',B='子丑寅卯辰巳午未申酉戌亥',SK='갑을병정무기경신임계',BK='자축인묘진사오미신유술해';
 function jdn(y,m,d){var a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045}
@@ -1733,7 +1600,6 @@ var ht=document.getElementById('hk-today');if(ht){var q=((jdn(ty,tm,td)+49)%60+6
 <div class="sheet-bg" id="sheet-bg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" aria-hidden="true"><header><h3 id="sheet-t"></h3><button class="x" type="button" id="sheet-x" aria-label="닫기">×</button></header><div class="sb" id="sheet-b"></div></div>
 <script>
-/* 12-05: 예시 카드 슬라이드 탭, 포함 Step 시트(페이지가 길어지지 않게), FAQ 하나만 펼침 */
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
   var hc=$('#hc'),tabs=$$('.hc-tabs button');
@@ -1752,8 +1618,6 @@ var ht=document.getElementById('hk-today');if(ht){var q=((jdn(ty,tm,td)+49)%60+6
 })();
 </script>
 <script>
-/* 12-06 v7 후보: 내 일주 찾기. 아래 @@CALC 블록과 맛보기 데이터는 시안_v2 내일주찾기.html에서 그대로 옮김(검증: 시안_v2 _빌드 verify_b.js 표본).
-   입력값은 저장(localStorage·쿠키)·전송(fetch·form 전송)·주소(URL) 어디에도 넣지 않는다. (12-07 v7e: 저장 이미지는 없앰, 문장 복사만) */
 var JF_ILJU=[
   {"no":1,"ko":"갑자","hz":"甲子","el":"木","type":["배운 것을 곧장 펼쳐 보는","물가의 큰 나무 같은 사람"],"kw":["흡수력","자신감","첫걸음"]},
   {"no":2,"ko":"을축","hz":"乙丑","el":"木","type":["말없이 계획을 세워 버티는","언 땅의 풀 같은 사람"],"kw":["인내","신념","신중함"]},
@@ -1816,26 +1680,21 @@ var JF_ILJU=[
   {"no":59,"ko":"임술","hz":"壬戌","el":"水","type":["누구의 고삐도 받지 않는","산을 가르는 강 같은 사람"],"kw":["자유","카리스마","판단력"]},
   {"no":60,"ko":"계해","hz":"癸亥","el":"水","type":["부드럽게 스미되 속이 깊은","겨울 밤비 같은 사람"],"kw":["지혜","독립심","변화"]}
 ];
-// @@CALC-START 일진 계산: 양력 날짜 → 율리우스일(JDN, 그레고리력) → 60갑자 번호(0 = 甲子)
-// 12-07 v7b: 시계 시각 「23시 이후」 체크칸과 서머타임 날짜 표(DST)·inDst를 없앴다. 시각을 넣으면 /myeong 번들(UNLN_MYEONG.calcSaju)로 일주를 낸다.
-// 번들 설정 = 엔진 config/app_settings.json(app-match-2026-12-02-v2): 서머타임·1954~1961 UTC+8:30은 IANA Asia/Seoul로 반영, saju_time_mode true_solar, 경도 126.98(서울), zi_hour_rule unified_zi(보정 시각 23:00 이후 = 다음 날 일주)
 function jdnOf(y, m, d) {
   var a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
   return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
 }
-function iljuIndex(y, m, d) { /* 날짜만(시각 모름) */
+function iljuIndex(y, m, d) {
   return ((jdnOf(y, m, d) + 49) % 60 + 60) % 60;
 }
-var JF_LON = 126.98; /* 엔진 time.default_longitude(서울) */
+var JF_LON = 126.98;
 function jfP2(n) { return (n < 10 ? '0' : '') + n; }
-/* 태어난 시각 글자 → [시, 분]. 23:10 · 2310 · 23시 10분 · 23 모두 받는다. 틀리면 null */
 function jfTime(s) {
   var v = String(s || '').replace(/\s/g, '').replace(/분$/, ''), k = /^(\d{1,2})(?:[:.시](\d{1,2})?|(\d{2}))?$/.exec(v);
   if (!k) return null;
   var h = +k[1], mi = k[2] != null ? +k[2] : k[3] != null ? +k[3] : 0;
   return h <= 23 && mi <= 59 ? [h, mi] : null;
 }
-/* 번들과 같은 계산: M = window.UNLN_MYEONG. 돌려주는 값 = 일주 번호(0 = 甲子), 진태양시(HH:MM), 서머타임 분, 날짜만으로 낸 일주와의 차(1 = 다음 날, -1 = 전날) */
 function iljuByTime(M, y, m, d, h, mi) {
   var R = M.calcSaju({ date: y + '-' + jfP2(m) + '-' + jfP2(d), time: jfP2(h) + ':' + jfP2(mi), gender: 'M', calendar: 'solar', leap: false, lon: JF_LON });
   var hz = R.saju.pillars.day, i = -1;
@@ -1844,7 +1703,6 @@ function iljuByTime(M, y, m, d, h, mi) {
   var df = (i - iljuIndex(y, m, d) + 60) % 60;
   return { idx: i, ts: String(R.birth.trueSolar).slice(11, 16), dst: R.birth.dst || 0, shift: df === 1 ? 1 : df === 59 ? -1 : 0 };
 }
-// @@CALC-END
 (function(){
   var d=document,box=d.getElementById('jf');if(!box)return;box.hidden=false;
   var f=d.getElementById('jf-f'),err=d.getElementById('jf-err'),out=d.getElementById('jf-out'),cur=null,seq=0;
@@ -1853,7 +1711,6 @@ function iljuByTime(M, y, m, d, h, mi) {
   function $(id){return d.getElementById(id);}
   function num(id){var v=$(id).value.replace(/\s/g,'');return /^\d+$/.test(v)?parseInt(v,10):NaN;}
   function fail(msg){err.textContent=msg;err.hidden=false;out.hidden=true;cur=null;}
-  /* 계산 번들(약 1.2MB)은 시각을 넣었을 때만 한 번 불러온다. /myeong과 같은 파일이라 캐시를 같이 쓴다. 외부 호출 없음 */
   var bundleP=null;
   function loadBundle(){
     if(window.UNLN_MYEONG)return Promise.resolve(window.UNLN_MYEONG);
@@ -1885,9 +1742,6 @@ function iljuByTime(M, y, m, d, h, mi) {
     out.hidden=false;
     jfCard();
   }
-  /* 12-08 v7f: 요24 공유 카드. 넘기는 값은 일주 번호 하나. card/share.js는 같은 사이트 파일, 외부 호출 없음.
-     12-08 v7f-2: 기본은 접힘. 「공유 카드 보기」를 눌렀을 때만 share.js를 (처음 한 번) 불러와 펼치고, 다시 누르면 접는다.
-     접힌 채 새 결과가 나오면 다음에 펼칠 때 새 번호로 그리고, 펼친 채면 바로 새 번호로 다시 그린다. 전: 결과가 나올 때마다 늘 펼쳐 그림 */
   var cardP=null,cardV=null,cardOpen=false,cardBtn=$('jf-card-open');
   function cardSet(on){cardOpen=on;cardBtn.setAttribute('aria-expanded',on?'true':'false');}
   function jfCard(){
@@ -1937,9 +1791,8 @@ function iljuByTime(M, y, m, d, h, mi) {
       clearTimeout(wt);if(my!==seq)return;$('jf-wait').hidden=true;go.disabled=false;fallback();
     });
   });
-  /* 12-07 v7e: 문장 복사·공유(차8 가). 문장에는 일주 이름과 주소만 넣는다. 생년월일·시각은 넣지 않는다. 휴대폰에서 navigator.share가 있으면 공유창, 아니면 클립보드. 아무 곳에도 저장하지 않는다 */
   var HOME_URL='https://unseenline.kr';
-  var CARD_URL='https://unseenline.kr/card/?il='; /* 12-08 v7f: 카드 보기 주소. 뒤에 일주 번호(1~60)만 붙인다. 해시(#)는 홈 라우터가 써서 쓰지 않음 */
+  var CARD_URL='https://unseenline.kr/card/?il=';
   function copyOld(t){
     return new Promise(function(ok,no){
       try{var ta=d.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';d.body.appendChild(ta);ta.select();var r=d.execCommand('copy');ta.remove();r?ok():no();}catch(x){no();}
@@ -1957,10 +1810,9 @@ function iljuByTime(M, y, m, d, h, mi) {
   }
   $('jf-copy').addEventListener('click',function(){
     var r=cur;if(!r)return;
-    shareOrCopy('나의 일주는 '+r.ko+'일주('+r.hz+')입니다.\n'+CARD_URL+r.no,$('jf-cp')); /* 12-08 v7f: 홈 주소 → 카드 보기 주소(일주 번호만). 전: …입니다.\n'+HOME_URL */
+    shareOrCopy('나의 일주는 '+r.ko+'일주('+r.hz+')입니다.\n'+CARD_URL+r.no,$('jf-cp'));
   });
 
-  /* 12-07 v7e: 가까운 사람 일주 같이 보기(아5 가). 계산은 위 일주 계산 함수와 번들을 그대로 쓴다. 저장 없음 */
   var GEN={'木':'火','火':'土','土':'金','金':'水','水':'木'},CTL={'木':'土','土':'水','水':'火','火':'金','金':'木'};
   function jong(c,a,b){return '木金'.indexOf(c)>=0?a:b;}
   function relLine(a,b){
