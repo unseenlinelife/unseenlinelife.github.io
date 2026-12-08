@@ -4,8 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>일주 카드 · 언씬라인</title>
-<!-- 12-08 v7f: 요24 카드 보기 주소 페이지(/card/?il=1~60). 주소에는 일주 번호만 있다. 생년월일·시각·이름을 받지 않는다. 검색 노출 막음 -->
 <meta name="robots" content="noindex">
+<meta name="description" content="언씬라인 일주 카드. 생일로 내 일주를 찾아 카드로 볼 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="언씬라인">
+<meta property="og:title" content="일주 카드 · 언씬라인">
+<meta property="og:description" content="언씬라인 일주 카드. 생일로 내 일주를 찾아 카드로 볼 수 있습니다.">
+<meta property="og:url" content="https://unseenline.kr/card/">
+<meta property="og:image" content="https://unseenline.kr/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="언씬라인 워드마크">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1c1b19">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="언씬라인">
@@ -13,7 +24,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="../nav.css">
 <style>
-/* 홈 index.html :root 토큰 중 이 페이지가 쓰는 것만 같은 값으로 옮김 */
 :root{
   --red:#d01f2c;--red-dk:#f36458;--ink:#211922;--body:#33332e;--muted:#62625b;--cream:#fbfaf7;
   --d-bg:#1c1b19;--d-card:#2a2925;--d-raised:#33322d;--d-text:#f3f1ec;--d-body:#e4e1d9;--d-sub:#c9c6be;--d-line:#46443e;--d-waist:#8a877d;
@@ -35,14 +45,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red-dk);outline-off
 .cd-bad[hidden],.cd [hidden]{display:none !important}
 .cd-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:12px 0 0;padding:0 16px;border-radius:var(--r-m);background:var(--red);color:#fff;font-size:14px;font-weight:800;text-decoration:none}
 .cd-go:hover{background:#a3141e}
-/* 카드 보기 묶음(홈 #jf-card와 같은 규칙). 움직임 없음 */
 .sc-tg{display:grid;gap:8px;margin:0 0 10px}
-.sc-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1.5px solid var(--d-waist);border-radius:var(--r-m);overflow:hidden}
 .sc-seg[hidden]{display:none}
-.sc-seg button{min-height:44px;margin:0;padding:0 8px;border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:700;color:var(--d-body);cursor:pointer}
-.sc-seg button+button{border-left:1.5px solid var(--d-waist)}
-.sc-seg button[aria-pressed="true"]{background:var(--d-text);color:var(--ink)}
+.sc-seg button{margin:0;border:0;background:transparent;font-family:inherit;cursor:pointer}
 .sc-seg button:focus-visible{outline:2px solid var(--red-dk);outline-offset:-4px;border-radius:var(--r-s)}
+.sc-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid #4a4842}
+.sc-tabs button{height:44px;margin-bottom:-1px;padding:0 8px;border-bottom:2px solid transparent;font-size:15px;font-weight:500;color:#c9c6be}
+.sc-tabs button[aria-pressed="true"]{font-weight:800;color:#f3f1ec;border-bottom-color:#f36458}
+.sc-dots{display:flex;justify-content:center;gap:8px}
+.sc-dots button{display:flex;align-items:center;justify-content:center;gap:7px;width:96px;height:44px;padding:0;font-size:13px;font-weight:500;color:#c9c6be}
+.sc-dots i{display:block;flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #c9c6be}
+.sc-dots button[data-v="black"] i{background:#0f0e0d}
+.sc-dots button[data-v="white"] i{background:#fbfaf7}
+.sc-dots button[aria-pressed="true"]{font-weight:800;color:#f3f1ec}
+.sc-dots button[aria-pressed="true"] i{outline:2px solid #f36458;outline-offset:2px}
 .sc-cv{border:1px solid var(--d-line);border-radius:var(--r-s);overflow:hidden;background:var(--d-card)}
 .sc-cv canvas{display:block;width:100%;height:auto}
 .sc-what{margin:8px 0 0;font-size:12.5px;color:var(--d-sub)}
