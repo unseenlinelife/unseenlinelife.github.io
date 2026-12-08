@@ -1,6 +1,6 @@
 /* 언씬라인 공통 내비 주입(만세력·내 명식). 홈과 같은 상단바·탭 바. 스크립트가 body 맨 앞에서 실행되도록 불러온다 */
 (function () {
-  var P = location.pathname, cal = /\/calendar\//.test(P), my = /\/myeong\//.test(P), R = (cal || my) ? '../' : '';
+  var P = location.pathname, cal = /\/calendar\//.test(P), my = /\/myeong\//.test(P), cd = /\/card\//.test(P), R = (cal || my || cd) ? '../' : ''; /* 12-08 v7f: 카드 보기 주소(/card/)도 한 단계 아래 폴더 */
   var T = [['홈', R + 'index.html#home', 'i-home', 'home'], ['샘플', R + 'index.html#sample', 'i-doc', 'sample'], ['상품', R + 'index.html#products', 'i-tag', 'products'], ['신청·문의', R + 'index.html#apply', 'i-edit', 'apply']];
   var M = T.concat([['사주 명식', R + 'myeong/index.html?v=saju', 'i-doc', 'saju'], ['자미 명반', R + 'myeong/index.html?v=ziwei', 'i-doc', 'ziwei'], ['만세력', R + 'calendar/index.html', 'i-cal', 'cal']]); /* 12-05: 하단 탭에서 내 별·만세력 뺌(일단). 12-07 v7e-2: PC 상단 메뉴에 「사주 명식」「자미 명반」을 만세력 앞에 추가(하단 탭 T는 4개 그대로) */
   var on = cal ? 'cal' : my ? (/[?&]v=ziwei(&|$)/.test(location.search) ? 'ziwei' : 'saju') : ''; /* 12-07 v7e-2: /myeong/에서 v=ziwei면 자미 명반, 그 밖은 사주 명식 강조 */
