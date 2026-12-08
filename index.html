@@ -769,10 +769,10 @@ footer{padding:26px 0 30px;font-size:13px}
       <div class="jf" id="jf" hidden>
         <div class="jf-hd"><h2 class="jf-h" id="jf-h">내 일주 찾기</h2><span class="jf-badge">무료 · 가입 없이 바로</span><span class="jf-s">계산은 이 브라우저 안에서만 합니다.</span></div>
         <form class="jf-f" id="jf-f" novalidate aria-labelledby="jf-h">
-          <label class="jf-n">년(양력)<input type="text" class="jf-y" id="jf-y" inputmode="numeric" maxlength="4" placeholder="1990" autocomplete="off"></label>
-          <label class="jf-n">월<input type="text" class="jf-md" id="jf-m" inputmode="numeric" maxlength="2" placeholder="7" autocomplete="off"></label>
-          <label class="jf-n">일<input type="text" class="jf-md" id="jf-d" inputmode="numeric" maxlength="2" placeholder="23" autocomplete="off"></label>
-          <label class="jf-n">태어난 시각(선택)<input type="text" class="jf-tm" id="jf-t" inputmode="numeric" maxlength="8" placeholder="23:10" autocomplete="off" aria-describedby="jf-help"></label>
+          <label class="jf-n">년(양력)<input type="text" class="jf-y" id="jf-y" inputmode="numeric" maxlength="4" placeholder="년" autocomplete="off"></label>
+          <label class="jf-n">월<input type="text" class="jf-md" id="jf-m" inputmode="numeric" maxlength="2" placeholder="월" autocomplete="off"></label>
+          <label class="jf-n">일<input type="text" class="jf-md" id="jf-d" inputmode="numeric" maxlength="2" placeholder="일" autocomplete="off"></label>
+          <label class="jf-n">태어난 시각(선택)<input type="text" class="jf-tm" id="jf-t" inputmode="numeric" maxlength="8" placeholder="시:분" autocomplete="off" aria-describedby="jf-help"></label>
           <label class="jf-chk"><input type="checkbox" id="jf-unk">시각 모름</label>
           <button type="submit" class="btn btn-primary" id="jf-go">찾기<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </form>
@@ -805,10 +805,10 @@ footer{padding:26px 0 30px;font-size:13px}
             <div class="jf-pb" id="jf2" hidden>
               <p class="jf-help">가까운 사람의 생년월일(양력)을 넣어 보세요. 이 기기 안에서만 계산하고 저장하거나 보내지 않습니다.</p>
               <form class="jf-f" id="jf2-f" novalidate aria-label="가까운 사람 일주 찾기">
-                <label class="jf-n">년<input type="text" class="jf-y" id="jf2-y" inputmode="numeric" maxlength="4" placeholder="1990" autocomplete="off"></label>
-                <label class="jf-n">월<input type="text" class="jf-md" id="jf2-m" inputmode="numeric" maxlength="2" placeholder="7" autocomplete="off"></label>
-                <label class="jf-n">일<input type="text" class="jf-md" id="jf2-d" inputmode="numeric" maxlength="2" placeholder="23" autocomplete="off"></label>
-                <label class="jf-n">태어난 시각(선택)<input type="text" class="jf-tm" id="jf2-t" inputmode="numeric" maxlength="8" placeholder="23:10" autocomplete="off"></label>
+                <label class="jf-n">년<input type="text" class="jf-y" id="jf2-y" inputmode="numeric" maxlength="4" placeholder="년" autocomplete="off"></label>
+                <label class="jf-n">월<input type="text" class="jf-md" id="jf2-m" inputmode="numeric" maxlength="2" placeholder="월" autocomplete="off"></label>
+                <label class="jf-n">일<input type="text" class="jf-md" id="jf2-d" inputmode="numeric" maxlength="2" placeholder="일" autocomplete="off"></label>
+                <label class="jf-n">태어난 시각(선택)<input type="text" class="jf-tm" id="jf2-t" inputmode="numeric" maxlength="8" placeholder="시:분" autocomplete="off"></label>
                 <label class="jf-chk"><input type="checkbox" id="jf2-unk">시각 모름</label>
                 <button type="submit" class="btn btn-primary" id="jf2-go">같이 보기</button>
                 <button type="button" class="btn btn-line" id="jf2-clr">지우기</button>
@@ -1709,6 +1709,17 @@ function iljuByTime(M, y, m, d, h, mi) {
   var EL={'木':'var(--wood-d)','火':'var(--fire-d)','土':'var(--earth-d)','金':'var(--metal-d)','水':'var(--water-d)'};
   var ELC={'木':'#7fb08a','火':'#e08a52','土':'#c9ad62','金':'#b3b0a8','水':'#8fa9c6'};
   function $(id){return d.getElementById(id);}
+  function jfTodayHint(){
+    var today=new Date();
+    ['jf','jf2'].forEach(function(prefix){
+      $(prefix+'-y').placeholder=String(today.getFullYear());
+      $(prefix+'-m').placeholder=String(today.getMonth()+1);
+      $(prefix+'-d').placeholder=String(today.getDate());
+    });
+  }
+  jfTodayHint();
+  window.addEventListener('pageshow',jfTodayHint);
+  d.addEventListener('visibilitychange',function(){if(!d.hidden)jfTodayHint();});
   function num(id){var v=$(id).value.replace(/\s/g,'');return /^\d+$/.test(v)?parseInt(v,10):NaN;}
   function fail(msg){err.textContent=msg;err.hidden=false;out.hidden=true;cur=null;}
   var bundleP=null;
