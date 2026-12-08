@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>내 사주팔자 명식 보기 · 언씬라인</title><!-- 12-07 v7e-2: 기본 보기(?v=saju) 제목. ?v=ziwei면 아래 스크립트가 「내 자미두수 명반 보기」로 바꿈 -->
+<title>내 사주팔자 명식 보기 · 언씬라인</title>
 <meta name="description" content="생년월일시를 넣으면 사주 명식이 바로 뜹니다. 계산은 이 기기 안에서만 하며 입력값은 기기 밖으로 나가지 않습니다.">
 <meta name="robots" content="index,follow">
-<!-- 12-07 v7c: 파비콘·글꼴 링크를 홈(index.html)과 같은 값으로 넣음(브랜드 대조 S급) -->
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fbfaf7%22%2F%3E%3Csvg%20x%3D%221%22%20y%3D%2224.41%22%20width%3D%2262%22%20height%3D%2215.18%22%20viewBox%3D%2242%2042%20250.57%2061.34%22%3E%3CclipPath%20id%3D%22fv7t%22%3E%3Crect%20x%3D%22-9999%22%20y%3D%22-9999%22%20width%3D%2299999%22%20height%3D%2210068.51%22%2F%3E%3C%2FclipPath%3E%3CclipPath%20id%3D%22fv7b%22%3E%3Crect%20x%3D%22-9999%22%20y%3D%2275.06%22%20width%3D%2299999%22%20height%3D%2299999%22%2F%3E%3C%2FclipPath%3E%3Cpath%20clip-path%3D%22url(%23fv7t)%22%20fill%3D%22%23211922%22%20d%3D%22M83.77%2044L83.77%2079.78C83.77%2086.27%2079.23%2091.03%2072.13%2091.03C65.09%2091.03%2060.48%2086.27%2060.48%2079.78L60.48%2044L48.77%2044L48.77%2080.72C48.77%2093.14%2058.06%20101.34%2072.13%20101.34C86.19%20101.34%2095.56%2093.14%2095.56%2080.72L95.56%2044Z%20M157.08%2044L145.44%2044L145.44%2079.94L144.89%2079.94L120.21%2044L109.89%2044L109.89%20100.56L121.61%20100.56L121.61%2064.63L122.08%2064.63L146.93%20100.56L157.08%20100.56Z%20M171.41%20100.56L212.51%20100.56L212.51%2090.88L183.13%2090.88L183.13%2044L171.41%2044Z%20M272.07%2044L260.43%2044L260.43%2079.94L259.88%2079.94L235.20%2044L224.88%2044L224.88%20100.56L236.60%20100.56L236.60%2064.63L237.07%2064.63L261.92%20100.56L272.07%20100.56Z%22%2F%3E%3Cpath%20clip-path%3D%22url(%23fv7b)%22%20fill%3D%22%23211922%22%20d%3D%22M83.77%2044L83.77%2079.78C83.77%2086.27%2079.23%2091.03%2072.13%2091.03C65.09%2091.03%2060.48%2086.27%2060.48%2079.78L60.48%2044L48.77%2044L48.77%2080.72C48.77%2093.14%2058.06%20101.34%2072.13%20101.34C86.19%20101.34%2095.56%2093.14%2095.56%2080.72L95.56%2044Z%20M157.08%2044L145.44%2044L145.44%2079.94L144.89%2079.94L120.21%2044L109.89%2044L109.89%20100.56L121.61%20100.56L121.61%2064.63L122.08%2064.63L146.93%20100.56L157.08%20100.56Z%20M171.41%20100.56L212.51%20100.56L212.51%2090.88L183.13%2090.88L183.13%2044L171.41%2044Z%20M272.07%2044L260.43%2044L260.43%2079.94L259.88%2079.94L235.20%2044L224.88%2044L224.88%20100.56L236.60%20100.56L236.60%2064.63L237.07%2064.63L261.92%20100.56L272.07%20100.56Z%22%2F%3E%3Crect%20x%3D%22280.07%22%20y%3D%2290.06%22%20width%3D%2210.5%22%20height%3D%2210.5%22%20fill%3D%22%23d01f2c%22%2F%3E%3C%2Fsvg%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -15,7 +14,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&text=%E6%9C%A8%E4%B9%99%E5%B7%B3%E4%B8%99%E6%88%8A%E4%BA%A5%E8%BE%9B%E5%B7%B1%E5%8D%AF%E7%81%AB%E5%9C%9F%E9%87%91%E6%B0%B4%E5%8D%88%E9%A3%9F%E5%82%B7%E5%AD%90%E8%BE%B0%E6%88%8C%E4%B8%91%E6%9C%AA%E5%8C%96%E7%A5%BF%E5%BA%9A%E5%A3%AC%E7%99%B8%E7%94%B2%E4%B8%81%E5%A4%AA%E9%99%BD%E5%B7%A8%E9%96%80%E5%A4%A9%E6%A2%81%E7%A0%B4%E8%BB%8D%E5%BB%89%E8%B2%9E%E6%A9%9F%E5%90%8C%E9%99%B0%E8%B2%AA%E7%8B%BC%E6%AD%A6%E6%9B%B2%E5%AF%85%E7%94%B3%E9%85%89&display=swap">
 <link rel="stylesheet" href="../nav.css">
 <style>
-/* 언씬라인 명식 페이지. 색은 홈·무료 기질카드와 같은 토큰(오행 띠색 = 카드 확정본). 입력값 전송 없음 */
 :root{
   --red:#d01f2c;--red-press:#a3141e;--ink:#211922;--body:#33332e;--muted:#5c5c55;
   --cream:#fbfaf7;--sand:#efeee9;--soft:#f6f5f1;--l-line:#dcd9d0;--chip:#f1eee6;
@@ -54,7 +52,6 @@ input[type=number],select,input[type=time]{height:44px;min-width:0;padding:0 10p
 .btn.g{background:#fff;color:var(--ink);border:1px solid var(--l-line)}
 .err{color:var(--red-press);font-weight:700;min-height:1.2em}
 [hidden]{display:none!important}
-/* 명식표 (홈 샘플과 같은 구조·색) */
 table.pc{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-size:12.5px}
 .pc th,.pc td{padding:3px 2px;text-align:center;vertical-align:middle;border-radius:var(--r-s)}
 .pc thead th{font-weight:700;color:var(--muted);padding-bottom:2px}
@@ -81,7 +78,6 @@ table.pc{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fix
 .dw div{flex:0 0 74px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--l-line);border-radius:var(--r-s);padding:6px 2px;text-align:center;font-size:12px;line-height:1.4}
 .dw b{display:block;font:600 20px/1.2 var(--font-hanja);color:var(--ink)}
 .dw .now{background:#fff;box-shadow:inset 0 0 0 2px var(--red)}
-/* 12-07 v7e(사용자 지시): 지장간·대운·세운 한자에 오행 색 칩 */
 .ec{display:inline-block;min-width:1.2em;padding:0 .1em;border-radius:5px;color:#1c1b19;line-height:1.25;text-align:center}
 .ec.wood{background:var(--wood-d)}.ec.fire{background:var(--fire-d)}.ec.earth{background:var(--earth-d)}.ec.metal{background:var(--metal-d)}.ec.water{background:var(--water-d)}
 .dw b .ec+.ec{margin-left:2px}.pc td.hs .ec{margin-right:1px}
@@ -104,11 +100,10 @@ table.pc{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fix
 .zc{grid-column:2/4;grid-row:2/4;background:#fff;box-shadow:inset 0 0 0 1px var(--l-line);border-radius:var(--r-s);padding:8px;font-size:12px;line-height:1.5;color:var(--ink);display:block;align-self:stretch}
 .zc .no{color:var(--muted)}
 .foot{margin:18px 0 32px;font-size:12.5px;color:var(--muted)}
-/* 12-07 v7e-2(사용자 지시): 보기 전환 「사주팔자 명식」|「자미두수 명반」. 같은 폭 두 칸, 기존 토큰, 애니메이션 없음 */
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:8px 0 10px;padding:3px;background:#fff;border:1px solid var(--l-line);border-radius:var(--r-pill)}
-.seg button{min-height:44px;padding:0 8px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);font:700 14px/1.2 var(--font-sans);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.seg button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;max-width:360px;margin:8px 0 12px;border-bottom:1px solid #dcd9d0}
+.seg button{height:44px;margin:0 0 -1px;padding:0 8px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#62625b;font:500 15px/1.2 var(--font-sans);cursor:pointer}
+.seg button[aria-pressed=true]{color:#211922;font-weight:800;border-bottom-color:#d01f2c}
+.seg button:focus-visible{outline:2px solid var(--red);outline-offset:-2px;border-radius:var(--r-s)}
 main[data-v=saju] #zw,main[data-v=saju] #zu{display:none!important}
 main[data-v=ziwei] .sj{display:none!important}
 .zu{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--red-press)}
@@ -116,9 +111,9 @@ main[data-v=ziwei] .sj{display:none!important}
 </head>
 <body>
 <script src="../nav.js"></script>
-<main class="wrap" data-v="saju"><!-- 12-07 v7e-2: data-v = saju(기본) | ziwei. 주소 ?v=ziwei면 명반 보기 -->
+<main class="wrap" data-v="saju">
   <h1 id="h1">내 사주팔자 명식 보기</h1>
-  <div class="seg" role="group" aria-label="보기 고르기"><button type="button" id="vS" aria-pressed="true">사주팔자 명식</button><button type="button" id="vZ" aria-pressed="false">자미두수 명반</button></div><!-- 12-07 v7e-2: 보기 전환(새로고침 없음, 주소 v만 바꿈) -->
+  <div class="seg" role="group" aria-label="보기 고르기"><button type="button" id="vS" aria-pressed="true">사주팔자 명식</button><button type="button" id="vZ" aria-pressed="false">자미두수 명반</button></div>
   <p class="sub" id="sub">생년월일시를 넣으면 사주 여덟 글자와 십성·지장간·12운성·12신살·길신, 오행 분포, 대운·세운이 바로 뜹니다.</p>
   <p class="priv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:1px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>입력값은 기기 밖으로 나가지 않습니다.</b> 계산은 이 화면 안에서만 하고 서버로 보내지 않습니다. 아래 「이 기기에 저장」을 체크했을 때만 이 기기의 브라우저에 남깁니다.</span></p>
 
@@ -132,7 +127,7 @@ main[data-v=ziwei] .sj{display:none!important}
     <fieldset><legend>태어난 시각</legend>
       <div class="row"><input type="time" id="t" aria-label="태어난 시각"><label><input type="checkbox" id="tu">시각을 몰라요</label></div>
       <p class="hint">주민등록(호적)에 적힌 시각이 아니라 실제로 태어난 시각을 넣어 주세요. 출생증명서·산모수첩 기록이나 가족에게 들은 시각이 있으면 그것이 우선입니다. 모르면 시주를 비워 두고 계산합니다.</p>
-      <p class="zu" id="zu" hidden role="status"></p><!-- 12-07 v7e-2: 명반 보기에서 「시각을 몰라요」 체크 시 #zn과 같은 문구 -->
+      <p class="zu" id="zu" hidden role="status"></p>
     </fieldset>
     <fieldset><legend>태어난 곳</legend>
       <select id="p" aria-label="출생지"></select>
@@ -141,11 +136,10 @@ main[data-v=ziwei] .sj{display:none!important}
     </fieldset>
     <label class="row" style="min-height:40px"><input type="checkbox" id="sv"><span>이 기기에 저장(다음에 다시 열면 채워 둡니다. 기본은 저장 안 함)</span></label>
     <div class="err" id="err" role="alert"></div>
-    <div class="row"><button class="btn" type="submit" id="go">명식 보기</button><button class="btn g" type="button" id="clr">지우기</button></div><!-- 12-07 v7e-2: 제출 버튼 id="go", 문구는 보기별(명식 보기/명반 보기) -->
+    <div class="row"><button class="btn" type="submit" id="go">명식 보기</button><button class="btn g" type="button" id="clr">지우기</button></div>
   </form>
 
   <section id="res" hidden aria-live="polite">
-    <!-- 12-07 v7e-2: class sj = 사주 보기 카드(명식표·오행·대운·세운). 명반 보기에서 숨김 -->
     <div class="card sj">
       <h2 id="rt">명식</h2>
       <table class="pc" id="tb"></table>
@@ -168,20 +162,17 @@ main[data-v=ziwei] .sj{display:none!important}
   var SE = { 甲: '木', 乙: '木', 丙: '火', 丁: '火', 戊: '土', 己: '土', 庚: '金', 辛: '金', 壬: '水', 癸: '水' };
   var BE = { 子: '水', 丑: '土', 寅: '木', 卯: '木', 辰: '土', 巳: '火', 午: '火', 未: '土', 申: '金', 酉: '金', 戌: '土', 亥: '水' };
   var CLS = { 木: 'wood', 火: 'fire', 土: 'earth', 金: 'metal', 水: 'water' }, ELK = { 木: '목', 火: '화', 土: '토', 金: '금', 水: '수' };
-  var chip = function (ch) { var e = SE[ch] || BE[ch]; return e ? '<span class="ec ' + CLS[e] + '">' + ch + '</span>' : ch; };   // 12-07 v7e: 오행 색 칩
+  var chip = function (ch) { var e = SE[ch] || BE[ch]; return e ? '<span class="ec ' + CLS[e] + '">' + ch + '</span>' : ch; };
   var chips = function (gz) { return chip(gz[0]) + chip(gz[1]); };
   var PLACES = [['서울', 126.98], ['인천', 126.70], ['수원', 127.03], ['춘천', 127.73], ['강릉', 128.90], ['대전', 127.38], ['청주', 127.49], ['전주', 127.15], ['광주', 126.85], ['목포', 126.39], ['제주', 126.53], ['대구', 128.60], ['포항', 129.37], ['울산', 129.31], ['부산', 129.08], ['창원', 128.68], ['기타(경도 직접 입력)', null]];
   var KEY = 'unln-myeong-v1';
-  // @@KL-START 12-07 v7d: 음력 입력은 만세력(calendar)과 같은 한국 음력표로 양력 날짜를 구해 번들에 양력(calendar 'solar')으로 넘긴다.
-  //   번들의 음력 변환(중국 농력)은 날에 따라 하루·한 달 어긋난다. 표 = calendar ManseEngine.lunarYearMonths(1900~2100)에서 뽑은 값(엔진 계산은 그대로).
-  //   해마다 36진수 4자: 윤달 월 × 8192 + 달 길이 비트(아래 비트부터 그 해 달 차례, 1 = 30일, 윤달은 같은 월 바로 뒤). 1900년 음력 1월 1일 = JDN 2415051
   var KL_BASE = 2415051, KL_Y0 = 1900, KL = '1j2q01g202w50y8a011n023b0thy0122028l0h8y01g216hx027902170za3023x012i0ew902ax1dn602oi02lh10st01ue00j90tkd01ck02p50ihe02vm14iu010n021j0zau025601ck0lux01ft1cpf0237010r13yz01v102960uok02as02890hw302391cff010t023x0zu202pe02p00oqx02mi1jth023a011y141h025101ci0s6d02w502tm0lg6023f1cgm012i028p107m01g201et0tor02171i9700j1012j146h02p502oi0un902lh1wel021i00ja167h01ck02p511g202vm02li0l06021j1i9i028q01ck0yix01ft01ar0tgn010r021n0guy00oa1dn902as028910ur0239010t0l0d023x1p62015e02p111e202mi02390tgt011y02450gx601ci14th02w502tm0y3a02hn01220l3p0295224y01g2027916bv021700x70wnv012l02950i1e02oi1e0502lh02190zot00ja014l0lnt02w91keq02vm02li13yu021j00ye0qlx01cl02x50lua01ar1cff010r021n0ztm012i028l0tvt02891jtf0239010t14190245014a0rl102p102mi0o7p02hh1cfi011y02450zw201ci02w50v9m018q1h1z02i30122142d029501g20tr90279018r0n1300x7';
   function klYmd(J) {
     var a = J + 32044, b = Math.floor((4 * a + 3) / 146097), c = a - Math.floor(146097 * b / 4), d = Math.floor((4 * c + 3) / 1461), e = c - Math.floor(1461 * d / 4), m = Math.floor((5 * e + 2) / 153);
     var p = function (n) { return (n < 10 ? '0' : '') + n; };
     return (100 * b + d - 4800 + Math.floor(m / 10)) + '-' + p(m + 3 - 12 * Math.floor(m / 10)) + '-' + p(e - Math.floor((153 * m + 2) / 5) + 1);
   }
-  function klToSolar(ly, lm, ld, leap) {   // → 'YYYY-MM-DD', 없는 날짜면 null
+  function klToSolar(ly, lm, ld, leap) {
     if (!(ly >= KL_Y0 && ly < KL_Y0 + KL.length / 4) || !(lm >= 1 && lm <= 12) || !(ld >= 1 && ld <= 30)) return null;
     var j = KL_BASE;
     for (var y = KL_Y0; y <= ly; y++) {
@@ -194,11 +185,13 @@ main[data-v=ziwei] .sj{display:none!important}
     }
     return null;
   }
-  // @@KL-END
-  // @@WARN-START 12-07 v7d: 번들 경고(개발자용 문장)를 손님용 문장으로 바꿔 보인다. 번들은 그대로. 빈 문자열 = 숨김, 모르는 꼴 = 일반 안내 한 줄
-  //   숨김: 辛년 천괴·천월 배치 방식(명반 배치 기준 설명이라 손님에게 뜻이 없음)
   var WARN_ALT = { clock: '시계 시각 그대로', standard: '경도 보정 없이 표준시로', longitude: '경도만 보정해' };
   var JEOL_KO = { 立春: '입춘', 驚蟄: '경칩', 惊蛰: '경칩', 清明: '청명', 淸明: '청명', 立夏: '입하', 芒種: '망종', 芒种: '망종', 小暑: '소서', 立秋: '입추', 白露: '백로', 寒露: '한로', 立冬: '입동', 大雪: '대설', 小寒: '소한' };
+  var LN_TXT = {
+    lunar_split: '이 생일은 한국 음력과 중국 음력(농력)의 날짜가 달라, 중국 음력을 쓰는 앱과 자미두수 명반이 다르게 나올 수 있습니다.',
+    kasi_mismatch: '1903~1911년의 일부 날짜는 한국천문연구원 음력과 하루 차이가 날 수 있습니다. 음력 날짜를 한 번 더 확인해 주세요.',
+    unverified: '2051년 이후 날짜는 한국천문연구원 음력 자료와 대조하지 못했습니다.'
+  };
   var WARN_ETC ='태어난 날짜·시각이 계산 기준에 따라 결과가 조금 달라질 수 있는 조건에 해당합니다.';
   function custWarn(w, where) {
     var m, gz = function (s) { var p = String(s || '').split(' '); return ST.indexOf((p[0] || '')[0]) >= 0 && ST.indexOf((p[1] || '')[0]) >= 0 ? '일주 ' + ko(p[0]) + ', 시주 ' + ko(p[1]) : ''; };
@@ -217,6 +210,7 @@ main[data-v=ziwei] .sj{display:none!important}
     if ((m = /^절입\(([^)]*)\) 전후 2시간 이내 출생/.exec(w))) return '절기(' + (JEOL_KO[m[1]] || '절기') + ')가 바뀌는 시각 전후 2시간 안에 태어났습니다. 절기 시각을 어느 기준으로 보느냐에 따라 년·월주가 달라질 수 있습니다.';
     if ((m = /^대운수 계산값 (-?\d+)/.exec(w))) return '태어난 때가 절기와 아주 가까워 대운수가 ' + m[1] + '으로 계산됩니다. 보는 방식에 따라 1로 올려 보기도 합니다.';
     if (/^辛년: 안괴월/.test(w)) return '';
+    if (/^한국 음력표 범위/.test(w)) return '1900년 1월 30일 이전과 음력 2101년 이후는 한국 음력표 밖이라 중국 음력 기준으로 계산했습니다.';
     if ((m = /^윤달 출생\(윤(\d+)월 (\d+)일\)(?:.*?(\d+)월로)?/.exec(w))) return '자미두수 명반은 음력 윤' + m[1] + '월 ' + m[2] + '일 출생으로 보아 ' + (m[3] ? m[3] + '월 기준으로 ' : '') + '만들었습니다(윤달 15일까지는 그 달, 16일부터는 다음 달로 봅니다).';
     return WARN_ETC;
   }
@@ -225,20 +219,17 @@ main[data-v=ziwei] .sj{display:none!important}
     (list || []).forEach(function (w) { var t = custWarn(w, where); if (t && out.indexOf(t) < 0) out.push(t); });
     return out;
   }
-  // @@WARN-END
   var el = function (t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
   var esc = function (s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
   var ko = function (g) { return SK[ST.indexOf(g[0])] + BK[BR.indexOf(g[1])]; };
 
-  // @@VIEW-START 12-07 v7e-2(사용자 지시 "내 사주팔자 명식보기, 내 자미두수 명반보기 따로"): 주소 ?v=saju(기본·v 없음) | ?v=ziwei
-  //   입력 폼·계산(run)은 두 보기가 같이 쓴다. 계산은 늘 사주·명반을 함께 하므로 전환은 보이는 카드(CSS main[data-v])·제목·주소 v만 바꾼다
   var ZN_UNK = '태어난 시각을 모르면 명반을 만들 수 없습니다(명궁이 시각으로 정해집니다). 시각을 넣고 다시 보세요.';
   var VIEW = {
     saju: { h: '내 사주팔자 명식 보기', go: '명식 보기', sub: '생년월일시를 넣으면 사주 여덟 글자와 십성·지장간·12운성·12신살·길신, 오행 분포, 대운·세운이 바로 뜹니다.' },
     ziwei: { h: '내 자미두수 명반 보기', go: '명반 보기', sub: '자미두수 명반은 태어난 시각이 있어야 나옵니다(명궁이 시각으로 정해집니다). 생년월일시를 넣으면 12궁의 별과 밝기, 생년 사화, 대한이 바로 뜹니다.' }
   };
   var view = 'saju', mainV = document.querySelector('main[data-v]');
-  function zuSync() {   // 명반 보기 + 「시각을 몰라요」면 계산 전에도 폼 안에 안내
+  function zuSync() {
     var on = view === 'ziwei' && $('#tu').checked;
     $('#zu').hidden = !on; $('#zu').textContent = on ? '태어난 시각을 모르면 명반을 만들 수 없습니다(명궁이 시각으로 정해집니다). 사주팔자 명식은 시주를 비워 두고 볼 수 있습니다.' : '';
   }
@@ -253,7 +244,6 @@ main[data-v=ziwei] .sj{display:none!important}
   $('#vZ').onclick = function () { setView('ziwei', true); };
   var qv = null; try { qv = new URLSearchParams(location.search).get('v'); } catch (e) {}
   setView(qv, false);
-  // @@VIEW-END
   var mSel = $('#m'), dSel = $('#d'), pSel = $('#p');
   mSel.innerHTML = '<option value="">월</option>' + Array.from({ length: 12 }, function (_, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '월</option>'; }).join('');
   dSel.innerHTML = '<option value="">일</option>' + Array.from({ length: 31 }, function (_, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '일</option>'; }).join('');
@@ -262,7 +252,7 @@ main[data-v=ziwei] .sj{display:none!important}
   function sync() {
     $('#leapL').hidden = val('c') !== 'lunar'; if (val('c') !== 'lunar') $('#leap').checked = false;
     $('#t').disabled = $('#tu').checked; $('#lonW').hidden = PLACES[+pSel.value][1] !== null;
-    zuSync();   // 12-07 v7e-2
+    zuSync();
   }
   document.querySelectorAll('input[name=c]').forEach(function (r) { r.onchange = sync; });
   $('#tu').onchange = sync; pSel.onchange = sync; sync();
@@ -289,11 +279,9 @@ main[data-v=ziwei] .sj{display:none!important}
     if (!(lon >= 124 && lon <= 132)) return void (err.textContent = '경도는 124~132 사이로 넣어 주세요.');
     var date = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
     if (cal === 'lunar') { date = klToSolar(y, m, d, $('#leap').checked); if (!date) return void (err.textContent = '그 해에 없는 음력 날짜입니다. 윤달 여부와 일(29·30일)을 확인해 주세요.'); }
-    var inp0 = { date: date, time: unk ? null : tm, gender: g, calendar: 'solar', leap: false, lon: lon };   // 12-07 v7d: 사주는 위에서 한국 음력표로 바꾼 양력으로 넘김
-    // 자미두수 명반은 v7c와 같은 입력(음력이면 입력한 음력 그대로)을 넘긴다. 명반은 음력 월·일로 만들므로, 양력을 넘기면 번들이 중국 농력으로 다시 구한 월·일이 들어가 하루·한 달 어긋날 수 있다
-    var inpZ = cal === 'lunar' ? { date: y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'), time: inp0.time, gender: g, calendar: 'lunar', leap: $('#leap').checked, lon: lon } : inp0;
+    var inp0 = { date: date, time: unk ? null : tm, gender: g, calendar: 'solar', leap: false, lon: lon };
     err.textContent = '계산 준비 중…';
-    loadBundle().then(function () { err.textContent = ''; run(inp0, unk, place, lon, g, cal, inpZ); }, function () { err.textContent = '계산 파일을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'; });
+    loadBundle().then(function () { err.textContent = ''; run(inp0, unk, place, lon, g, cal); }, function () { err.textContent = '계산 파일을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'; });
   };
   var bundleP = null;
   function loadBundle() {
@@ -307,12 +295,15 @@ main[data-v=ziwei] .sj{display:none!important}
     });
     return bundleP;
   }
-  function run(inp0, unk, place, lon, g, cal, inpZ) {
+  function run(inp0, unk, place, lon, g, cal) {
     var err = $('#err'), R, Z = null;
     try { R = UNLN_MYEONG.calcSaju(inp0); }
     catch (e) { return void (err.textContent = cal === 'lunar' ? '그 해에 없는 음력 날짜입니다. 윤달 여부와 일(29·30일)을 확인해 주세요.' : '계산할 수 없는 날짜입니다.'); }
-    if (!unk) { try { Z = UNLN_MYEONG.calcZiwei(inpZ || inp0); } catch (e) { Z = null; } }
-    saveState(); render(R, unk, place[0], lon, g);
+    if (!unk) { try { Z = UNLN_MYEONG.calcZiwei(inp0); } catch (e) { Z = null; } }
+    var LN = [];
+    if (UNLN_MYEONG.lunarNotes) {
+      try { LN = UNLN_MYEONG.lunarNotes(cal === 'lunar' ? Object.assign({}, inp0, { fromLunar: true }) : inp0); } catch (e) { LN = []; } }
+    saveState(); render(R, unk, place[0], lon, g, LN);
     renderZiwei(Z, unk);
   }
 
@@ -322,10 +313,10 @@ main[data-v=ziwei] .sj{display:none!important}
   function renderZiwei(Z, unk) {
     var gr = $('#zg'); gr.innerHTML = '';
     $('#zw').hidden = false;
-    if (!Z) { gr.hidden = true; $('#zj').hidden = true; $('#zt').textContent = ''; $('#zn').textContent = unk ? ZN_UNK : '명반을 계산하지 못했습니다.'; return; }   // 12-07 v7e-2: 시각 모름 문구를 상수 ZN_UNK로(문구 그대로)
+    if (!Z) { gr.hidden = true; $('#zj').hidden = true; $('#zt').textContent = ''; $('#zn').textContent = unk ? ZN_UNK : '명반을 계산하지 못했습니다.'; return; }
     gr.hidden = false; $('#zj').hidden = false; $('#zn').textContent = '';
     var D = Z.details, by = {}; Z.palaces.forEach(function (p) { by[p.branch] = p; });
-    var cur = D.daehan_current && D.daehan_current.nominal_age >= 1 && ST.indexOf(D.daehan_current.stem) >= 0 ? D.daehan_current : null, curBr = cur && cur.branch;   // 12-07 v7d: 올해 뒤 출생(나이 0 이하)이면 현재 대한 없음(번들이 천간을 영문 'jia'로 줌)
+    var cur = D.daehan_current && D.daehan_current.nominal_age >= 1 && ST.indexOf(D.daehan_current.stem) >= 0 ? D.daehan_current : null, curBr = cur && cur.branch;
     var star = function (s, cls) { var m = s.mutagen ? '<i class="mu ' + MUT[s.mutagen] + '">' + s.mutagen + '</i>' : ''; return '<span class="' + cls + '">' + esc(s.name) + (s.brightness ? '<small>' + esc(s.brightness) + '</small>' : '') + m + '</span>'; };
     ZGRID.forEach(function (br) {
       if (br === null) return;
@@ -346,7 +337,7 @@ main[data-v=ziwei] .sj{display:none!important}
     $('#zt').textContent = (cur ? '현재 대한(붉은 테두리): ' + cur.range + '세 ' + cur.stem + cur.branch + ' · 자연궁 ' + cur.natal_palace + '. ' : '') + '칸 아래 숫자는 대한 나이, 별 이름 옆 작은 글자는 주성 밝기(묘·왕·득·리·평·불·함), 록·권·과·기는 생년 사화입니다.' + (custWarns(Z.warnings, '').length ? ' ' + custWarns(Z.warnings, '').join(' ') : '');
   }
 
-  function render(R, unk, pname, lon, g) {
+  function render(R, unk, pname, lon, g, LN) {
     var S = R.saju, D = S.details.pillars, P = S.pillars, keys = ['hour', 'day', 'month', 'year'];
     var tb = $('#tb'); tb.innerHTML = '';
     var th = el('thead'), tr = el('tr'); tr.appendChild(el('th', '', '<span style="opacity:.0">구분</span>'));
@@ -366,23 +357,20 @@ main[data-v=ziwei] .sj{display:none!important}
     $('#rt').textContent = (g === 'M' ? '남' : '여') + ' · ' + (S.pillars.day[0] + ' 일간(' + SK[ST.indexOf(S.pillars.day[0])] + SE[S.pillars.day[0]] + ')') + ' · 일주 ' + P.day + '(' + ko(P.day) + ')';
     var bt = R.birth; var tsl = unk ? '시각 모름(시주 비움, 년·월주는 그날 정오 기준)' : '표준시 ' + bt.standard.slice(11) + ' → 진태양시 ' + bt.trueSolar.slice(11) + ' (경도 ' + lon + ', ' + pname + ', 균시차 ' + (bt.eot >= 0 ? '+' : '') + bt.eot + '분' + (bt.dst ? ', 서머타임 ' + bt.dst + '분 제외' : '') + ')';
     $('#mt').textContent = '양력 ' + R.solar.y + '-' + String(R.solar.m).padStart(2, '0') + '-' + String(R.solar.d).padStart(2, '0') + ' · ' + tsl;
-    // 오행: 시주를 모르면 3기둥 6자
     var cnt = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 }, n = 0;
     ['year', 'month', 'day', 'hour'].forEach(function (k) { if (k === 'hour' && unk) return; cnt[SE[P[k][0]]]++; cnt[BE[P[k][1]]]++; n += 2; });
     $('#el').innerHTML = ['木', '火', '土', '金', '水'].map(function (e) { return '<div class="' + CLS[e] + '" style="background:var(--' + CLS[e] + '-d)"><b>' + e + '</b>' + ELK[e] + ' ' + cnt[e] + '</div>'; }).join('');
     $('#elm').textContent = '천간과 지지 ' + n + '자 기준' + (unk ? '(시주 제외)' : '') + '. ' + ['木', '火', '土', '金', '水'].filter(function (e) { return cnt[e] === 0; }).map(function (e) { return ELK[e]; }).join('·') + (['木', '火', '土', '金', '水'].some(function (e) { return cnt[e] === 0; }) ? '이 없습니다.' : '');
-    // 대운
     var nowY = new Date().getFullYear(), dws = S.details.daewoon_full;
     $('#dw').innerHTML = dws.map(function (x, i) { var next = dws[i + 1], cur = nowY >= x.start_year && (!next || nowY < next.start_year); return '<div' + (cur ? ' class="now"' : '') + '>' + x.age + '세<br><span style="color:var(--muted)">' + x.start_year + '~</span><b>' + chips(x.pillar) + '</b>' + ko(x.pillar) + '<br>' + x.stem_ten_star + '·' + x.branch_ten_star + '</div>'; }).join('');
     $('#dwm').textContent = (S.daewoon_direction === 'forward' ? '순행' : '역행') + ' · 대운수 ' + S.details.daewoon_number + '(' + S.details.daewoon_term + '까지 ' + S.details.daewoon_days_to_term + '일 ÷ 3 반올림) · 나이는 세는나이, 시작 연도 = 출생연도 + 대운수. 현재 대운은 붉은 테두리.';
-    // 12-07 v7e: 세운(올해부터 10년, 엔진 값 그대로)
     var sws = S.details.seun || [];
     $('#sw').innerHTML = sws.map(function (x) { return '<div' + (x.year === nowY ? ' class="now"' : '') + '>' + x.year + '년<br><span style="color:var(--muted)">' + x.korean_age + '세</span><b>' + chips(x.pillar) + '</b>' + ko(x.pillar) + '<br>' + x.stem_ten_star + '·' + x.branch_ten_star + '</div>'; }).join('');
     $('#swm').textContent = sws.length ? '올해부터 ' + sws.length + '년 · 나이는 세는나이 · 올해는 붉은 테두리.' : '';
     $('#sw').parentNode.hidden = !sws.length;
-    // 경고
-    var ws = custWarns(R.warnings.filter(function (w) { return !(unk && /일주·시주가 달라짐/.test(w)); }), pname.indexOf('기타') === 0 ? '입력한 경도(' + lon + ')의' : pname);   // 12-07 v7d: 손님용 문장으로
+    var ws = custWarns(R.warnings.filter(function (w) { return !(unk && /일주·시주가 달라짐/.test(w)); }), pname.indexOf('기타') === 0 ? '입력한 경도(' + lon + ')의' : pname);
     if (unk) ws.push('시각을 모르면 년·월주는 그날 정오 기준으로 계산합니다. 절입 당일 출생이면 실제 시각에 따라 월주가 달라질 수 있습니다.');
+    (LN || []).forEach(function (c) { var s = LN_TXT[c]; if (s && ws.indexOf(s) < 0) ws.push(s); });
     $('#wl').innerHTML = ws.length ? ws.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') : '<li>보정이 필요한 경계 조건은 없습니다.</li>';
     $('#res').hidden = false; $('#res').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
