@@ -99,6 +99,8 @@ h1,h2,h3,h4{color:var(--ink);margin:0;letter-spacing:-0.01em}
 .dk .btn-primary,.top .btn-primary{color:#fff}
 .btn-wait{background:var(--gray);color:var(--gray-tx);cursor:default}
 .btn.wl-b{white-space:normal;text-align:center;padding:6px 12px}
+.prod .btn.wl-b{container-type:inline-size}
+@container (max-width:160px){.wl-t,.wl-2{display:block}.wl-d{display:none}}
 .wl-n{margin:6px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted);text-align:center}
 .prod.feat .wl-n{color:var(--d-sub)}
 .apply .wl-n{text-align:left;margin:0 0 6px}
@@ -190,6 +192,11 @@ code.ev{display:inline-block;font-family:var(--font-sans);font-size:13px;font-we
 .fhead .ic{width:30px;height:30px;color:var(--d-text);margin-top:4px}
 .fhead h3{grid-column:1 / -1;margin:0;font-size:15px;font-weight:800;color:var(--d-text)}
 .fbody{flex:1;display:flex;flex-direction:column;padding:12px 16px 14px}
+#principles h2,#principles .sub,.prin{word-break:keep-all}
+.prin{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.prin h3{margin:0 0 4px;font-size:15px;font-weight:800}
+.prin p{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
+@media (max-width:767px){.prin{grid-template-columns:1fr;gap:8px}}
 .frag{position:relative;margin-top:auto;padding:10px 12px;background:var(--sand);border-radius:var(--r-m);font-size:13px}
 .frag .lab{display:block;margin-bottom:6px;font-size:12px;font-weight:700;color:var(--muted)}
 .frag p{margin:0 0 4px}
@@ -213,7 +220,8 @@ code.ev{display:inline-block;font-family:var(--font-sans);font-size:13px;font-we
 .prod .flag{align-self:flex-start;margin-bottom:6px;padding:1px 9px;border-radius:var(--r-pill);font-size:12px;font-weight:800;line-height:1.5}
 .flag.rec{background:var(--red);color:#fff}
 .flag.wait{background:var(--gray);color:var(--gray-tx)}
-.prod h3{margin-bottom:2px}
+.prod h3{margin-bottom:4px}
+.prod h3 .nw{white-space:nowrap}
 .prod .kind{margin:0 0 6px;font-size:13px;color:var(--muted)}
 .prod .price{margin:0 0 8px;font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.2;font-variant-numeric:tabular-nums}
 .prod ul{margin:0 0 8px;padding:0;list-style:none;font-size:13px}
@@ -349,7 +357,9 @@ footer{padding:26px 0 30px;font-size:13px}
 .foot-logo svg{display:block;width:220px;height:auto}
 .foot .r-disc{background:var(--d-card);color:var(--d-body)}
 .foot .r-disc .ic{color:var(--red-dk)}
-.foot dl{display:grid;grid-template-columns:118px 1fr;gap:6px 10px;margin:0 0 10px}
+.foot dl{display:grid;grid-template-columns:118px 1fr;gap:6px 10px;margin:0 0 10px;align-items:baseline}
+.foot dd a:not(.btn){display:inline;min-height:0}
+.foot dd.lk a:not(.btn),.foot dd.sns-l a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
 .foot dt{font-weight:700;color:var(--d-text)}
 .foot dd{margin:0;color:var(--d-body)}
 .copy{margin:0;color:var(--d-sub);font-size:13px}
@@ -545,7 +555,8 @@ footer{padding:26px 0 30px;font-size:13px}
 .hc-wrap .hero-card figcaption{transform:none}
 .hc-wrap .hero-card .cf,.hc-wrap .hero-card.jj .cf{transform:none !important;animation:none !important}
 @media (max-width:719px){.band-in{grid-template-columns:1fr}.hc-wrap .hero-card{max-width:none;margin:0}}
-.ph-list h4{margin:12px 0 4px;font-size:14px;color:var(--red-press)}.feat .ph-list h4{color:var(--red-dk)}
+.ph-list h4{margin:12px 0 4px;font-size:14px;color:var(--red-press)}
+.ph-list h4 .nw{white-space:nowrap}.feat .ph-list h4{color:var(--red-dk)}
 .ph-list li b{display:block}.ph-list li span{display:block;font-size:13px;color:var(--muted)}.feat .ph-list li span{color:var(--d-sub)}
 .ph-n{margin:10px 0 0;font-size:13px;color:var(--muted)}
 .more .story{margin:8px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}.more .story dt{font-weight:800;color:var(--ink);white-space:nowrap}.more .story dd{margin:0;color:var(--body)}
@@ -869,8 +880,8 @@ footer{padding:26px 0 30px;font-size:13px}
   <div class="wrap">
     <a class="m-banner" href="#products">
       <span class="lab">추천</span>
-      <span class="t">리포트 통합</span>
-      <span class="m">사주명리 × 자미두수 리포트 · Step 1~14 교차검증 · 오픈 시 안내</span>
+      <span class="t">사주와 자미로 보는 나의 모습</span>
+      <span class="m">사주·자미 통합 리포트 · Step 1~14 교차검증 · 오픈 시 안내</span>
       <span class="go-c" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span><span class="sr">상품 보기</span>
     </a>
   </div>
@@ -882,7 +893,6 @@ footer{padding:26px 0 30px;font-size:13px}
     <p class="sub" id="mg-sub">날짜를 누르면 만세력에서 그날을 볼 수 있습니다. 월주 기준(절기)은 만세력에서 확인합니다.</p>
     <div class="hook">
       <a class="hk" href="calendar/index.html"><b>오늘의 일진 바로 보기</b><span id="hk-today">누르면 만세력에서 오늘을 엽니다</span><i aria-hidden="true">→</i></a>
-      <a class="hk" href="calendar/index.html?install=1"><b>내 폰에 만세력 저장하기</b><span>홈 화면에 추가하면 앱처럼 바로 열립니다</span><i aria-hidden="true">→</i></a>
     </div>
     <div class="mg" id="mg"></div>
     <p class="jf-my-b" style="margin:12px 0 0"><a class="btn btn-line" href="myeong/index.html?v=saju">내 사주팔자 명식 보기</a><a class="btn btn-line" href="myeong/index.html?v=ziwei">내 자미두수 명반 보기</a></p>
@@ -951,7 +961,7 @@ footer{padding:26px 0 30px;font-size:13px}
 <section class="sec lt-cream" id="sample" aria-labelledby="h-sample">
   <div class="wrap">
     <h2 id="h-sample">샘플 미리보기</h2>
-    <p class="sub">통합 리포트의 한 부분을 화면에 옮겼습니다.</p>
+    <p class="sub">사주·자미 통합 리포트(사주와 자미로 보는 나의 모습)의 한 부분을 화면에 옮겼습니다.</p>
     <div class="sample">
       <div class="sample-head">
         <span class="tag-ex">예시 리포트 일부</span>
@@ -1011,11 +1021,23 @@ footer{padding:26px 0 30px;font-size:13px}
 </div>
 
 <div class="scr" id="scr-products" data-screen="products">
+<section class="sec lt-sand" id="principles" aria-labelledby="h-principles">
+  <div class="wrap">
+    <h2 id="h-principles">운명을 읽되, 삶을 단정하지 않습니다.</h2>
+    <p class="sub">언씬라인이 지키는 해석 원칙</p>
+    <ul class="prin">
+      <li class="card"><h3>단정 대신 해석</h3><p>성공·실패를 보장하거나 선택을 대신하지 않습니다.</p></li>
+      <li class="card"><h3>어려운 말보다 설명</h3><p>용어를 나열하기보다 이해할 수 있는 말로 풉니다.</p></li>
+      <li class="card"><h3>불안 대신 질문</h3><p>공포나 조급함보다 스스로 돌아볼 질문을 남깁니다.</p></li>
+    </ul>
+  </div>
+</section>
+
 <section class="sec prod-sec" id="products" aria-labelledby="h-products">
 <div class="sec-top dk">
   <div class="wrap">
     <h2 id="h-products">상품과 가격</h2>
-    <p class="sub">리포트는 개인 맞춤 종합 풀이를 PDF로 전달하고, 상담은 일대일로 진행합니다. 카드의 '포함 Step 보기'를 누르면 들어가는 내용이 창으로 열립니다.</p>
+    <p class="sub">리포트는 개인 맞춤 종합 풀이를 PDF로 전달합니다. 상담은 리포트에 30분 단위로 더하는 추가 옵션입니다. 카드의 '포함 Step 보기'(무료 카드는 '카드 구성 보기')를 누르면 들어가는 내용이 창으로 열립니다.</p>
   </div>
 </div>
 <div class="prod-body">
@@ -1026,20 +1048,34 @@ footer{padding:26px 0 30px;font-size:13px}
         <p class="kind">처음 보시는 분께</p>
         <p class="price">무료</p>
         <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>자미두수 명궁 주성 기질</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>근거 칩과 신호 배지 1개</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>앞뒤 한 장 · 2일 · 시각 필요</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>사주 일주 · 자미 명궁</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>근거 칩과 기질 풀이</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>두 장 · 2일 · 시각 필요</li>
         </ul>
         <details>
-          <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>포함 Step 보기</summary>
-          <ol>
-            <li><b>앞면</b> 명궁 주성</li><li><b>뒷면</b> 주성 기질 풀이</li><li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li class="lock"><b>Step 5</b> 살리는 기운과 피할 기운<svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span class="vh">(잠김)</span></li></ol>
+          <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>카드 구성 보기</summary>
+          <div class="ph-list"><h4>일주 카드</h4><ol><li><b>앞면</b> 일주 풍경 그림</li><li><b>뒷면</b> 두 글자 풀이</li></ol><h4>명궁 카드</h4><ol><li><b>앞면</b> 주성 이름과 엠블럼</li><li><b>뒷면</b> 주성 기질 풀이</li></ol></div>
         </details>
 <a class="btn btn-ink" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">신청하기</a>
       </article>
       <article class="card prod">
-        <h3>사주 흐름 리포트</h3>
-        <p class="kind">사주명리 리포트</p>
+        <h3><span class="nw">사주로 보는</span> <span class="nw">큰 틀</span></h3>
+        <p class="kind">사주 기본 리포트</p>
+        <p class="price">오픈 시 안내</p>
+        <ul>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>명식 도표 · Step 1~5</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>타고난 기질과 살리는 기운</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>8~9쪽 · 3영업일</li>
+        </ul>
+        <details>
+          <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>포함 Step 보기</summary>
+          <div class="ph-list"><h4>사주 원국 읽기 · Step 1~5</h4><ol><li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li><b>Step 3</b> 수호와 특수 조건</li><li><b>Step 4</b> 지지의 변화</li><li><b>Step 5</b> 살리는 기운과 피할 기운</li></ol></div>
+        </details>
+<a class="btn btn-wait wl-b" data-wl="btn-ink" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다."><span class="wl-t">오픈 준비 중<span class="wl-d"> · </span><span class="wl-2">예약 대기 신청</span></span></a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
+      </article>
+      <article class="card prod">
+        <h3><span class="nw">사주로 보는</span> <span class="nw">삶의 흐름</span></h3>
+        <p class="kind">사주 확장 리포트</p>
         <p class="price">오픈 시 안내</p>
         <ul>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>명식 도표 · 기질과 흐름</li>
@@ -1048,16 +1084,14 @@ footer{padding:26px 0 30px;font-size:13px}
         </ul>
         <details>
           <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>포함 Step 보기</summary>
-          <ol>
-            <li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li><b>Step 3</b> 결핍과 보완</li><li><b>Step 4</b> 지지의 변화</li><li><b>Step 5</b> 살리는 기운과 피할 기운</li><li><b>Step 11</b> 커리어 흐름</li><li><b>Step 12</b> 재물 구조</li>
-          </ol>
+          <div class="ph-list"><h4>사주 원국 읽기 · Step 1~5</h4><ol><li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li><b>Step 3</b> 수호와 특수 조건</li><li><b>Step 4</b> 지지의 변화</li><li><b>Step 5</b> 살리는 기운과 피할 기운</li></ol><h4>사주로 본 흐름 · Step 11~12</h4><ol><li><b>Step 11</b> 커리어 흐름</li><li><b>Step 12</b> 재물 구조</li></ol></div>
         </details>
-<a class="btn btn-wait wl-b" data-wl="btn-ink" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다.">오픈 준비 중 · 예약 대기 신청</a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
+<a class="btn btn-wait wl-b" data-wl="btn-ink" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다."><span class="wl-t">오픈 준비 중<span class="wl-d"> · </span><span class="wl-2">예약 대기 신청</span></span></a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
       </article>
       <article class="card prod feat">
         <span class="flag rec">추천</span>
-        <h3>리포트 통합</h3>
-        <p class="kind">사주명리 × 자미두수 리포트</p>
+        <h3><span class="nw">사주와 자미로 보는</span> <span class="nw">나의 모습</span></h3>
+        <p class="kind">사주·자미 통합 리포트</p>
         <p class="price">오픈 시 안내</p>
         <ul>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Step 1~14 교차검증</li>
@@ -1068,47 +1102,27 @@ footer{padding:26px 0 30px;font-size:13px}
           <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>포함 Step 보기</summary>
           <div class="ph-list"><h4>사주 원국 읽기 · Step 1~5</h4><ol><li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li><b>Step 3</b> 수호와 특수 조건</li><li><b>Step 4</b> 지지의 변화</li><li><b>Step 5</b> 살리는 기운과 피할 기운</li></ol><h4>자미두수로 본 세부 · Step 6~10</h4><ol><li><b>Step 6</b> 선천 본질</li><li><b>Step 7</b> 핵심궁</li><li><b>Step 8</b> 12궁 스캔</li><li><b>Step 9</b> 인과 구조</li><li><b>Step 10</b> 미시 타이밍</li></ol><h4>사주·자미두수로 본 흐름 · Step 11~14</h4><ol><li><b>Step 11</b> 커리어 흐름</li><li><b>Step 12</b> 재물 구조</li><li><b>Step 13</b> 대운·대한 흐름</li><li><b>Step 14</b> 업상·물상대체와 생활처방</li></ol></div>
         </details>
-<a class="btn btn-wait wl-b" data-wl="btn-paper" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다.">오픈 준비 중 · 예약 대기 신청</a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
-      </article>
-      <article class="card prod">
-        <h3>리포트 통합 <span class="plus">+ 상담 30분</span></h3>
-        <p class="kind">리포트와 상담</p>
-        <p class="price">오픈 시 안내</p>
-        <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>통합 리포트</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>채팅 실시간 상담 30분</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>리포트 7일 · 상담은 예약</li>
-        </ul>
-        <details>
-          <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>포함 Step 보기</summary>
-          <ol>
-            <li><b>Step 1~14</b> 리포트 통합과 같음</li>
-            <li><b>상담 30분</b> 채팅 상담</li>
-          </ol>
-        </details>
-<a class="btn btn-wait wl-b" data-wl="btn-ink" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다.">오픈 준비 중 · 예약 대기 신청</a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
+<a class="btn btn-wait wl-b" data-wl="btn-paper" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다."><span class="wl-t">오픈 준비 중<span class="wl-d"> · </span><span class="wl-2">예약 대기 신청</span></span></a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
       </article>
       <article class="card prod">
         <span class="flag wait">준비 중</span>
-        <h3>리포트 VVIP <span class="plus">+ 상담 60분</span></h3>
-        <p class="kind">전체 Step 리포트와 상담</p>
+        <h3><span class="nw">사주와 자미로 보는</span> <span class="nw">삶의 큰 그림</span></h3>
+        <p class="kind">사주·자미 심화 리포트</p>
         <p class="price">오픈 시 안내</p>
         <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>20 Step · 치트시트</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>채팅 실시간 상담 60분</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Step 1~20 교차검증</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>평생 원칙과 관계·가정</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>25쪽 이상 · 10일</li>
         </ul>
         <details>
           <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>포함 Step 보기</summary>
-          <ol>
-            <li><b>Step 1~14</b> 리포트 통합과 같음</li>
-            <li><b>Step 15</b> 평생 원칙</li><li><b>Step 16</b> 건강 관리 성향</li><li><b>Step 17</b> 직업·금전 흐름 점검</li><li><b>Step 18</b> 관계·조직</li><li><b>Step 19</b> 배우자·가정</li><li><b>Step 20</b> 자녀</li><li><b>치트시트</b> 한 장 요약</li>
-          </ol>
+          <div class="ph-list"><h4>사주 원국 읽기 · Step 1~5</h4><ol><li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li><b>Step 3</b> 수호와 특수 조건</li><li><b>Step 4</b> 지지의 변화</li><li><b>Step 5</b> 살리는 기운과 피할 기운</li></ol><h4>자미두수로 본 세부 · Step 6~10</h4><ol><li><b>Step 6</b> 선천 본질</li><li><b>Step 7</b> 핵심궁</li><li><b>Step 8</b> 12궁 스캔</li><li><b>Step 9</b> 인과 구조</li><li><b>Step 10</b> 미시 타이밍</li></ol><h4>사주·자미두수로 본 흐름 · Step 11~14</h4><ol><li><b>Step 11</b> 커리어 흐름</li><li><b>Step 12</b> 재물 구조</li><li><b>Step 13</b> 대운·대한 흐름</li><li><b>Step 14</b> 업상·물상대체와 생활처방</li></ol><h4>사주·자미두수로 본 평생 원칙과 삶의 영역 · <span class="nw">Step 15~20</span></h4><ol><li><b>Step 15</b> 평생 원칙</li><li><b>Step 16</b> 건강 관리 성향</li><li><b>Step 17</b> 직업·금전 흐름 점검</li><li><b>Step 18</b> 관계·조직</li><li><b>Step 19</b> 배우자·가정</li><li><b>Step 20</b> 자녀</li></ol></div>
         </details>
         <span class="btn btn-wait" aria-disabled="true">준비 중</span>
       </article>
     </div>
     <p class="after">오픈 준비 중입니다. 예약 대기를 신청하시면 준비가 끝났을 때 카카오톡 채널로 먼저 알려 드립니다. 지금은 결제를 받지 않습니다. 궁금한 점은 <a href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널</a>로 문의해 주세요.</p>
+    <p class="after">상담은 추가 옵션입니다. 리포트를 받은 뒤 카카오톡 채널 대화방에서 채팅 실시간 상담을 30분 단위로 더할 수 있고, 금액은 오픈 시 안내합니다.</p>
     <p class="after">연간운 리포트와 주제형 리포트는 리포트를 구매하신 분께 따로 안내합니다.</p>
   </div>
 </div>
@@ -1124,14 +1138,14 @@ footer{padding:26px 0 30px;font-size:13px}
       <li class="card"><div class="s-h"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg><div><span class="n">01</span><h3>신청</h3></div></div><p>신청서(구글폼)에 생년월일, 태어난 시각, 궁금한 점 1~2개 등을 적어 주세요. 실명은 받지 않습니다. 시각은 주민등록(호적)에 적힌 시각이 아니라 실제로 태어난 시각을 적어 주세요.</p></li>
       <li class="card"><div class="s-h"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><div><span class="n">02</span><h3>명식 확인</h3></div></div><p>신청서의 생년월일시로 만세력 앱과 자미두수 앱에서 명식·명반을 뽑아 확인합니다. 리포트는 이렇게 확인한 값으로만 씁니다. 날짜나 시각이 애매하면 작성 전에 먼저 여쭙겠습니다.</p></li>
       <li class="card"><div class="s-h"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><div><span class="n">03</span><h3>작성과 사람 검수</h3></div></div><p>근거를 붙여 작성한 뒤, 보내기 전에 사람이 근거·문장·표를 한 번 더 확인합니다.</p></li>
-      <li class="card"><div class="s-h"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><div><span class="n">04</span><h3>PDF 전달</h3></div></div><p>카카오톡 채널 대화방으로 PDF를 보내 드립니다. 상담 상품은 이때 상담 시간을 정합니다.</p></li>
+      <li class="card"><div class="s-h"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><div><span class="n">04</span><h3>PDF 전달</h3></div></div><p>카카오톡 채널 대화방으로 PDF를 보내 드립니다. 상담을 추가하신 분은 이때 상담 시간을 정합니다.</p></li>
     </ol>
     <ul class="lead-time" aria-label="상품별 전달 기간">
       <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>무료 기질카드<b>2일</b></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>사주 흐름 리포트<b>5일</b></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>리포트 통합<b>7일</b></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>통합 + 상담 30분<b>7일 + 상담 예약</b></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>VVIP + 상담 60분<b>10일</b></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>사주로 보는 큰 틀<b>3영업일</b></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>사주로 보는 삶의 흐름<b>5일</b></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>사주와 자미로 보는 나의 모습<b>7일</b></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>사주와 자미로 보는 삶의 큰 그림<b>10일</b></li>
     </ul>
     <div class="apply" id="신청">
       <p class="ah"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><strong>신청서</strong> <span class="ph">무료 기질카드와 유료 리포트는 신청서가 따로입니다.</span></p>
@@ -1147,7 +1161,7 @@ footer{padding:26px 0 30px;font-size:13px}
       </ul>
       <div class="actions">
         <a class="btn btn-primary" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">무료 기질카드 신청서 열기</a>
-        <a class="btn btn-wait wl-b" data-wl="btn-paper" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다.">오픈 준비 중 · 예약 대기 신청</a>
+        <a class="btn btn-wait wl-b" data-wl="btn-paper" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다."><span class="wl-t">오픈 준비 중<span class="wl-d"> · </span><span class="wl-2">예약 대기 신청</span></span></a>
         <a class="btn btn-line" href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의</a>
       </div>
       <p class="small wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
@@ -1170,7 +1184,7 @@ footer{padding:26px 0 30px;font-size:13px}
     <div class="faq">
       <details>
         <summary><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>태어난 시각을 모르는데 신청할 수 있나요?</summary>
-        <div class="a"><p>유료 리포트는 오픈 준비 중이며, 지금은 결제를 받지 않습니다. 오픈한 뒤에는 시각을 모르셔도 신청할 수 있습니다. 사주는 시주(태어난 시각의 기둥)를 빼고 읽고, 뺀 부분은 리포트에 적어 둡니다. 자미두수는 태어난 시각으로 명반이 정해지므로 시각을 모르시면 통합 리포트의 범위가 줄어듭니다. 신청 전에 문의해 주시면 맞는 상품을 안내해 드립니다.</p><p>무료 기질카드는 명궁의 주성이 태어난 시각으로 정해지기 때문에 시각을 모르시면 만들기 어렵습니다. 대신 생년월일만으로 받는 일주풍경 카드를 준비 중입니다. 준비되면 홈페이지와 카카오톡 채널에서 안내해 드립니다.</p><p>시각을 아시는 경우에는 주민등록상 시각이 아닌 실제 태어난 시각을 적어 주세요. 출생증명서·산모수첩 기록이나 가족에게 들은 시각이 있으면 그것이 우선입니다.</p></div>
+        <div class="a"><p>유료 리포트는 오픈 준비 중이며, 지금은 결제를 받지 않습니다. 오픈한 뒤에는 시각을 모르셔도 신청할 수 있습니다. 사주는 시주(태어난 시각의 기둥)를 빼고 읽고, 뺀 부분은 리포트에 적어 둡니다. 자미두수는 태어난 시각으로 명반이 정해지므로 시각을 모르시면 사주·자미 통합 리포트의 범위가 줄어듭니다. 신청 전에 문의해 주시면 맞는 상품을 안내해 드립니다.</p><p>무료 기질카드는 명궁의 주성이 태어난 시각으로 정해지기 때문에 시각을 모르시면 만들기 어렵습니다. 대신 생년월일만으로 받는 일주풍경 카드를 준비 중입니다. 준비되면 홈페이지와 카카오톡 채널에서 안내해 드립니다.</p><p>시각을 아시는 경우에는 주민등록상 시각이 아닌 실제 태어난 시각을 적어 주세요. 출생증명서·산모수첩 기록이나 가족에게 들은 시각이 있으면 그것이 우선입니다.</p></div>
       </details>
       <details>
         <summary><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>음력 생일만 알아도 되나요?</summary>
@@ -1214,11 +1228,11 @@ footer{padding:26px 0 30px;font-size:13px}
         <dt>개인정보 처리방침</dt>
         <dd>수집 항목은 호칭·성별·생년월일·태어난 시각·출생지(시·군)·궁금한 점·채널 확인 단어이며, 리포트 작성·전달과 문의 대응에만 씁니다. 전달 후 90일이 지나면 파기합니다. 자세한 내용은 <a href="guide.html">이용안내</a>에 있습니다.</dd>
         <dt>이용안내</dt>
-        <dd><a href="guide.html">환불, AI 활용 고지, 개인정보 처리 안내</a></dd>
+        <dd class="lk"><a href="guide.html">환불, AI 활용 고지, 개인정보 처리 안내</a></dd>
         <dt>사업자 정보</dt>
         <dd>상호 언씬라인 · 대표자 이승현<br>사업자등록번호 207-58-01052<br>통신판매업 신고 면제(간이과세자)<br>사업장 주소 서울특별시 송파구 오금로11길 55, 214-60호(방이동, 현대주상복합빌딩)<br>전화 <a href="tel:07045717236">070-4571-7236</a> · 전자우편 <a href="mailto:contact@unseenline.kr">contact@unseenline.kr</a><br>문의 카카오톡 채널 '언씬라인'<br>호스팅 제공 Cloudflare, Inc.<br>자세한 내용은 <a href="guide.html#s6">이용안내</a>에 있습니다.</dd>
         <dt>문의</dt>
-        <dd><a href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의하기</a></dd>
+        <dd class="lk"><a href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의하기</a></dd>
         <dt>사주·자미두수 이야기</dt>
         <dd class="sns-l"><a href="https://blog.naver.com/unseenline" target="_blank" rel="noopener noreferrer">블로그</a><a href="https://www.instagram.com/unseenline.kr/" target="_blank" rel="noopener noreferrer">인스타그램</a><a href="https://www.threads.com/@unseenline.kr" target="_blank" rel="noopener noreferrer">스레드</a><a href="https://pf.kakao.com/_teYvX" target="_blank" rel="noopener noreferrer">카카오톡 채널</a></dd>
       </dl>
@@ -1612,8 +1626,8 @@ var ht=document.getElementById('hk-today');if(ht){var q=((jdn(ty,tm,td)+49)%60+6
   function open(t,html,from){$('#sheet-t').textContent=t;$('#sheet-b').innerHTML=html;sh.classList.add('open');bg.classList.add('open');sh.setAttribute('aria-hidden','false');last=from;$('#sheet-x').focus()}
   $('#sheet-x').addEventListener('click',close);bg.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classList.contains('open'))close()});
-  $$('.prod details').forEach(function(d){var s=$('summary',d);s.addEventListener('click',function(e){e.preventDefault();var t=$('h3',d.closest('.prod')).childNodes[0].textContent.trim();open(t+' · 포함 Step',$('.ph-list,ol',d).outerHTML,s)})});
-  var sb=$('#series-btn');if(sb)sb.addEventListener('click',function(){open('사주·자미두수 이야기 연재 목차',"<p class=\"ph-n\" style=\"margin-top:0\">제목과 순서, 회 수는 연재 준비 중 바뀔 수 있습니다.</p><h4>기본편 · 1~4단계</h4><ol><li><b>여덟 글자 읽는 법</b>사주팔자론<span>1단계 입문·틀 · 사주 · 13회</span></li><li><b>열두 궁 읽는 법</b>자미두수론<span>1단계 입문·틀 · 자미 · 15회(입문 9 + 사화 6)</span></li><li><b>일주 읽는 법</b>일주론<span>2단계 핵심 성격 · 사주 · 15회</span></li><li><b>명궁의 큰 별 읽는 법</b>주성론<span>2단계 핵심 성격 · 자미 · 16회</span></li><li><b>신살 읽는 법</b>신살론<span>3단계 보조·디테일 · 사주 · 9회</span></li><li><b>명궁의 작은 별 읽는 법</b>보조성론<span>3단계 보조·디테일 · 자미 · 9회</span></li><li><b>운의 흐름 읽는 법</b>대운·세운<span>4단계 시간·운세 · 사주 · 6회</span></li><li><b>자미의 시간 읽는 법</b>대한·유년<span>4단계 시간·운세 · 자미 · 4회</span></li></ol><h4>공통</h4><ol><li><b>리포트 읽는 법</b>종합 해석편<span>실전 적용 · 사주·자미 · 축약본 1회</span></li><li><b>용어 한 줄 사전</b><span>20회 · 신살 읽는 법이 끝난 뒤 토·일</span></li></ol><h4>심화편 · 5~9단계</h4><ol><li><b>십성 읽는 법</b>십성론<span>5단계 관계·구조 · 사주 · 8회</span></li><li><b>삼방사정 읽는 법</b>삼방사정론<span>5단계 관계·구조 · 자미 · 5회</span></li><li><b>합과 충 읽는 법</b>형충회합론<span>6단계 상호작용 · 사주 · 8회</span></li><li><b>사화의 흐름 읽는 법</b>비성사화론<span>6단계 상호작용 · 자미 · 4회</span></li><li><b>지장간 읽는 법</b>지장간론<span>7단계 숨은 이면 · 사주 · 6회</span></li><li><b>신궁과 공궁 읽는 법</b>신궁·공궁론<span>7단계 숨은 이면 · 자미 · 4회</span></li><li><b>12운성 읽는 법</b>12운성론<span>8단계 에너지 강약 · 사주 · 7회</span></li><li><b>별의 밝기 읽는 법</b>묘왕리함론<span>8단계 에너지 강약 · 자미 · 4회</span></li><li><b>격국 읽는 법</b>격국론<span>9단계 원국 완성 · 사주 · 7회</span></li><li><b>명반의 짝 읽는 법</b>자미 격국론<span>9단계 원국 완성 · 자미 · 6회</span></li></ol>",sb)});
+  $$('.prod details').forEach(function(d){var s=$('summary',d);s.addEventListener('click',function(e){e.preventDefault();var t=$('h3',d.closest('.prod')).textContent.replace(/\s+/g,' ').trim(),k=s.textContent.replace(/\s*보기\s*$/,'').trim().replace(/ /g,'\u00a0');open(t+' · '+k,$('.ph-list,ol',d).outerHTML,s)})});
+  var sb=$('#series-btn');if(sb)sb.addEventListener('click',function(){open('사주와 자미 읽는 법 · 연재 목차',"<p style=\"margin:0\">기초부터 심화까지, 사주와 자미를 통해 나와 삶의 흐름을 알아가는 연재</p><p class=\"ph-n\" style=\"margin-top:4px\">제목과 순서, 회 수는 연재 준비 중 바뀔 수 있습니다.</p><h4>기본편 · 1~4단계</h4><ol><li><b>여덟 글자 읽는 법</b>사주팔자론<span>1단계 입문·틀 · 사주 · 13회</span></li><li><b>열두 궁 읽는 법</b>자미두수론<span>1단계 입문·틀 · 자미 · 15회(입문 9 + 사화 6)</span></li><li><b>일주 읽는 법</b>일주론<span>2단계 핵심 성격 · 사주 · 15회</span></li><li><b>명궁의 큰 별 읽는 법</b>주성론<span>2단계 핵심 성격 · 자미 · 16회</span></li><li><b>신살 읽는 법</b>신살론<span>3단계 보조·디테일 · 사주 · 9회</span></li><li><b>명궁의 작은 별 읽는 법</b>보조성론<span>3단계 보조·디테일 · 자미 · 9회</span></li><li><b>운의 흐름 읽는 법</b>대운·세운<span>4단계 시간·운세 · 사주 · 6회</span></li><li><b>자미의 시간 읽는 법</b>대한·유년<span>4단계 시간·운세 · 자미 · 4회</span></li></ol><h4>공통</h4><ol><li><b>리포트 읽는 법</b>종합 해석편<span>실전 적용 · 사주·자미 · 축약본 1회</span></li><li><b>용어 한 줄 사전</b><span>20회 · 신살 읽는 법이 끝난 뒤 토·일</span></li></ol><h4>심화편 · 5~9단계</h4><ol><li><b>십성 읽는 법</b>십성론<span>5단계 관계·구조 · 사주 · 8회</span></li><li><b>삼방사정 읽는 법</b>삼방사정론<span>5단계 관계·구조 · 자미 · 5회</span></li><li><b>합과 충 읽는 법</b>형충회합론<span>6단계 상호작용 · 사주 · 8회</span></li><li><b>사화의 흐름 읽는 법</b>비성사화론<span>6단계 상호작용 · 자미 · 4회</span></li><li><b>지장간 읽는 법</b>지장간론<span>7단계 숨은 이면 · 사주 · 6회</span></li><li><b>신궁과 공궁 읽는 법</b>신궁·공궁론<span>7단계 숨은 이면 · 자미 · 4회</span></li><li><b>12운성 읽는 법</b>12운성론<span>8단계 에너지 강약 · 사주 · 7회</span></li><li><b>별의 밝기 읽는 법</b>묘왕리함론<span>8단계 에너지 강약 · 자미 · 4회</span></li><li><b>격국 읽는 법</b>격국론<span>9단계 원국 완성 · 사주 · 7회</span></li><li><b>명반의 짝 읽는 법</b>자미 격국론<span>9단계 원국 완성 · 자미 · 6회</span></li></ol>",sb)});
   $$('#faq details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)$$('#faq details').forEach(function(o){if(o!==d)o.open=false})})});
 })();
 </script>
