@@ -68,6 +68,7 @@ table.pc{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fix
 .pc td.st{font-weight:600;color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--l-line);padding:5px 2px}
 .pc td.sl{background:var(--soft);box-shadow:inset 0 0 0 1px var(--l-line);color:var(--ink);font-size:12px;line-height:1.5;padding:5px 2px}
 .pc td.gl{background:#fff;box-shadow:inset 0 0 0 1px var(--l-line);color:var(--red-press);font-weight:700;font-size:12px;line-height:1.5;padding:5px 2px}
+.pc td.ot{background:#fff;box-shadow:inset 0 0 0 1px var(--l-line);color:var(--ink);font-weight:400;font-size:12px;line-height:1.5;padding:5px 2px}
 .pc td .no{color:var(--muted);font-weight:400}
 .pc td.off{background:transparent;box-shadow:none;color:var(--muted)}
 .meta{font-size:12.5px;color:var(--muted);margin:6px 0 0}
@@ -114,7 +115,7 @@ main[data-v=ziwei] .sj{display:none!important}
 <main class="wrap" data-v="saju">
   <h1 id="h1">내 사주팔자 명식 보기</h1>
   <div class="seg" role="group" aria-label="보기 고르기"><button type="button" id="vS" aria-pressed="true">사주팔자 명식</button><button type="button" id="vZ" aria-pressed="false">자미두수 명반</button></div>
-  <p class="sub" id="sub">생년월일시를 넣으면 사주 여덟 글자와 십성·지장간·12운성·12신살·길신, 오행 분포, 대운·세운이 바로 뜹니다.</p>
+  <p class="sub" id="sub">생년월일시를 넣으면 사주 여덟 글자와 십성·지장간·12운성·12신살·길신·기타 신살, 오행 분포, 대운·세운이 바로 뜹니다.</p>
   <p class="priv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:1px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>입력값은 기기 밖으로 나가지 않습니다.</b> 계산은 이 화면 안에서만 하고 서버로 보내지 않습니다. 아래 「이 기기에 저장」을 체크했을 때만 이 기기의 브라우저에 남깁니다.</span></p>
 
   <form id="F" class="card" novalidate>
@@ -225,7 +226,7 @@ main[data-v=ziwei] .sj{display:none!important}
 
   var ZN_UNK = '태어난 시각을 모르면 명반을 만들 수 없습니다(명궁이 시각으로 정해집니다). 시각을 넣고 다시 보세요.';
   var VIEW = {
-    saju: { h: '내 사주팔자 명식 보기', go: '명식 보기', sub: '생년월일시를 넣으면 사주 여덟 글자와 십성·지장간·12운성·12신살·길신, 오행 분포, 대운·세운이 바로 뜹니다.' },
+    saju: { h: '내 사주팔자 명식 보기', go: '명식 보기', sub: '생년월일시를 넣으면 사주 여덟 글자와 십성·지장간·12운성·12신살·길신·기타 신살, 오행 분포, 대운·세운이 바로 뜹니다.' },
     ziwei: { h: '내 자미두수 명반 보기', go: '명반 보기', sub: '자미두수 명반은 태어난 시각이 있어야 나옵니다(명궁이 시각으로 정해집니다). 생년월일시를 넣으면 12궁의 별과 밝기, 생년 사화, 대한이 바로 뜹니다.' }
   };
   var view = 'saju', mainV = document.querySelector('main[data-v]');
@@ -353,7 +354,10 @@ main[data-v=ziwei] .sj{display:none!important}
     tbd.appendChild(row('지장간', each(function (p) { return { c: 'hs', h: p.hidden_stems.map(function (h, i, a) { var j = i === a.length - 1; var t = h.stem + '<small>' + h.ten_star + '</small>'; return '<div>' + (j ? '<b>' + chip(h.stem) + '</b>' : chip(h.stem)) + '<small>' + h.ten_star + '</small></div>'; }).join('') }; })));
     tbd.appendChild(row('12운성', each(function (p) { return p.twelve_stage_day; }), 'st'));
     tbd.appendChild(row('12신살', each(function (p) { return { c: 'sl', h: p.sinsal12.map(esc).join('<br>') }; })));
-    tbd.appendChild(row('길신', each(function (p) { return { c: 'gl', h: p.gilsin.length ? p.gilsin.map(esc).join('<br>') : '<span class="no">—</span>' }; })));
+    var GIL = ['천을귀인', '태극귀인', '복성귀인', '문창귀인', '문곡귀인', '학당귀인', '관귀학관', '천주귀인', '천덕귀인', '월덕귀인', '암록', '건록', '협록', '금여'];
+    var cell = function (list, c) { return { c: c, h: list.length ? list.map(esc).join('<br>') : '<span class="no">—</span>' }; };
+    tbd.appendChild(row('길신', each(function (p) { return cell(p.gilsin.filter(function (n) { return GIL.indexOf(n) >= 0; }), 'gl'); })));
+    tbd.appendChild(row('기타 신살', each(function (p) { return cell(p.gilsin.filter(function (n) { return GIL.indexOf(n) < 0; }), 'ot'); })));
     $('#rt').textContent = (g === 'M' ? '남' : '여') + ' · ' + (S.pillars.day[0] + ' 일간(' + SK[ST.indexOf(S.pillars.day[0])] + SE[S.pillars.day[0]] + ')') + ' · 일주 ' + P.day + '(' + ko(P.day) + ')';
     var bt = R.birth; var tsl = unk ? '시각 모름(시주 비움, 년·월주는 그날 정오 기준)' : '표준시 ' + bt.standard.slice(11) + ' → 진태양시 ' + bt.trueSolar.slice(11) + ' (경도 ' + lon + ', ' + pname + ', 균시차 ' + (bt.eot >= 0 ? '+' : '') + bt.eot + '분' + (bt.dst ? ', 서머타임 ' + bt.dst + '분 제외' : '') + ')';
     $('#mt').textContent = '양력 ' + R.solar.y + '-' + String(R.solar.m).padStart(2, '0') + '-' + String(R.solar.d).padStart(2, '0') + ' · ' + tsl;
