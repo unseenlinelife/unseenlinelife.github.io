@@ -358,6 +358,19 @@ footer{padding:26px 0 30px;font-size:13px}
 .foot .r-disc{background:var(--d-card);color:var(--d-body)}
 .foot .r-disc .ic{color:var(--red-dk)}
 .foot dl{display:grid;grid-template-columns:118px 1fr;gap:6px 10px;margin:0 0 10px;align-items:baseline}
+.f-links{display:flex;flex-wrap:wrap;gap:0 14px;margin:0 0 4px}
+.foot .f-links a:not(.btn){color:var(--d-sub);text-decoration:none}
+.foot .f-links a.pp{color:var(--d-text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.f-id{margin:2px 0 8px;font-size:12.5px;line-height:1.6;color:var(--d-sub)}
+.f-id a{color:var(--d-sub);white-space:nowrap}
+.foot .f-id a:not(.btn){display:inline;min-height:0}
+.f-biz{margin:0 0 10px;border-top:1px solid var(--d-line)}
+.f-biz>summary{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;list-style:none;font-weight:700;color:var(--d-text)}
+.f-biz>summary::-webkit-details-marker{display:none}
+.f-biz>summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);margin-left:2px}
+.f-biz[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.f-biz>summary:focus-visible{outline:2px solid var(--d-text);outline-offset:2px}
+.f-biz dl{margin:4px 0 6px}
 .foot dd a:not(.btn){display:inline;min-height:0}
 .foot dd.lk a:not(.btn),.foot dd.sns-l a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
 .foot dt{font-weight:700;color:var(--d-text)}
@@ -593,6 +606,7 @@ footer{padding:26px 0 30px;font-size:13px}
 .jf-lnk:focus-visible{outline:2px solid var(--red-dk);outline-offset:2px;border-radius:4px}
 .jf-pb{margin:4px 0 0;padding:12px;border:1px solid var(--d-line);border-radius:var(--r-m)}
 .jf-pr{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--d-line)}.jf-pl{margin:0 0 6px;font-size:14px;line-height:1.45;color:var(--d-text)}.jf-pr .jf-acts{margin:10px 0 6px}
+.jf-rl{padding-left:44px;text-indent:-44px}.jf-rl b{display:inline-block;width:44px;text-indent:0;font-weight:600;color:var(--d-text)}
 .jf-s{margin:0 0 10px;font-size:13px;color:var(--d-body)}
 .jf-f{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:flex-end;margin:0}
 .jf-n{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--d-sub)}
@@ -828,7 +842,7 @@ footer{padding:26px 0 30px;font-size:13px}
               <p class="jf-err" id="jf2-err" role="alert" hidden></p>
               <div class="jf-pr" id="jf2-out" aria-live="polite" hidden>
                 <p class="jf-pl" id="jf2-l1"></p>
-                <p class="jf-pl" id="jf2-l2"></p>
+                <div id="jf2-rel"></div>
                 <p class="jf-pl" id="jf2-l3"></p>
                 <p class="jf-sm" id="jf2-n" hidden></p>
                 <div class="jf-acts"><button type="button" class="btn btn-paper" id="jf2-copy">문장 복사</button></div>
@@ -1044,8 +1058,8 @@ footer{padding:26px 0 30px;font-size:13px}
   <div class="wrap">
     <div class="prods">
       <article class="card prod">
-        <h3>무료 기질카드</h3>
-        <p class="kind">처음 보시는 분께</p>
+        <h3>처음 만나는 나의 기질</h3>
+        <p class="kind">사주·자미 입문 기질카드</p>
         <p class="price">무료</p>
         <ul>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>사주 일주 · 자미 명궁</li>
@@ -1054,7 +1068,7 @@ footer{padding:26px 0 30px;font-size:13px}
         </ul>
         <details>
           <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>카드 구성 보기</summary>
-          <div class="ph-list"><h4>일주 카드</h4><ol><li><b>앞면</b> 일주 풍경 그림</li><li><b>뒷면</b> 두 글자 풀이</li></ol><h4>명궁 카드</h4><ol><li><b>앞면</b> 주성 이름과 엠블럼</li><li><b>뒷면</b> 주성 기질 풀이</li></ol></div>
+          <div class="ph-list"><h4>일주 카드</h4><ol><li><b>앞면</b> 일주의 풍경 그림</li><li><b>뒷면</b> 두 글자 풀이</li></ol><h4>명궁 카드</h4><ol><li><b>앞면</b> 주성 이름과 엠블럼</li><li><b>뒷면</b> 주성 기질 풀이</li></ol></div>
         </details>
 <a class="btn btn-ink" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">신청하기</a>
       </article>
@@ -1071,7 +1085,7 @@ footer{padding:26px 0 30px;font-size:13px}
           <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>포함 Step 보기</summary>
           <div class="ph-list"><h4>사주 원국 읽기 · Step 1~5</h4><ol><li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li><b>Step 3</b> 수호와 특수 조건</li><li><b>Step 4</b> 지지의 변화</li><li><b>Step 5</b> 살리는 기운과 피할 기운</li></ol></div>
         </details>
-<a class="btn btn-wait wl-b" data-wl="btn-ink" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다."><span class="wl-t">오픈 준비 중<span class="wl-d"> · </span><span class="wl-2">예약 대기 신청</span></span></a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
+<a class="btn btn-wait wl-b" data-wl="btn-ink" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 카카오톡 채널 추가로 이어지며, 오픈하는 날 채널로 알려 드립니다."><span class="wl-t">오픈 준비 중<span class="wl-d"> · </span><span class="wl-2">예약 대기 신청</span></span></a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
       </article>
       <article class="card prod">
         <h3><span class="nw">사주로 보는</span> <span class="nw">삶의 흐름</span></h3>
@@ -1086,7 +1100,7 @@ footer{padding:26px 0 30px;font-size:13px}
           <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>포함 Step 보기</summary>
           <div class="ph-list"><h4>사주 원국 읽기 · Step 1~5</h4><ol><li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li><b>Step 3</b> 수호와 특수 조건</li><li><b>Step 4</b> 지지의 변화</li><li><b>Step 5</b> 살리는 기운과 피할 기운</li></ol><h4>사주로 본 흐름 · Step 11~12</h4><ol><li><b>Step 11</b> 커리어 흐름</li><li><b>Step 12</b> 재물 구조</li></ol></div>
         </details>
-<a class="btn btn-wait wl-b" data-wl="btn-ink" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다."><span class="wl-t">오픈 준비 중<span class="wl-d"> · </span><span class="wl-2">예약 대기 신청</span></span></a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
+<a class="btn btn-wait wl-b" data-wl="btn-ink" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 카카오톡 채널 추가로 이어지며, 오픈하는 날 채널로 알려 드립니다."><span class="wl-t">오픈 준비 중<span class="wl-d"> · </span><span class="wl-2">예약 대기 신청</span></span></a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
       </article>
       <article class="card prod feat">
         <span class="flag rec">추천</span>
@@ -1102,7 +1116,7 @@ footer{padding:26px 0 30px;font-size:13px}
           <summary><svg class="ic-win" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M1.5 6.2h13"/></svg>포함 Step 보기</summary>
           <div class="ph-list"><h4>사주 원국 읽기 · Step 1~5</h4><ol><li><b>Step 1</b> 본질과 환경</li><li><b>Step 2</b> 무기와 에너지</li><li><b>Step 3</b> 수호와 특수 조건</li><li><b>Step 4</b> 지지의 변화</li><li><b>Step 5</b> 살리는 기운과 피할 기운</li></ol><h4>자미두수로 본 세부 · Step 6~10</h4><ol><li><b>Step 6</b> 선천 본질</li><li><b>Step 7</b> 핵심궁</li><li><b>Step 8</b> 12궁 스캔</li><li><b>Step 9</b> 인과 구조</li><li><b>Step 10</b> 미시 타이밍</li></ol><h4>사주·자미두수로 본 흐름 · Step 11~14</h4><ol><li><b>Step 11</b> 커리어 흐름</li><li><b>Step 12</b> 재물 구조</li><li><b>Step 13</b> 대운·대한 흐름</li><li><b>Step 14</b> 업상·물상대체와 생활처방</li></ol></div>
         </details>
-<a class="btn btn-wait wl-b" data-wl="btn-paper" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다."><span class="wl-t">오픈 준비 중<span class="wl-d"> · </span><span class="wl-2">예약 대기 신청</span></span></a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
+<a class="btn btn-wait wl-b" data-wl="btn-paper" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 카카오톡 채널 추가로 이어지며, 오픈하는 날 채널로 알려 드립니다."><span class="wl-t">오픈 준비 중<span class="wl-d"> · </span><span class="wl-2">예약 대기 신청</span></span></a><p class="wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
       </article>
       <article class="card prod">
         <span class="flag wait">준비 중</span>
@@ -1161,7 +1175,7 @@ footer{padding:26px 0 30px;font-size:13px}
       </ul>
       <div class="actions">
         <a class="btn btn-primary" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" data-link="free" target="_blank" rel="noopener noreferrer">무료 기질카드 신청서 열기</a>
-        <a class="btn btn-wait wl-b" data-wl="btn-paper" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 예약 대기를 신청하면 오픈 소식을 카카오톡 채널로 안내해 드립니다."><span class="wl-t">오픈 준비 중<span class="wl-d"> · </span><span class="wl-2">예약 대기 신청</span></span></a>
+        <a class="btn btn-wait wl-b" data-wl="btn-paper" role="link" aria-disabled="true" aria-label="오픈 준비 중 · 예약 대기 신청. 유료 리포트는 준비 중입니다. 카카오톡 채널 추가로 이어지며, 오픈하는 날 채널로 알려 드립니다."><span class="wl-t">오픈 준비 중<span class="wl-d"> · </span><span class="wl-2">예약 대기 신청</span></span></a>
         <a class="btn btn-line" href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의</a>
       </div>
       <p class="small wl-n" data-wl-n>예약 대기 접수는 곧 열립니다</p>
@@ -1184,7 +1198,7 @@ footer{padding:26px 0 30px;font-size:13px}
     <div class="faq">
       <details>
         <summary><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>태어난 시각을 모르는데 신청할 수 있나요?</summary>
-        <div class="a"><p>유료 리포트는 오픈 준비 중이며, 지금은 결제를 받지 않습니다. 오픈한 뒤에는 시각을 모르셔도 신청할 수 있습니다. 사주는 시주(태어난 시각의 기둥)를 빼고 읽고, 뺀 부분은 리포트에 적어 둡니다. 자미두수는 태어난 시각으로 명반이 정해지므로 시각을 모르시면 사주·자미 통합 리포트의 범위가 줄어듭니다. 신청 전에 문의해 주시면 맞는 상품을 안내해 드립니다.</p><p>무료 기질카드는 명궁의 주성이 태어난 시각으로 정해지기 때문에 시각을 모르시면 만들기 어렵습니다. 대신 생년월일만으로 받는 일주풍경 카드를 준비 중입니다. 준비되면 홈페이지와 카카오톡 채널에서 안내해 드립니다.</p><p>시각을 아시는 경우에는 주민등록상 시각이 아닌 실제 태어난 시각을 적어 주세요. 출생증명서·산모수첩 기록이나 가족에게 들은 시각이 있으면 그것이 우선입니다.</p></div>
+        <div class="a"><p>유료 리포트는 오픈 준비 중이며, 지금은 결제를 받지 않습니다. 오픈한 뒤에는 시각을 모르셔도 신청할 수 있습니다. 사주는 시주(태어난 시각의 기둥)를 빼고 읽고, 뺀 부분은 리포트에 적어 둡니다. 자미두수는 태어난 시각으로 명반이 정해지므로 시각을 모르시면 사주·자미 통합 리포트의 범위가 줄어듭니다. 신청 전에 문의해 주시면 맞는 상품을 안내해 드립니다.</p><p>무료 기질카드는 명궁의 주성이 태어난 시각으로 정해지기 때문에 시각을 모르시면 만들기 어렵습니다. 대신 생년월일만으로 받는 일주의 풍경 카드를 준비 중입니다. 준비되면 홈페이지와 카카오톡 채널에서 안내해 드립니다.</p><p>시각을 아시는 경우에는 주민등록상 시각이 아닌 실제 태어난 시각을 적어 주세요. 출생증명서·산모수첩 기록이나 가족에게 들은 시각이 있으면 그것이 우선입니다.</p></div>
       </details>
       <details>
         <summary><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>음력 생일만 알아도 되나요?</summary>
@@ -1223,19 +1237,19 @@ footer{padding:26px 0 30px;font-size:13px}
   <div class="wrap foot">
     <div class="foot-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 283.50 182.34" role="img" aria-label="UNLN 언씬라인 UNSEENLINE 보이지 않는 운명의 선을 읽습니다."><title>언씬라인 UNLN</title><rect x="44" y="44" width="256" height="113.13" fill="none" stroke="#3d3b36"/><line x1="108" y1="44" x2="108" y2="157.13" stroke="#3d3b36" stroke-width="1"/><line x1="172" y1="44" x2="172" y2="157.13" stroke="#3d3b36" stroke-width="1"/><line x1="236" y1="44" x2="236" y2="157.13" stroke="#3d3b36" stroke-width="1"/><line x1="44" y1="100.56" x2="300" y2="100.56" stroke="#8a877d" stroke-width="1"/><clipPath id="ft2t"><rect x="-9999" y="-9999" width="99999" height="10096.79"/></clipPath><clipPath id="ft2b"><rect x="-9999" y="103.34" width="99999" height="99999"/></clipPath><path clip-path="url(#ft2t)" fill="#f3f1ec" d="M87.60 72.28L87.60 108.06C87.60 114.55 83.07 119.31 75.96 119.31C68.93 119.31 64.32 114.55 64.32 108.06L64.32 72.28L52.60 72.28L52.60 109C52.60 121.42 61.90 129.63 75.96 129.63C90.02 129.63 99.40 121.42 99.40 109L99.40 72.28Z M163.59 72.28L151.95 72.28L151.95 108.22L151.41 108.22L126.72 72.28L116.41 72.28L116.41 128.84L128.13 128.84L128.13 92.91L128.59 92.91L153.44 128.84L163.59 128.84Z M183.45 128.84L224.55 128.84L224.55 119.16L195.17 119.16L195.17 72.28L183.45 72.28Z M291.59 72.28L279.95 72.28L279.95 108.22L279.41 108.22L254.72 72.28L244.41 72.28L244.41 128.84L256.13 128.84L256.13 92.91L256.59 92.91L281.44 128.84L291.59 128.84Z"/><path clip-path="url(#ft2b)" fill="#f3f1ec" d="M87.60 72.28L87.60 108.06C87.60 114.55 83.07 119.31 75.96 119.31C68.93 119.31 64.32 114.55 64.32 108.06L64.32 72.28L52.60 72.28L52.60 109C52.60 121.42 61.90 129.63 75.96 129.63C90.02 129.63 99.40 121.42 99.40 109L99.40 72.28Z M163.59 72.28L151.95 72.28L151.95 108.22L151.41 108.22L126.72 72.28L116.41 72.28L116.41 128.84L128.13 128.84L128.13 92.91L128.59 92.91L153.44 128.84L163.59 128.84Z M183.45 128.84L224.55 128.84L224.55 119.16L195.17 119.16L195.17 72.28L183.45 72.28Z M291.59 72.28L279.95 72.28L279.95 108.22L279.41 108.22L254.72 72.28L244.41 72.28L244.41 128.84L256.13 128.84L256.13 92.91L256.59 92.91L281.44 128.84L291.59 128.84Z"/><rect x="309" y="118.34" width="10.5" height="10.5" fill="#f36458"/><path fill="#f3f1ec" d="M57.82 172.02L55.76 172.02L55.76 176.51L52.78 176.51C52.40 174.45 50.62 173.06 48.43 173.06C45.91 173.06 44 174.80 44 177.27C44 179.74 45.91 181.50 48.43 181.50C50.57 181.50 52.30 180.17 52.74 178.20L55.76 178.20L55.76 184.30L57.82 184.30ZM58.25 186.77L48.88 186.77L48.88 183.06L46.82 183.06L46.82 188.44L58.25 188.44ZM48.43 174.86C49.81 174.86 50.85 175.79 50.87 177.27C50.85 178.76 49.81 179.72 48.43 179.72C47.02 179.72 45.97 178.76 45.97 177.27C45.97 175.79 47.02 174.86 48.43 174.86Z M74.83 172.00L72.77 172.00L72.77 184.27L74.83 184.27ZM75.18 186.77L65.35 186.77L65.35 183.06L63.27 183.06L63.27 188.44L75.18 188.44ZM64.83 174.90L64.83 173.15L62.88 173.15L62.88 174.90C62.86 176.81 62.30 179.07 60.34 180.26L61.49 181.74C62.67 181.02 63.41 179.86 63.84 178.53C64.23 179.90 64.94 181.14 66.16 181.91C67.35 181.16 68.05 179.94 68.45 178.57C68.87 179.90 69.62 181.03 70.82 181.74L71.95 180.26C69.99 179.11 69.39 176.94 69.41 174.90L69.41 173.15L67.46 173.15L67.46 174.90C67.46 176.37 67.20 178.14 66.16 179.46C65.07 178.13 64.81 176.32 64.83 174.90Z M90.52 172.00L88.47 172.00L88.47 188.79L90.52 188.79L90.52 180.17L93.09 180.17L93.09 178.44L90.52 178.44ZM85.77 173.47L78.05 173.47L78.05 175.14L83.71 175.14L83.71 178.14L78.08 178.14L78.08 184.84L79.46 184.84C82.50 184.84 84.80 184.73 87.38 184.27L87.19 182.60C84.85 183.01 82.78 183.12 80.13 183.14L80.13 179.80L85.77 179.80Z M108.15 172.02L106.07 172.02L106.07 184.14L108.15 184.14ZM108.62 186.77L99.13 186.77L99.13 182.91L97.06 182.91L97.06 188.44L108.62 188.44ZM99.00 173.12C96.44 173.12 94.48 174.88 94.48 177.31C94.48 179.80 96.44 181.52 99.00 181.52C101.55 181.52 103.51 179.80 103.51 177.31C103.51 174.88 101.55 173.12 99.00 173.12ZM99.00 174.92C100.40 174.92 101.49 175.86 101.49 177.31C101.49 178.79 100.40 179.72 99.00 179.72C97.58 179.72 96.48 178.79 96.50 177.31C96.48 175.86 97.58 174.92 99.00 174.92Z"/><path fill="#f3f1ec" d="M115.62 183.08C115.63 185.85 116.38 188.15 117.72 190.11L118.84 190.11C117.84 188.66 116.92 185.69 116.92 183.08C116.92 180.47 117.84 177.52 118.84 176.07L117.72 176.07C116.38 178.01 115.63 180.31 115.62 183.08Z M127.66 176.52L127.66 183.43C127.66 184.97 126.61 186.08 124.85 186.08C123.10 186.08 122.04 184.97 122.04 183.43L122.04 176.52L120.72 176.52L120.72 183.54C120.72 185.72 122.34 187.32 124.85 187.32C127.35 187.32 128.98 185.72 128.98 183.54L128.98 176.52Z M132.57 182.35C132.57 180.97 133.42 180.20 134.58 180.20C135.71 180.20 136.38 180.93 136.38 182.16L136.38 187.13L137.64 187.13L137.64 182.07C137.64 180.05 136.57 179.07 134.96 179.07C133.74 179.07 133.01 179.61 132.63 180.42L132.53 180.42L132.53 179.17L131.31 179.17L131.31 187.13L132.57 187.13Z M144.23 181.24L145.47 181.24C145.30 179.95 144.26 179.07 142.62 179.07C140.87 179.07 139.68 180.05 139.68 181.41C139.68 182.47 140.41 183.23 141.80 183.55L143.00 183.83C143.91 184.03 144.31 184.42 144.31 184.97C144.31 185.72 143.59 186.19 142.46 186.19C141.47 186.19 140.89 185.82 140.75 185.04L139.43 185.04C139.63 186.50 140.70 187.29 142.49 187.29C144.48 187.29 145.61 186.28 145.61 184.90C145.61 183.79 144.91 183.08 143.49 182.75L142.30 182.45C141.36 182.23 140.94 181.87 140.94 181.34C140.94 180.67 141.64 180.14 142.62 180.14C143.56 180.14 144.06 180.58 144.23 181.24Z M150.74 187.29C152.38 187.29 153.55 186.47 153.94 185.26L152.59 185.26C152.29 185.76 151.69 186.17 150.74 186.17C149.32 186.17 148.34 185.25 148.28 183.57L154.05 183.57L154.05 183.04C154.05 180.09 152.29 179.07 150.62 179.07C148.46 179.07 147.02 180.77 147.02 183.21C147.02 185.66 148.44 187.29 150.74 187.29ZM148.30 182.50C148.37 181.27 149.25 180.18 150.62 180.18C151.93 180.18 152.78 181.16 152.78 182.50Z M159.18 187.29C160.82 187.29 162.00 186.47 162.38 185.26L161.03 185.26C160.74 185.76 160.14 186.17 159.18 186.17C157.76 186.17 156.78 185.25 156.72 183.57L162.49 183.57L162.49 183.04C162.49 180.09 160.74 179.07 159.07 179.07C156.90 179.07 155.46 180.77 155.46 183.21C155.46 185.66 156.88 187.29 159.18 187.29ZM156.74 182.50C156.81 181.27 157.69 180.18 159.07 180.18C160.37 180.18 161.22 181.16 161.22 182.50Z M165.54 182.35C165.54 180.97 166.39 180.20 167.55 180.20C168.68 180.20 169.35 180.93 169.35 182.16L169.35 187.13L170.61 187.13L170.61 182.07C170.61 180.05 169.54 179.07 167.93 179.07C166.72 179.07 165.98 179.61 165.60 180.42L165.50 180.42L165.50 179.17L164.28 179.17L164.28 187.13L165.54 187.13Z  M176.86 187.13L184.04 187.13L184.04 185.95L178.18 185.95L178.18 176.52L176.86 176.52Z M185.78 187.13L187.04 187.13L187.04 179.17L185.78 179.17ZM186.41 177.85C186.90 177.85 187.31 177.49 187.31 177.02C187.31 176.55 186.90 176.18 186.41 176.18C185.93 176.18 185.53 176.55 185.53 177.02C185.53 177.49 185.93 177.85 186.41 177.85Z M190.46 182.35C190.46 180.97 191.31 180.20 192.47 180.20C193.60 180.20 194.27 180.93 194.27 182.16L194.27 187.13L195.53 187.13L195.53 182.07C195.53 180.05 194.46 179.07 192.85 179.07C191.63 179.07 190.90 179.61 190.52 180.42L190.42 180.42L190.42 179.17L189.20 179.17L189.20 187.13L190.46 187.13Z M201.04 187.29C202.68 187.29 203.85 186.47 204.23 185.26L202.89 185.26C202.59 185.76 201.99 186.17 201.04 186.17C199.62 186.17 198.64 185.25 198.58 183.57L204.35 183.57L204.35 183.04C204.35 180.09 202.59 179.07 200.92 179.07C198.75 179.07 197.32 180.77 197.32 183.21C197.32 185.66 198.74 187.29 201.04 187.29ZM198.59 182.50C198.67 181.27 199.55 180.18 200.92 180.18C202.23 180.18 203.08 181.16 203.08 182.50Z M208.91 183.08C208.90 180.31 208.15 178.01 206.80 176.07L205.69 176.07C206.68 177.52 207.61 180.47 207.61 183.08C207.61 185.69 206.68 188.66 205.69 190.11L206.80 190.11C208.15 188.15 208.90 185.85 208.91 183.08Z"/></svg></div>
     <div>
-      <p class="r-disc"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>본 리포트는 사주명리·자미두수 이론에 따른 해석이며 미래를 단정하지 않습니다. 의료·법률·재무 판단은 해당 전문가와 상의하십시오.</span></p>
-      <dl>
+      <p class="r-disc"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>사주명리·자미두수 이론에 따른 해석이며 미래를 단정하지 않습니다.</span></p>
+      <p class="f-links"><a href="guide.html">이용안내</a><a class="pp" href="guide.html#s5">개인정보 처리방침</a><a href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 문의</a><a href="https://blog.naver.com/unseenline" target="_blank" rel="noopener noreferrer">블로그</a><a href="https://www.instagram.com/unseenline.kr/" target="_blank" rel="noopener noreferrer">인스타그램</a><a href="https://www.threads.com/@unseenline.kr" target="_blank" rel="noopener noreferrer">스레드</a></p>
+        <p class="f-id">상호 언씬라인 · 대표자 이승현<span class="f-sep"> · </span>사업자등록번호 207-58-01052<span class="f-sep"> · </span>사업장 주소 서울특별시 송파구 오금로11길 55, 214-60호(방이동, 현대주상복합빌딩)<span class="f-sep"> · </span>전화 <a href="tel:07045717236">070-4571-7236</a> · 전자우편 <a href="mailto:contact@unseenline.kr">contact@unseenline.kr</a><span class="f-sep"> · </span>호스팅 제공 Cloudflare, Inc.</p>
+      <details class="f-biz"><summary>사업자 상세 · 개인정보 처리 요약 · 이용 전 알림</summary>
+        <dl>
+        <dt>사업자 상세</dt>
+        <dd>통신판매업 신고 면제(간이과세자)<br>문의 카카오톡 채널 '언씬라인'<br>자세한 내용은 <a href="guide.html#s6">이용안내</a>에 있습니다.</dd>
         <dt>개인정보 처리방침</dt>
         <dd>수집 항목은 호칭·성별·생년월일·태어난 시각·출생지(시·군)·궁금한 점·채널 확인 단어이며, 리포트 작성·전달과 문의 대응에만 씁니다. 전달 후 90일이 지나면 파기합니다. 자세한 내용은 <a href="guide.html">이용안내</a>에 있습니다.</dd>
-        <dt>이용안내</dt>
-        <dd class="lk"><a href="guide.html">환불, AI 활용 고지, 개인정보 처리 안내</a></dd>
-        <dt>사업자 정보</dt>
-        <dd>상호 언씬라인 · 대표자 이승현<br>사업자등록번호 207-58-01052<br>통신판매업 신고 면제(간이과세자)<br>사업장 주소 서울특별시 송파구 오금로11길 55, 214-60호(방이동, 현대주상복합빌딩)<br>전화 <a href="tel:07045717236">070-4571-7236</a> · 전자우편 <a href="mailto:contact@unseenline.kr">contact@unseenline.kr</a><br>문의 카카오톡 채널 '언씬라인'<br>호스팅 제공 Cloudflare, Inc.<br>자세한 내용은 <a href="guide.html#s6">이용안내</a>에 있습니다.</dd>
-        <dt>문의</dt>
-        <dd class="lk"><a href="https://pf.kakao.com/_teYvX/chat" data-link="kakao" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의하기</a></dd>
-        <dt>사주·자미두수 이야기</dt>
-        <dd class="sns-l"><a href="https://blog.naver.com/unseenline" target="_blank" rel="noopener noreferrer">블로그</a><a href="https://www.instagram.com/unseenline.kr/" target="_blank" rel="noopener noreferrer">인스타그램</a><a href="https://www.threads.com/@unseenline.kr" target="_blank" rel="noopener noreferrer">스레드</a><a href="https://pf.kakao.com/_teYvX" target="_blank" rel="noopener noreferrer">카카오톡 채널</a></dd>
-      </dl>
+        <dt>이용 전 알림</dt>
+        <dd>본 리포트는 사주명리·자미두수 이론에 따른 해석이며 미래를 단정하지 않습니다. 의료·법률·재무 판단은 해당 전문가와 상의하십시오.</dd>
+        </dl>
+      </details>
       <p class="copy">© 2026 언씬라인 UNSEENLINE</p>
     </div>
   </div>
@@ -1267,7 +1281,7 @@ const LINKS = {
   free: "https://forms.gle/2QW6NWZhCTcyH7Yf9",
   kakao: "https://pf.kakao.com/_teYvX/chat"
 };
-const WAITLIST_FORM_URL = "";
+const WAITLIST_FORM_URL = "https://pf.kakao.com/_teYvX";
 (() => {
   const u = String(WAITLIST_FORM_URL || "").trim();
   if (u.indexOf("https://") !== 0 || u.length < 12) return;
@@ -1277,7 +1291,7 @@ const WAITLIST_FORM_URL = "";
     a.setAttribute("aria-label", a.getAttribute("aria-label") + " 새 창으로 열립니다.");
     a.classList.remove("btn-wait"); a.classList.add(a.getAttribute("data-wl") || "btn-ink");
   });
-  document.querySelectorAll("[data-wl-n]").forEach(p => { p.textContent = "결제 없이 소식만 받아요"; });
+  document.querySelectorAll("[data-wl-n]").forEach(p => { p.textContent = "오픈하는 날 채널로 알려 드립니다"; });
 })();
 document.querySelectorAll("a[data-link]").forEach(a => {
   const u = LINKS[a.getAttribute("data-link")];
@@ -1838,14 +1852,65 @@ function iljuByTime(M, y, m, d, h, mi) {
     shareOrCopy('나의 일주는 '+r.ko+'일주('+r.hz+')입니다.\n'+CARD_URL+r.no,$('jf-cp'));
   });
 
-  var GEN={'木':'火','火':'土','土':'金','金':'水','水':'木'},CTL={'木':'土','土':'水','水':'火','火':'金','金':'木'};
-  function jong(c,a,b){return '木金'.indexOf(c)>=0?a:b;}
-  function relLine(a,b){
-    if(a===b)return '두 일간은 같은 '+a+'입니다.';
-    var x,y,v;
-    if(GEN[a]===b){x=a;y=b;v='생';}else if(GEN[b]===a){x=b;y=a;v='생';}else if(CTL[a]===b){x=a;y=b;v='극';}else{x=b;y=a;v='극';}
-    return '두 일간은 '+a+jong(a,'과','와')+' '+b+jong(b,'으로','로')+', '+x+jong(x,'이','가')+' '+y+jong(y,'을','를')+' '+v+'하는 관계입니다.';
-  }
+  var PR=(function(){
+    var S='甲乙丙丁戊己庚辛壬癸',B='子丑寅卯辰巳午未申酉戌亥',SK='갑을병정무기경신임계',BK='자축인묘진사오미신유술해';
+    var EL='木火土金水',ELK={'木':'목','火':'화','土':'토','金':'금','水':'수'},BEL='水土木木土火火土金金土水';
+    var GEN={'木':'火','火':'土','土':'金','金':'水','水':'木'};
+    var TG=[['비견','겁재'],['식신','상관'],['편재','정재'],['편관','정관'],['편인','정인']];
+    var TGN={'비견':'나란히 서는 동료','겁재':'함께 겨루며 힘을 보태는 짝','식신':'편하게 베풀게 되는 사람','상관':'생각을 꺼내 표현하게 하는 사람','편재':'넓게 챙기며 움직이게 되는 사람','정재':'차근차근 살피고 챙기는 사람','편관':'긴장시키며 단련해 주는 사람','정관':'바로 세워 주는 기준 같은 사람','편인':'다른 각도에서 받쳐 주는 사람','정인':'품고 받쳐 주는 사람'};
+    var HAP=['子丑','寅亥','卯戌','辰酉','巳申','午未'],HYUNG=['寅巳','巳申','寅申','丑戌','未戌','丑未','子卯'],HAE=['子未','丑午','寅巳','卯辰','申亥','酉戌'],PA=['子酉','丑辰','寅亥','卯午','巳申','未戌'];
+    var SELF='辰午酉亥',SAM=['申子辰','寅午戌','巳酉丑','亥卯未'],SHAP=['甲己','乙庚','丙辛','丁壬','戊癸'],SCH=['甲庚','乙辛','丙壬','丁癸'];
+    var BN={'육합':'서로 끌어당겨 묶이는 결','반합':'같은 방향으로 힘을 모으는 결','충':'정반대 글자끼리 부딪혀 서로를 움직이게 하는 결','형':'서로 다듬고 바로잡으려는 긴장이 생기기 쉬운 결','자형':'닮은 만큼 서로에게 엄격해지기 쉬운 결','해':'작은 서운함이 쌓이기 쉬운 결','파':'맞춰 둔 약속이나 틀이 흔들리기 쉬운 결'};
+    function bat(w){var c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28!==0;}
+    function P(kr,hz,a,b){return kr+'('+hz+')'+(bat(kr)?a:b);}
+    function ro(kr,hz){var c=(kr.charCodeAt(kr.length-1)-0xAC00)%28;return kr+'('+hz+')'+(c===0||c===8?'로':'으로');}
+    function tg(d,t){var e=(Math.floor(S.indexOf(t)/2)-Math.floor(S.indexOf(d)/2)+5)%5;return TG[e][S.indexOf(d)%2===S.indexOf(t)%2?0:1];}
+    function sel(x){var i=S.indexOf(x);return EL[Math.floor(i/2)];}
+    function inL(l,a,b){return l.indexOf(a+b)>=0||l.indexOf(b+a)>=0;}
+    function brRel(a,b){
+      if(a===b)return SELF.indexOf(a)>=0?['자형']:[];
+      var r=[];
+      if(inL(HAP,a,b))r.push('육합');
+      for(var i=0;i<4;i++){var g=SAM[i];if(g.indexOf(a)>=0&&g.indexOf(b)>=0&&(g[1]===a||g[1]===b))r.push('반합');}
+      if(Math.abs(B.indexOf(a)-B.indexOf(b))===6)r.push('충');
+      if(inL(HYUNG,a,b))r.push('형');
+      if(inL(HAE,a,b))r.push('해');
+      if(inL(PA,a,b))r.push('파');
+      return r;
+    }
+    function lines(mh,hh){
+      var ms=mh[0],mb=mh[1],hs=hh[0],hb=hh[1],out=[];
+      var a=tg(ms,hs),b=tg(hs,ms),me=sel(ms),he=sel(hs),mk=SK[S.indexOf(ms)],hk=SK[S.indexOf(hs)],t;
+      if(ms===hs)t='둘 다 '+ro(mk,ms)+' 같은 글자입니다. ';
+      else if(inL(SHAP,ms,hs))t=P(mk+hk,ms+hs,'은','는')+' 천간합으로 서로 끌어당기는 짝입니다. ';
+      else if(inL(SCH,ms,hs))t=P(mk+hk,ms+hs,'은','는')+' 천간충으로 마주 서서 서로 자극이 되는 짝입니다. ';
+      else if(me===he)t='같은 '+me+'('+ELK[me]+') 기운이 나란히 섭니다. ';
+      else if(GEN[me]===he)t='내 '+P(mk+ELK[me],ms+me,'이','가')+' 상대 '+P(hk+ELK[he],hs+he,'을','를')+' 생해 주는 사이입니다. ';
+      else if(GEN[he]===me)t='상대 '+P(hk+ELK[he],hs+he,'이','가')+' 내 '+P(mk+ELK[me],ms+me,'을','를')+' 생해 주는 사이입니다. ';
+      else t='';
+      t+=(ms===hs?'서로에게 '+a+'('+TGN[a]+')입니다.':'십성으로 보면 나에게 상대는 '+a+'('+TGN[a]+'), 상대에게 나는 '+b+'('+TGN[b]+')입니다.');
+      out.push({k:'일간',t:t});
+      var r=brRel(mb,hb),mbk=BK[B.indexOf(mb)],bk=mbk+BK[B.indexOf(hb)],u;
+      if(mb===hb&&!r.length)u='둘 다 '+ro(mbk,mb)+' 같은 글자가 나란히 있어 생활 리듬이 닮기 쉽습니다.';
+      else if(!r.length)u=bk+'('+mb+hb+') 사이에는 합·충·형·해·파가 없어 서로 크게 걸리는 곳이 없습니다.';
+      else{
+        var nm=r.join('·'),gl=r.map(function(x){return x+(r.length>1?(bat(x)?'은 ':'는 '):'')+BN[x];});
+        u=(mb===hb?'둘 다 '+ro(mbk,mb)+' 같은 글자라 '+nm+'입니다. ':P(bk,mb+hb,'은','는')+' '+nm+(r.length>1?(bat(r[r.length-1])?'이':'가')+' 함께 있습니다. ':'입니다. '))
+          +(r.length>1?gl.join(', '):BN[r[0]])+'로 봅니다.';
+      }
+      out.push({k:'일지',t:u});
+      var mm=[me,BEL[B.indexOf(mb)]],hm=[he,BEL[B.indexOf(hb)]],give=0,take=0;
+      for(var x=0;x<2;x++)for(var y=0;y<2;y++){if(GEN[mm[x]]===hm[y])give++;if(GEN[hm[y]]===mm[x])take++;}
+      var v='나는 '+mm.join('·')+', 상대는 '+hm.join('·')+'입니다. ';
+      if(give>take)v+='간지를 함께 보면 내가 상대를 생해 주는 흐름이 더 많습니다.';
+      else if(take>give)v+='간지를 함께 보면 상대가 나를 생해 주는 흐름이 더 많습니다.';
+      else if(give)v+='간지를 함께 보면 서로 생해 주는 흐름이 비슷하게 오갑니다.';
+      else v+='간지를 함께 보면 서로 생해 주는 흐름은 없고, 위 십성 관계가 중심입니다.';
+      out.push({k:'오행',t:v});
+      return out;
+    }
+    return {lines:lines,brRel:brRel,tg:tg};
+  })();
   var p2={out:$('jf2-out'),err:$('jf2-err'),wait:$('jf2-wait'),n:$('jf2-n'),cp:$('jf2-cp')},seq2=0,pText='';
   function jf2Out(on){p2.out.hidden=!on;if(!on){pText='';p2.cp.textContent='';p2.n.hidden=true;}}
   function jf2Reset(){
@@ -1864,10 +1929,12 @@ function iljuByTime(M, y, m, d, h, mi) {
   function jf2Show(idx,note){
     var me=cur,he=JF_ILJU[idx];if(!me)return;
     p2.err.hidden=true;
-    var l1='나는 '+me.ko+'일, 가까운 사람은 '+he.ko+'일입니다.',l2=relLine(me.el,he.el),l3='일주는 태어난 날 하나로 본 것이라 사람 전체를 뜻하지 않습니다.';
-    $('jf2-l1').textContent=l1;$('jf2-l2').textContent=l2;$('jf2-l3').textContent=l3;
+    var l1='나는 '+me.ko+'일('+me.hz+'), 가까운 사람은 '+he.ko+'일('+he.hz+')입니다.',rl=PR.lines(me.hz,he.hz),l3='일주는 태어난 날 하나로 본 것이라 사람 전체를 뜻하지 않습니다.';
+    $('jf2-l1').textContent=l1;$('jf2-l3').textContent=l3;
+    var box=$('jf2-rel');box.textContent='';
+    rl.forEach(function(x){var p=document.createElement('p'),b=document.createElement('b');p.className='jf-pl jf-rl';b.textContent=x.k;p.appendChild(b);p.appendChild(document.createTextNode(x.t));box.appendChild(p);});
     p2.n.textContent=note||'';p2.n.hidden=!note;
-    pText=l1+'\n'+l2+'\n'+l3+'\n'+HOME_URL;
+    pText=l1+'\n'+rl.map(function(x){return '['+x.k+'] '+x.t;}).join('\n')+'\n'+l3+'\n'+HOME_URL;
     p2.cp.textContent='';p2.out.hidden=false;
   }
   $('jf2-f').addEventListener('submit',function(e){
