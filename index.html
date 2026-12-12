@@ -162,9 +162,10 @@ img{display:block;max-width:100%}
 .pc .hsl>span{display:block;white-space:nowrap}
 .pc .hsl .m{font-weight:600;color:var(--ink)}
 .btn:disabled{cursor:default;border-color:var(--line);color:var(--sub);background:transparent}
-.zw{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(104px,auto);grid-template-areas:"si wu wei shen" "chen c c you" "mao c c xu" "yin chou zi hai";border-top:1px solid var(--ink);border-left:1px solid var(--ink);max-width:640px}
-.zw-g,.zw-c{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:var(--f-sm);line-height:1.4;color:var(--body);min-width:0}
-.zw-g.b{outline:2px solid var(--ink);outline-offset:-1px;position:relative;z-index:1}
+.zw{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(104px,auto);grid-template-areas:"si wu wei shen" "chen c c you" "mao c c xu" "yin chou zi hai";gap:1px;background:var(--ink);border:1px solid var(--ink);max-width:640px}
+.zw-g,.zw-c{background:var(--bg);padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:var(--f-sm);line-height:1.4;color:var(--body);min-width:0}
+.zw-g.b{outline:1px solid var(--ink);outline-offset:0;box-shadow:inset 0 0 0 1px var(--ink);position:relative;z-index:1}
+.zw-x{display:none}
 .zw-n{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 6px}
 .zw-n b{font-size:var(--f-xs);font-weight:600;color:var(--ink)}
 .zw-n .hj{font-size:var(--f-sm);font-weight:500;letter-spacing:.04em}
@@ -249,6 +250,12 @@ button.txt[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg
 .sg ol{margin-top:6px;display:grid;gap:2px;font-size:var(--f-ui);color:var(--body)}
 .notes{margin-top:20px;display:grid;gap:4px}
 .notes p{font-size:var(--f-ui);color:var(--body)}
+.plist.cons{margin-top:0;border-top:0}
+@media (min-width:768px){.plist .du.w2{grid-column:2/4}}
+@media (max-width:767px){.cdet{grid-row:4}.plist.cons .du{grid-column:1/-1}}
+.cdet{grid-column:1/-1;display:grid;gap:6px;padding:4px 0 16px}
+.cdet[hidden]{display:none}
+.cdet p{font-size:var(--f-ui);color:var(--body)}
 .feat,.door{background:var(--dk3);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;align-items:center;align-content:center}
 .feat{margin-top:20px;padding:20px 24px}
 .feat .ft{max-width:30em}
@@ -470,7 +477,7 @@ footer .h2nd{margin-top:20px}
 .pc tbody tr td.gz:nth-child(2){border-left:2px solid var(--ink)}
 .pc tbody tr td.gz:last-child{border-right:2px solid var(--ink)}
 .pc tbody tr.tg td.gz.ig{border:2px solid var(--seal)}
-.zw-g.mg{outline-color:var(--seal);z-index:2}
+.zw-g.mg{outline-color:var(--seal);box-shadow:inset 0 0 0 1px var(--seal);z-index:2}
 .zw-sh{width:auto;min-width:17px;padding:0 3px;border-radius:2px}
 .zw-sh.lu{background:var(--dk);border-color:var(--dk);color:var(--dtx)}
 .zw-sh.quan{background:var(--bg);border-color:var(--ink);color:var(--ink)}
@@ -540,15 +547,20 @@ html:not([data-sale=closed]) [data-st=closed],html[data-sale=closed] [data-st=op
 .g4>*,.g4 .who li,.g4 .adf>*{padding-inline:clamp(14px,1.6vw,24px)}
 @media (max-width:640px){.g4>*,.g4 .who li,.g4 .adf>*{padding-inline:0}}
 .frag .chiprow{font-size:var(--f-sm)}
-.mtab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px;border-bottom:1px solid var(--line)}
+.mtab{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px;border-bottom:1px solid var(--line)}
+.mtab::after{content:"";position:absolute;left:0;bottom:-1px;width:50%;height:2px;background:var(--ink);transform:translateX(calc(var(--mp,0) * 100%));pointer-events:none}
 .mtab button{height:44px;margin:0 0 -1px;padding:0 8px;border:0;border-bottom:2px solid transparent;background:none;font:500 15px/1 var(--sans);color:var(--sub);cursor:pointer}
-.mtab button[aria-selected=true]{font-weight:700;color:var(--ink);border-bottom-color:var(--ink)}
+.mtab button[aria-selected=true]{font-weight:700;color:var(--ink)}
 .mtab button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
-.mslide{display:flex;align-items:flex-start;max-width:520px;margin-top:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.mslide{display:flex;align-items:stretch;max-width:520px;margin-top:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .mslide::-webkit-scrollbar{display:none}
-.mpane{flex:0 0 100%;min-width:0;scroll-snap-align:start}
-.mslide{transition:height .2s ease}
-@media (prefers-reduced-motion:reduce){.mslide{transition:none}}
+.mpane{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column}
+.mpane .pc,.mpane .zw{flex:1 0 auto}
+.pc tr.sx td{font-size:var(--f-xs);line-height:1.35;vertical-align:middle}
+.pc tr.sx td>span{display:block}
+.pc tr.sx td>small{display:block;font-size:var(--f-2xs);color:var(--sub)}
+.pc tr.sx .no{color:var(--sub)}
+@media (max-width:400px){.pc tbody th,.pc tbody td:not(.gz){padding-top:11px;padding-bottom:11px}}
 .mpane .pc,.mpane .zw,.mpane .zw-cap{max-width:none}
 .mpane .pc,.mpane .zw{margin-top:0}
 .zw-c .zs{margin-top:6px;line-height:1.7;text-wrap:balance}
@@ -558,7 +570,7 @@ html:not([data-sale=closed]) [data-st=closed],html[data-sale=closed] [data-st=op
 .zw-c .lg{display:inline-flex;align-items:center;gap:5px}
 .zw-c .lg::before{content:"";flex:none;width:12px;height:9px;border:2px solid var(--ink)}
 .zw-c .lg.mg::before{border-color:var(--seal)}
-@media (max-width:400px){.zw{grid-template-areas:"si wu wei shen" "chen . . you" "mao . . xu" "yin chou zi hai" "c c c c"}.zw-c{padding:10px 8px}}
+@media (max-width:400px){.zw-c{padding:4px 3px;gap:1px}.zw-c .zs{margin-top:3px;line-height:1.6}.zw-c .zl{margin-top:3px}}
 #unln-intro{position:fixed;inset:0;z-index:2147483000;background:#262622;cursor:pointer;transition:opacity .7s ease}#unln-intro.out{opacity:0;pointer-events:none}#unln-intro .unln-intro-stage,#unln-intro .unln-intro-stage svg{display:block;width:100%;height:100%}#unln-intro .unln-skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:44px;font:500 13px/1 var(--font-sans,system-ui);color:#f3f1ec;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:10px 16px;cursor:pointer}html.unln-intro-on{overflow:hidden}
 .s1 .intro.i2{margin-top:12px}
 .s6 .close.fin{margin-top:clamp(28px,4vw,48px);text-align:center;color:var(--ink)}
@@ -628,7 +640,7 @@ html:not([data-sale=closed]) [data-st=closed],html[data-sale=closed] [data-st=op
         </div>
         <p class="jf-sm" id="jf-cp" role="status"></p>
         <div class="btns">
-          <a class="btn fill" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" target="_blank" rel="noopener noreferrer">무료 기질카드 신청</a>
+          <a class="btn fill" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" target="_blank" rel="noopener noreferrer" data-apply-free="">무료 기질카드 신청</a>
           <a class="btn" href="https://pf.kakao.com/_teYvX/chat" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의</a>
         </div>
         <div class="jf-p">
@@ -807,7 +819,7 @@ html:not([data-sale=closed]) [data-st=closed],html[data-sale=closed] [data-st=op
             <p>가상 인물 예시입니다. 실존 인물의 명식이 아닙니다.</p>
           </div>
           <div class="pblock mtw">
-            <div class="mtab" role="tablist" aria-label="명식 도표와 명반 도표"><button type="button" role="tab" id="mt-pc" aria-selected="true" aria-controls="mp-pc">명식 도표</button><button type="button" role="tab" id="mt-zw" aria-selected="false" aria-controls="mp-zw" tabindex="-1">명반 도표</button></div>
+            <div class="mtab" role="tablist" aria-label="사주명식과 자미두수명반"><button type="button" role="tab" id="mt-pc" aria-selected="true" aria-controls="mp-pc">사주명식</button><button type="button" role="tab" id="mt-zw" aria-selected="false" aria-controls="mp-zw" tabindex="-1">자미두수명반</button></div>
             <div class="mslide" id="mslide">
             <div class="mpane" role="tabpanel" id="mp-pc" aria-labelledby="mt-pc">
             <table class="pc">
@@ -820,8 +832,12 @@ html:not([data-sale=closed]) [data-st=closed],html[data-sale=closed] [data-st=op
                 <tr><th scope="row">지지</th><td class="gz fire">巳<small>火</small></td><td class="gz wood d">卯<small>木</small></td><td class="gz wood">卯<small>木</small></td><td class="gz water">亥<small>水</small></td></tr>
                 <tr><th scope="row">지지 십성</th><td>상관</td><td>비견</td><td>비견</td><td>정인</td></tr>
                 <tr><th scope="row">지장간</th><td class="hsl"><span><span class="hs"><i class="e-earth">戊</i></span> 정재</span><span><span class="hs"><i class="e-metal">庚</i></span> 정관</span><span class="m"><span class="hs"><i class="e-fire">丙</i></span> 상관</span></td><td class="hsl"><span><span class="hs"><i class="e-wood">甲</i></span> 겁재</span><span class="m"><span class="hs"><i class="e-wood">乙</i></span> 비견</span></td><td class="hsl"><span><span class="hs"><i class="e-wood">甲</i></span> 겁재</span><span class="m"><span class="hs"><i class="e-wood">乙</i></span> 비견</span></td><td class="hsl"><span><span class="hs"><i class="e-earth">戊</i></span> 정재</span><span><span class="hs"><i class="e-wood">甲</i></span> 겁재</span><span class="m"><span class="hs"><i class="e-water">壬</i></span> 정인</span></td></tr>
+                <tr class="sx"><th scope="row">12운성</th><td><span>목욕</span><small>자좌 사</small></td><td><span>건록</span><small>자좌 건록</small></td><td><span>건록</span><small>자좌 병</small></td><td><span>사</span><small>자좌 사</small></td></tr>
+                <tr class="sx"><th scope="row">12신살</th><td><span>역마살</span><span>역마살</span><span>망신살</span></td><td><span>장성살</span><span>장성살</span><span>년살</span></td><td><span>장성살</span><span>장성살</span><span>년살</span></td><td><span>지살</span><span>지살</span><span>겁살</span></td></tr>
+                <tr class="sx"><th scope="row">길신·기타 신살</th><td><span>관귀학관</span><span>금여</span><span>현침살</span></td><td><span>건록</span><span>현침살</span></td><td><span>건록</span><span>현침살</span></td><td><span class="no">—</span></td></tr>
               </tbody>
             </table>
+            <p class="zw-cap">공망은 일 기준 <span class="hj">子丑</span>, 년 기준 <span class="hj">申酉</span>로 네 기둥에 없습니다. 12운성은 일간 기준(작은 글자는 그 기둥 천간 기준 자좌), 12신살은 위에서부터 년지·일지·일간 장생지 기준, 길신·기타 신살은 일간 기준(현침살은 글자 자체)입니다.</p>
             </div>
             <div class="mpane" role="tabpanel" id="mp-zw" aria-labelledby="mt-zw">
             <div class="zw">
@@ -837,6 +853,7 @@ html:not([data-sale=closed]) [data-st=closed],html[data-sale=closed] [data-st=op
               <div class="zw-g" style="grid-area:chou"><p class="zw-n"><b>전택</b><span class="hj"><i class="e-earth">己</i><i class="e-earth">丑</i></span></p><ul class="zw-m"><li>천동<i>불</i></li><li>거문<i>불</i></li></ul><p class="zw-d">95-104세</p></div>
               <div class="zw-g" style="grid-area:zi"><p class="zw-n"><b>복덕</b><span class="hj"><i class="e-earth">戊</i><i class="e-water">子</i></span></p><ul class="zw-m"><li>탐랑<i>왕</i></li></ul><p class="zw-a">천괴</p><p class="zw-d">105-114세</p></div>
               <div class="zw-g" style="grid-area:hai"><p class="zw-n"><b>부모</b><span class="hj"><i class="e-fire">丁</i><i class="e-water">亥</i></span></p><ul class="zw-m"><li>태음<i>묘</i><em class="zw-sh ji">기</em></li></ul><p class="zw-d">115-124세</p></div>
+              <div class="zw-x" aria-hidden="true"></div>
               <div class="zw-c">
                 <p class="zt">자미두수 명반</p>
                 <p>토오국 · 음남</p>
@@ -881,15 +898,17 @@ html:not([data-sale=closed]) [data-st=closed],html[data-sale=closed] [data-st=op
         <li id="p-total"><div class="nm"><h3>사주와 자미로 보는 나의 모습</h3><span class="mk">추천</span><p class="kd">사주·자미 통합 리포트</p></div><p class="du" data-st="open">30쪽 안팎 · 7일</p><p class="du" data-st="closed">15~20쪽 · 7일</p><p class="pr" data-st="open">69,000원</p><p class="pr" data-st="closed">오픈 시 안내</p><button type="button" class="txt" aria-expanded="false" aria-controls="pd-total" data-p="total">자세히 보기</button><div class="pdet" id="pd-total" data-p="total" hidden></div></li>
         <li id="p-deep"><div class="nm"><h3>사주와 자미로 보는 삶의 큰 그림</h3><span class="mk" data-st="closed">준비 중</span><p class="kd">사주·자미 심화 리포트</p></div><p class="du" data-st="open">40쪽 안팎 · 10일</p><p class="du" data-st="closed">25쪽 이상 · 10일</p><p class="pr" data-st="open">149,000원</p><p class="pr" data-st="closed">오픈 시 안내</p><button type="button" class="txt" aria-expanded="false" aria-controls="pd-deep" data-p="deep">자세히 보기</button><div class="pdet" id="pd-deep" data-p="deep" hidden></div></li>
       </ul>
-      <div class="notes">
-        <p data-st="open">상담은 리포트에 30분 단위로 더하는 추가 옵션입니다. <span class="nw">30분 50,000원,</span> <span class="nw">60분 100,000원입니다.</span></p>
-        <p data-st="open">오픈 기념으로, 「사주와 자미로 보는 나의 모습」에 상담을 추가하시면 15분, 「사주와 자미로 보는 삶의 큰 그림」에 추가하시면 30분을 추가 비용 없이 더 드립니다. 결제가 확인된 순서로 첫 10건까지이고, 한 주문에 한 번입니다. 10건이 차면 이 안내를 내리고 카카오톡 채널 소식으로 알려 드립니다.</p>
-        <p data-st="open">「사주와 자미로 보는 나의 모습」과 「사주와 자미로 보는 삶의 큰 그림」은 두 상품을 합쳐 한 번에 한 분씩 만듭니다. 앞선 주문을 만들고 있을 때는 결제 안내를 드리기 전에 늘어나는 전달 예정일을 먼저 알려 드립니다. 그 날짜를 보시고 기다리실지 정하시면 되고, 결제 전에 그만두시면 비용은 들지 않습니다.</p>
+      <ul class="plist cons" data-st="open" aria-label="상담 추가">
+        <li id="p-consult"><div class="nm"><h3>상담 추가</h3></div><p class="du w2">30분 50,000원 · 60분 100,000원</p><button type="button" class="txt" aria-expanded="false" aria-controls="pd-consult" data-p="consult">자세히 보기</button><div class="cdet" id="pd-consult" hidden>
+          <p>상담은 리포트에 30분 단위로 더하는 추가 옵션입니다. <span class="nw">30분 50,000원,</span> <span class="nw">60분 100,000원입니다.</span></p>
+          <p>오픈 기념으로, 「사주와 자미로 보는 나의 모습」에 상담을 추가하시면 15분, 「사주와 자미로 보는 삶의 큰 그림」에 추가하시면 30분을 추가 비용 없이 더 드립니다. 결제가 확인된 순서로 첫 10건까지이고, 한 주문에 한 번입니다. 10건이 차면 이 안내를 내리고 카카오톡 채널 소식으로 알려 드립니다.</p>
+          <p>「사주와 자미로 보는 나의 모습」과 「사주와 자미로 보는 삶의 큰 그림」은 두 상품을 합쳐 한 번에 한 분씩 만듭니다. 앞선 주문을 만들고 있을 때는 결제 안내를 드리기 전에 늘어나는 전달 예정일을 먼저 알려 드립니다. 그 날짜를 보시고 기다리실지 정하시면 되고, 결제 전에 그만두시면 비용은 들지 않습니다.</p>
+        </div></li>
+      </ul>
+      <div class="notes" data-st="closed">
         <p data-st="closed">상담은 추가 옵션입니다. 리포트를 받은 뒤 카카오톡 채널 대화방에서 채팅 실시간 상담을 30분 단위로 더할 수 있고, 금액은 오픈 시 안내합니다.</p>
         <p data-st="closed">지금은 결제를 받지 않습니다.</p>
       </div>
-      <div class="btns"><a class="btn fill" href="https://forms.gle/LT7Sj8zkS6gv2QLr5" target="_blank" rel="noopener noreferrer" data-st="open" data-apply="">유료 리포트 신청서</a><a data-st="closed" class="btn fill" href="https://pf.kakao.com/_teYvX" target="_blank" rel="noopener noreferrer" aria-label="예약 대기 신청. 카카오톡 채널 추가로 이어지며, 오픈하는 날 채널로 알려 드립니다. 새 창으로 열립니다.">예약 대기 신청</a><a class="btn" href="https://pf.kakao.com/_teYvX/chat" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의</a></div>
-      <p class="cap wl" data-st="open">결제 후 작성 시작 안내 전에는 전액 환불</p><p class="cap wl" data-st="closed">오픈하는 날 채널로 알려 드립니다</p>
     </div>
   </section>
   </div>
@@ -913,7 +932,7 @@ html:not([data-sale=closed]) [data-st=closed],html[data-sale=closed] [data-st=op
           <p class="ds">일주와 명궁의 큰 별로 본 기질을 카드 두 장에 담습니다.</p>
           <p class="st">두 장 · 2일 · 시각 필요 · 무료</p>
         </div>
-        <a class="btn eq" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" target="_blank" rel="noopener noreferrer">처음 만나는 나의 기질 신청</a>
+        <a class="btn eq" href="https://forms.gle/2QW6NWZhCTcyH7Yf9" target="_blank" rel="noopener noreferrer" data-apply-free="">처음 만나는 나의 기질 신청</a>
       </div>
       <ul class="doors">
         <li class="door"><h3>만세력</h3><p class="ds">날짜마다 그날의 일진을 봅니다.</p><a class="btn eq" href="calendar/index.html">오늘의 일진 바로 보기</a></li>
@@ -998,6 +1017,8 @@ function apAttr(k){return AE?'href="apply/index.html#'+k+'"':'href="'+FA+'" targ
 function apHTML(k){return OPEN?'<p class="pap"><a class="btn fill" '+apAttr(k)+'>'+SN[k]+' 신청하기</a><span class="cap">결제 후 작성 시작 안내 전에는 전액 환불</span></p>':'';}
 d.querySelectorAll('.pdet').forEach(function(el){var k=el.getAttribute('data-p');el.innerHTML='<div class="cv" data-cv="'+k+'"></div>'+sgHTML(k)+apHTML(k);});
 if(AE)d.querySelectorAll('a[data-apply]').forEach(function(a){var k=a.getAttribute('data-apply');a.setAttribute('href','apply/index.html'+(k?'#'+k:''));a.removeAttribute('target');a.removeAttribute('rel');});
+// 무료 「처음 만나는 나의 기질」도 같은 방식: 주소가 있으면 홈페이지 신청서(apply/free/), 비어 있으면 무료 구글폼 그대로
+if(AE)d.querySelectorAll('a[data-apply-free]').forEach(function(a){a.setAttribute('href','apply/free/index.html');a.removeAttribute('target');a.removeAttribute('rel');});
 d.querySelectorAll('.rsteps').forEach(function(el){el.innerHTML=sgHTML(el.id.slice(3));});
 function coverSVG(k){
   var c=COV[k];
@@ -1026,21 +1047,26 @@ d.addEventListener('click',function(e){
   var p=d.getElementById(b.getAttribute('aria-controls')),on=p.hidden;p.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false');
   if(on){p.querySelectorAll('[data-cv]').forEach(drawCv);fadeIn(p);}
 });
-// 명식 도표 · 명반 도표: 밑줄 탭과 좌우 넘김
+// 사주명식 · 자미두수명반: 밑줄 탭과 좌우 넘김
 var tl=d.querySelector('.mtab'),sl=d.getElementById('mslide');
 if(tl&&sl){
-  var tabs=[].slice.call(tl.querySelectorAll('[role=tab]')),panes=tabs.map(function(b){return d.getElementById(b.getAttribute('aria-controls'));}),cur=0,raf=0;
-  // 넘김 상자 높이는 보이는 도표에 맞춘다(짧은 명식 아래가 비지 않게)
-  var fit=function(){sl.style.height=panes[cur].offsetHeight+'px';};
-  var mark=function(i){cur=i;tabs.forEach(function(b,j){b.setAttribute('aria-selected',i===j?'true':'false');b.tabIndex=i===j?0:-1;});fit();};
-  window.addEventListener('resize',fit);fit();
+  var tabs=[].slice.call(tl.querySelectorAll('[role=tab]')),cur=0,raf=0;
+  // 두 쪽은 CSS로 같은 높이(큰 쪽)로 나란히 서서, 넘기는 동안 상자 높이가 바뀌지 않는다
+  var mark=function(i){cur=i;tabs.forEach(function(b,j){b.setAttribute('aria-selected',i===j?'true':'false');b.tabIndex=i===j?0:-1;});};
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lock=0,sync=function(){var i=Math.round(sl.scrollLeft/Math.max(1,sl.clientWidth));if(i!==cur&&tabs[i])mark(i);};
+  // 넘김 위치(0~1). 끝에서 소수점 픽셀이 남아도 비율로 본다
+  var pos=function(){var m=sl.scrollWidth-sl.clientWidth;return m>0?Math.min(1,Math.max(0,sl.scrollLeft/m)):0;};
+  // 탭 밑줄은 넘김 위치를 따라 움직인다
+  var bar=function(){tl.style.setProperty('--mp',pos().toFixed(4));};
+  var lock=0,sync=function(){var i=Math.round(pos()*(tabs.length-1));if(i!==cur&&tabs[i])mark(i);};
   // 탭을 눌러 넘기는 동안에는 넘김 위치로 탭을 바꾸지 않는다
   var go=function(i){mark(i);lock=Date.now()+700;setTimeout(sync,760);sl.scrollTo({left:i*sl.clientWidth,behavior:still?'auto':'smooth'});};
   tabs.forEach(function(b,i){b.addEventListener('click',function(){go(i);});});
   tl.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?cur+1:e.key==='ArrowLeft'?cur-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;if(n===null)return;e.preventDefault();n=(n+tabs.length)%tabs.length;go(n);tabs[n].focus();});
-  sl.addEventListener('scroll',function(){if(Date.now()<lock)return;cancelAnimationFrame(raf);raf=requestAnimationFrame(sync);},{passive:true});
+  sl.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){bar();if(Date.now()>=lock)sync();});},{passive:true});
+  // 폭이 바뀌면 보던 쪽에 다시 맞춘다
+  window.addEventListener('resize',function(){sl.scrollLeft=cur*sl.clientWidth;bar();});
+  bar();
 }
 // 스토리: 取吉避凶과 「이렇게 드립니다」는 늘 보이고, 「스토리 더 보기」를 누르면 나머지가 열린다
 var st=d.getElementById('story-more'),tg=d.querySelector('.storytg');
