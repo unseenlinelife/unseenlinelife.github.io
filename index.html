@@ -554,7 +554,7 @@ html:not([data-sale=closed]) [data-st=closed],html[data-sale=closed] [data-st=op
 .mtab button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 .mslide{display:flex;align-items:stretch;max-width:520px;margin-top:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .mslide::-webkit-scrollbar{display:none}
-.mpane{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column}
+.mpane{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:0 3px;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column}
 .mpane .pc,.mpane .zw{flex:1 0 auto}
 .pc tr.sx td{font-size:var(--f-xs);line-height:1.35;vertical-align:middle}
 .pc tr.sx td>span{display:block}
