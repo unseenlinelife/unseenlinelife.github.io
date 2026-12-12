@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>결제 안내 · 언씬라인</title>
+<meta name="description" content="언씬라인 리포트 결제 안내">
+<meta name="theme-color" content="#1c1b19">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="언씬라인">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fbfaf7%22%2F%3E%3Csvg%20x%3D%221%22%20y%3D%2224.41%22%20width%3D%2262%22%20height%3D%2215.18%22%20viewBox%3D%2242%2042%20250.57%2061.34%22%3E%3CclipPath%20id%3D%22fv7t%22%3E%3Crect%20x%3D%22-9999%22%20y%3D%22-9999%22%20width%3D%2299999%22%20height%3D%2210068.51%22%2F%3E%3C%2FclipPath%3E%3CclipPath%20id%3D%22fv7b%22%3E%3Crect%20x%3D%22-9999%22%20y%3D%2275.06%22%20width%3D%2299999%22%20height%3D%2299999%22%2F%3E%3C%2FclipPath%3E%3Cpath%20clip-path%3D%22url(%23fv7t)%22%20fill%3D%22%23211922%22%20d%3D%22M83.77%2044L83.77%2079.78C83.77%2086.27%2079.23%2091.03%2072.13%2091.03C65.09%2091.03%2060.48%2086.27%2060.48%2079.78L60.48%2044L48.77%2044L48.77%2080.72C48.77%2093.14%2058.06%20101.34%2072.13%20101.34C86.19%20101.34%2095.56%2093.14%2095.56%2080.72L95.56%2044Z%20M157.08%2044L145.44%2044L145.44%2079.94L144.89%2079.94L120.21%2044L109.89%2044L109.89%20100.56L121.61%20100.56L121.61%2064.63L122.08%2064.63L146.93%20100.56L157.08%20100.56Z%20M171.41%20100.56L212.51%20100.56L212.51%2090.88L183.13%2090.88L183.13%2044L171.41%2044Z%20M272.07%2044L260.43%2044L260.43%2079.94L259.88%2079.94L235.20%2044L224.88%2044L224.88%20100.56L236.60%20100.56L236.60%2064.63L237.07%2064.63L261.92%20100.56L272.07%20100.56Z%22%2F%3E%3Cpath%20clip-path%3D%22url(%23fv7b)%22%20fill%3D%22%23211922%22%20d%3D%22M83.77%2044L83.77%2079.78C83.77%2086.27%2079.23%2091.03%2072.13%2091.03C65.09%2091.03%2060.48%2086.27%2060.48%2079.78L60.48%2044L48.77%2044L48.77%2080.72C48.77%2093.14%2058.06%20101.34%2072.13%20101.34C86.19%20101.34%2095.56%2093.14%2095.56%2080.72L95.56%2044Z%20M157.08%2044L145.44%2044L145.44%2079.94L144.89%2079.94L120.21%2044L109.89%2044L109.89%20100.56L121.61%20100.56L121.61%2064.63L122.08%2064.63L146.93%20100.56L157.08%20100.56Z%20M171.41%20100.56L212.51%20100.56L212.51%2090.88L183.13%2090.88L183.13%2044L171.41%2044Z%20M272.07%2044L260.43%2044L260.43%2079.94L259.88%2079.94L235.20%2044L224.88%2044L224.88%20100.56L236.60%20100.56L236.60%2064.63L237.07%2064.63L261.92%20100.56L272.07%20100.56Z%22%2F%3E%3Crect%20x%3D%22280.07%22%20y%3D%2290.06%22%20width%3D%2210.5%22%20height%3D%2210.5%22%20fill%3D%22%23d01f2c%22%2F%3E%3C%2Fsvg%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --red:#d01f2c;--red-tint:#fdeeec;--red-dk:#f36458;
+  --ink:#211922;--body:#33332e;--muted:#62625b;
+  --cream:#fbfaf7;--sand:#efeee9;--card:#ffffff;--line:#dcd9d0;
+  --d-bg:#1c1b19;--d-raised:#33322d;--d-text:#f3f1ec;--d-body:#e4e1d9;--d-sub:#c9c6be;--d-line:#46443e;
+  --r-s:8px;--r-m:12px;--r-l:16px;--r-pill:9999px;
+  --font-sans:Pretendard,"Pretendard Variable","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --full:calc(2 * 50%);
+  --bar:52px;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);
+}
+*{box-sizing:border-box}
+html{background:var(--sand)}
+body{margin:0;padding-top:calc(var(--bar) + var(--st));background:var(--sand);color:var(--body);font-family:var(--font-sans);font-size:14px;line-height:1.45;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+a{color:var(--ink);text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ic{display:inline-block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,var(--sl));padding-right:max(16px,var(--sr))}
+.page{padding-top:4px;padding-bottom:calc(32px + var(--sb))}
+
+.appbar{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:var(--st);background:var(--d-bg);color:var(--d-body);box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.appbar-in{display:flex;align-items:center;gap:8px;height:var(--bar)}
+.home{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 12px 0 6px;border-radius:var(--r-pill);background:var(--d-raised);font-size:14px;font-weight:800;color:var(--d-text);text-decoration:none}
+.home .ic{width:20px;height:20px}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:auto;text-decoration:none}
+.brand svg{display:block;height:18px;width:auto}
+.brand span{font-size:13px;font-weight:700;color:var(--d-text);white-space:nowrap}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:var(--r-pill);background:var(--d-raised);color:var(--d-text);text-decoration:none}
+.icon-btn .ic{width:22px;height:22px}
+
+h1{margin:18px 0 4px;font-size:22px;line-height:1.3;font-weight:800;color:var(--ink);letter-spacing:-0.01em}
+.lead{margin:0 0 6px;color:var(--muted);font-size:13px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;padding:0;list-style:none}
+.toc a{position:relative;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--card);font-size:12.5px;font-weight:700;text-decoration:none}
+.toc a::before{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+.toc a:hover{border-color:var(--ink)}
+section{margin-top:14px;padding:16px;background:var(--card);border-radius:var(--r-l);box-shadow:0 1px 2px rgba(33,25,34,.06),0 8px 24px rgba(33,25,34,.08);scroll-margin-top:calc(var(--bar) + var(--st) + 10px)}
+h2{display:flex;align-items:center;margin:0 0 10px;font-size:17px;line-height:1.35;font-weight:800;color:var(--ink)}
+h2 .no{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:24px;margin-right:8px;padding:0 6px;border-radius:6px;background:var(--d-bg);color:var(--d-text);font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+ul{margin:0;padding-left:18px}
+li{margin:3px 0}
+li::marker{color:var(--red)}
+p{margin:6px 0}
+.tbl{width:var(--full);overflow-x:auto;margin-top:8px}
+table{width:var(--full);border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--sand);color:var(--ink);font-weight:700;font-size:13px;white-space:nowrap}
+td.k{width:30%;color:var(--ink);font-weight:700}
+td.num{white-space:nowrap}
+.note{margin-top:8px;padding:8px 10px;border-left:3px solid var(--red);background:var(--red-tint);color:var(--ink);font-size:13px;border-radius:0 8px 8px 0}
+.todo{color:var(--red);font-weight:700}
+.prin{margin:0 0 10px;padding:10px 12px;background:var(--sand);border-radius:var(--r-m)}
+.prin-t{margin:0;font-size:15px}
+.prin-s{margin:2px 0 4px;font-size:13px;color:var(--muted)}
+.prin dl{margin:0}
+.prin dt{margin-top:6px;font-weight:800;color:var(--ink)}
+.prin dd{margin:0}
+.pd{font-size:12.5px;color:var(--muted)}.pd.pg{white-space:nowrap}
+#s3 tbody td:first-child{min-width:7em}
+#s3 .nw{white-space:nowrap}
+@media (max-width:400px){#s3 td.num{white-space:normal}}
+strong{color:var(--ink)}
+footer{margin-top:18px;color:var(--muted);font-size:12.5px}
+@media (max-width:520px){
+  section{padding:14px}
+  td.k{width:36%}
+  th,td{padding:6px}
+}
+@media (max-width:339px){
+  .brand span{display:none}
+}
+@media print{
+  body{padding-top:0}
+  .appbar{position:static;box-shadow:none}
+}
+html:not([data-sale=closed]) [data-st=closed],html[data-sale=closed] [data-st=open]{display:none!important}
+
+html:not([data-sale=closed]) [data-st=closed],html[data-sale=closed] [data-st=open]{display:none!important}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps>li{position:relative;margin:0;padding:0 0 14px 40px;counter-increment:s}
+ol.steps>li:last-child{padding-bottom:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--d-bg);color:var(--d-text);font-size:13px;font-weight:800}
+ol.steps h3{margin:3px 0 4px;font-size:15px;font-weight:700;color:var(--ink)}
+ol.steps p{margin:2px 0;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:var(--r-s);background:#fff;font:700 15px/1 var(--font-sans);color:var(--ink);text-decoration:none}
+.btn.fill{background:var(--ink);color:#fff}
+.btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+footer a{display:inline-block;min-height:44px;line-height:44px}
+
+</style>
+<script src="../price.js"></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-8l-4.5 4v-4H4.5z"/></symbol>
+  </defs>
+</svg>
+
+<header class="appbar">
+  <div class="wrap appbar-in">
+    <a class="home" href="../" aria-label="홈으로 돌아가기"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>홈</a>
+    <a class="brand" href="../" aria-label="UNLN 언씬라인 홈"><svg xmlns="http://www.w3.org/2000/svg" viewBox="46 42 247.00 61" role="img" aria-label="UNLN"><title>UNLN</title><clipPath id="mk1t"><rect x="-9999" y="-9999" width="99999" height="10068.51"/></clipPath><clipPath id="mk1b"><rect x="-9999" y="75.06" width="99999" height="99999"/></clipPath><path clip-path="url(#mk1t)" fill="#f3f1ec" d="M83.77 44L83.77 79.78C83.77 86.27 79.23 91.03 72.13 91.03C65.09 91.03 60.48 86.27 60.48 79.78L60.48 44L48.77 44L48.77 80.72C48.77 93.14 58.06 101.34 72.13 101.34C86.19 101.34 95.56 93.14 95.56 80.72L95.56 44Z M157.08 44L145.44 44L145.44 79.94L144.89 79.94L120.21 44L109.89 44L109.89 100.56L121.61 100.56L121.61 64.63L122.08 64.63L146.93 100.56L157.08 100.56Z M171.41 100.56L212.51 100.56L212.51 90.88L183.13 90.88L183.13 44L171.41 44Z M272.07 44L260.43 44L260.43 79.94L259.88 79.94L235.20 44L224.88 44L224.88 100.56L236.60 100.56L236.60 64.63L237.07 64.63L261.92 100.56L272.07 100.56Z"/><path clip-path="url(#mk1b)" fill="#f3f1ec" d="M83.77 44L83.77 79.78C83.77 86.27 79.23 91.03 72.13 91.03C65.09 91.03 60.48 86.27 60.48 79.78L60.48 44L48.77 44L48.77 80.72C48.77 93.14 58.06 101.34 72.13 101.34C86.19 101.34 95.56 93.14 95.56 80.72L95.56 44Z M157.08 44L145.44 44L145.44 79.94L144.89 79.94L120.21 44L109.89 44L109.89 100.56L121.61 100.56L121.61 64.63L122.08 64.63L146.93 100.56L157.08 100.56Z M171.41 100.56L212.51 100.56L212.51 90.88L183.13 90.88L183.13 44L171.41 44Z M272.07 44L260.43 44L260.43 79.94L259.88 79.94L235.20 44L224.88 44L224.88 100.56L236.60 100.56L236.60 64.63L237.07 64.63L261.92 100.56L272.07 100.56Z"/><rect x="280.07" y="90.06" width="10.5" height="10.5" fill="#f36458"/></svg><span>언씬라인</span></a>
+    <a class="icon-btn" href="https://pf.kakao.com/_teYvX/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 채널로 문의"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></a>
+  </div>
+</header>
+
+<div class="wrap page">
+
+<h1>결제 안내</h1>
+
+<div data-st="closed">
+<section><ul><li>결제: 유료 리포트는 오픈 준비 중이며, 지금은 결제를 받지 않습니다. 결제 방법은 오픈할 때 안내합니다.</li></ul>
+<div class="btns" style="margin-top:12px"><a class="btn fill" href="https://pf.kakao.com/_teYvX" target="_blank" rel="noopener noreferrer">예약 대기 신청</a></div></section>
+</div>
+
+<div data-st="open">
+<section>
+<ol class="steps">
+<li><h3>신청서 제출</h3><p>신청: 신청서 제출 → 카카오톡 채널 '언씬라인'에 확인 메시지 → 결제 안내.</p></li>
+<li><h3>접수 확인</h3><p>신청서 내용에 고칠 부분이 있으면 지금 알려 주세요. 이어서 결제 방법을 안내해 드릴게요.</p></li>
+<li><h3>결제 안내</h3><p>결제: 계좌이체. 신청서를 확인한 뒤 계좌와 금액을 개별 메시지로 안내하며, 안내 전에는 입금하지 않으셔도 됩니다. 입금자명에는 결제 안내 메시지에 적힌 접수번호 전체(예: A-261203-001)를 적어 주세요.</p><p>신청하시고 72시간 안에 입금이 확인되지 않으면 취소 안내와 함께 신청을 취소합니다.</p></li>
+<li><h3>입금 확인·납기</h3><p>전달 기간은 결제 확인일부터 셉니다. 정보 확인 질문에 답이 늦어지면 그만큼 늦어질 수 있으며, 늦어질 때는 미리 알려 드립니다.</p></li>
+<li><h3>작성 시작</h3><p>결제가 확인되고 '작성 시작' 안내를 보내 드리기 전까지는 전액 환불됩니다.</p><p>작성 시작 이후에는 개별 맞춤 콘텐츠라 청약철회가 제한됩니다. 저희 쪽 오류는 수정본과 환불 중 원하시는 쪽으로 처리합니다.</p></li>
+<li><h3>전달</h3><p>전달은 카카오톡 채널 대화방에 PDF 파일을 첨부해 보내 드립니다.</p></li>
+</ol>
+</section>
+<section>
+<div class="btns"><a class="btn fill" id="pay-apply" href="../apply/index.html">유료 리포트 신청서</a><a class="btn" href="../guide.html#s4">수정·환불</a><a class="btn" href="https://pf.kakao.com/_teYvX/chat" target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의</a></div>
+</section>
+</div>
+
+<footer>© 2026 언씬라인 UNSEENLINE · <a href="../index.html">홈으로</a> · <a href="../guide.html">이용안내</a></footer>
+
+</div>
+<script src="../apply-config.js"></script>
+<script src="pay.js"></script>
+</body>
+</html>
