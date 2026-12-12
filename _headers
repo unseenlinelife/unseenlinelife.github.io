@@ -7,13 +7,15 @@
 # 호스팅이 Cloudflare Pages가 아니면 이 파일은 적용되지 않음.
 # 12-09 v7j(요9, 메인 결정): CSP는 Report-Only만(막지 않고 콘솔에 위반만 남김). 강제 CSP·HSTS는 넣지 않음(80 일정·사용자 승인 뒤 따로).
 # 12-12 v8(리브랜딩 R11): 홈·리포트 쪽 인라인 스크립트 해시를 다시 뽑음. 강제 CSP·HSTS는 그대로 넣지 않음.
+# 12-12 v8a(리포트 한쪽): 리포트를 홈 안으로 옮기고 report/는 넘김 쪽으로. 인라인 스크립트 해시를 다시 뽑음.
+# 12-12 v8b(스토리·리포트): 로고 인트로를 되살리고 유료 신청 스위치(price.js)와 홈페이지 신청서(apply/, connect-src에 Apps Script 주소)를 넣음. 인라인 스크립트 해시를 다시 뽑음.
 # 인라인 스크립트를 한 글자라도 고치면 보안헤더판_준비_261208/mkcsp.js로 해시를 다시 뽑아 이 줄을 바꿀 것.
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-RQue9Oc01cn+bL7ZrfyKczCo0aS1Tzs3ufkdQLEqyZo=' 'sha256-Cy5AMxUgNXI3d7yxeJiH6Em1lwVI5zmTF26/88AwCoM=' 'sha256-9jGxNnzdVk9zM/Qy4bBmewWQRKgUOeq8uHPFCNtiHcM=' 'sha256-ytkfOYkgFaIQLog5MmJOhorQ7pNS6/Z/0Sa4IpXD+mk=' 'sha256-OHGXL4xtV1V822fm1zlInBIqrHaXgOliX14e0RKGghw=' 'sha256-fNgagJvLiOkpha+dAV9ItKyNX89uw2fW9bSj6bgnd70=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-RQue9Oc01cn+bL7ZrfyKczCo0aS1Tzs3ufkdQLEqyZo=' 'sha256-Cy5AMxUgNXI3d7yxeJiH6Em1lwVI5zmTF26/88AwCoM=' 'sha256-KzjQmjOUw4+fDqK3hmtFROyfWxLbNGl7Yt0FiqRpe3I=' 'sha256-nVrWbBCoJneamIM5B4tBkp8YlDz0bEEOxEppeFesSq4=' 'sha256-wne45SwfQKYbieUk2RbigrtevE04kp4HSgMdoBWjTu4=' 'sha256-e02XbA6lB2lptWYSjEY7QNE+NnV6Ef0kEvQZFaWJOUk=' 'sha256-fNgagJvLiOkpha+dAV9ItKyNX89uw2fW9bSj6bgnd70=' 'sha256-vnxX33zxjStXrEx/A8JtRk6b06aINc8fpIq8YyeW/ss=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://unseenline.kr; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cloudflareinsights.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 # 12-07 v7e: 리포트 읽는 법 비공개 페이지(차12 다). 검색 노출 막음
 /rguide
